@@ -5,12 +5,12 @@ dist-ssr
 .DS_Store
 *.tsbuildinfo
 
-# Working notes stay out of the repo; only the README is published.
+# Working notes stay out of the repo; only the README and AGENTS.md are published.
 *.md
 !README.md
+!AGENTS.md
 
 # Internal working documents (not for the public repo).
-AGENTS.md
 CURRICULUM.md
 SPEC.md
 TASKS.md
