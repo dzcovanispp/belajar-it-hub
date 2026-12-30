@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import NotFoundPage from './NotFoundPage'
 import PortalPage from './portal/PortalPage'
 import ScrollToHash from './ScrollToHash'
 
@@ -30,7 +31,7 @@ export default function App() {
           <Route path="/" element={<PortalPage />} />
           <Route path="/cpp/*" element={<CppCourse />} />
           <Route path="/python/*" element={<PythonCourse />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
     </BrowserRouter>

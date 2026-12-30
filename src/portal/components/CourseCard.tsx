@@ -35,6 +35,8 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
             <img
               src={course.logoPath}
               alt={`Logo ${course.title}`}
+              width={96}
+              height={96}
               className="h-full w-full object-contain"
               onError={() => setLogoFailed(true)}
             />
@@ -53,13 +55,13 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
       </div>
 
       <div className="flex-1">
-        <h3
+        <h2
           className={`text-lg font-bold tracking-tight ${
             isActive ? 'text-ink' : 'text-muted'
           }`}
         >
           {course.title}
-        </h3>
+        </h2>
         <p className="mt-1.5 text-sm leading-relaxed text-muted">
           {course.description}
         </p>

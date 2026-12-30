@@ -33,7 +33,7 @@ const content: Record<string, LessonContent> = {
     ],
     examples: [
       {
-        title: 'Mengulang print dengan for dan range().',
+        title: 'Mengulang print dengan for dan range(), termasuk langkah dan hitungan mundur.',
         codeLines: [
           {
             code: 'for i in range(3):',
@@ -51,8 +51,24 @@ const content: Record<string, LessonContent> = {
             code: '    print("Halo", i)',
             note: 'Cetak Halo diikuti angka i di tiap putaran.',
           },
+          {
+            code: 'for i in range(0, 10, 2):',
+            note: 'Angka ketiga adalah langkah: 0, 2, 4, 6, 8 (berhenti sebelum 10).',
+          },
+          {
+            code: '    print(i, end=" ")',
+            note: 'end=" " bikin semuanya tercetak dalam satu baris, dipisah spasi.',
+          },
+          {
+            code: 'for i in range(3, 0, -1):',
+            note: 'Langkah negatif membuat hitungan mundur: 3, 2, 1.',
+          },
+          {
+            code: '    print(i, end=" ")',
+            note: 'Cetak angka mundurnya dalam satu baris juga.',
+          },
         ],
-        output: '0\n1\n2\nHalo 1\nHalo 2\nHalo 3',
+        output: '0\n1\n2\nHalo 1\nHalo 2\nHalo 3\n0 2 4 6 8 3 2 1',
       },
     ],
     practice: [

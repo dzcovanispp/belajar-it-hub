@@ -4,11 +4,11 @@ import Container from '../components/layout/Container'
 import HeroBanner from '../components/home/HeroBanner'
 import InfoStrip from '../components/home/InfoStrip'
 import ProgressTools from '../components/home/ProgressTools'
-import { useCourse, usePageTitle, useProgress } from '../course'
+import { useCourse, useCoursePageMeta, useProgress } from '../course'
 
 export default function HomePage() {
-  usePageTitle()
   const { routes, catalog } = useCourse()
+  useCoursePageMeta({ path: routes.home })
   const { completed, lastLessonId, hasProgress } = useProgress()
   const doneCount = catalog.countCompletedLessons(completed)
   const percent =

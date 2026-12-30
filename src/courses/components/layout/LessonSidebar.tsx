@@ -91,6 +91,22 @@ export default function LessonSidebar({
     }
   }, [isDrawer, onDismiss])
 
+  // Di layar lebar: Esc juga menutup panel, tapi hanya kalau fokus sedang di
+  // dalam daftar. Kalau fokus di tempat lain (mis. kotak cari cepat), Esc tetap
+  // milik komponen itu — jangan direbut.
+  useEffect(() => {
+    if (!open || isDrawer) return
+    const aside = asideRef.current
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      if (!aside || !aside.contains(document.activeElement)) return
+      event.preventDefault()
+      onDismiss()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, isDrawer, onDismiss])
+
   if (!open) return null
 
   return (

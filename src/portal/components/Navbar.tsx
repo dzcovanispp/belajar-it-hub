@@ -24,8 +24,10 @@ export default function Navbar({ onResetView }: NavbarProps) {
               </span>
             ) : (
               <img
-                src="/logo-belajar-it.png"
+                src="/logo-nav-96.png"
                 alt="Logo Belajar IT"
+                width={96}
+                height={96}
                 className="h-full w-full object-contain"
                 onError={() => setLogoFailed(true)}
               />

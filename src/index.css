@@ -377,21 +377,6 @@ html[data-theme="python"] {
   }
 }
 
-/* Gerak mengambang sangat pelan untuk lencana ikon di hero. */
-@keyframes float-y {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
-.float-chip {
-  animation: float-y 7s ease-in-out infinite;
-}
-
 /* Cuplikan kode berganti halus antara C++ dan Python. */
 @keyframes snippet-a {
   0%,
@@ -581,7 +566,6 @@ html[data-theme="python"] .hljs-punctuation {
   .heading-glow,
   .aura-pulse,
   .code-frame,
-  .float-chip,
   .snippet-a,
   .snippet-b {
     animation: none !important;

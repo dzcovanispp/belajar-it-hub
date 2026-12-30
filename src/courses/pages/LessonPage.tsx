@@ -16,7 +16,7 @@ import CodeBlock from '../components/lesson/CodeBlock'
 import PracticeCard from '../components/lesson/PracticeCard'
 import LessonSidebar, { SIDEBAR_ID } from '../components/layout/LessonSidebar'
 import type { CatalogLesson } from '../catalog'
-import { useCourse, usePageTitle, useProgress } from '../course'
+import { useCourse, useCoursePageMeta, useProgress } from '../course'
 import { useMediaQuery, WIDE_SCREEN_QUERY } from '../hooks/useMediaQuery'
 import type { CodeExample } from '../types'
 
@@ -90,10 +90,17 @@ export default function LessonPage() {
     ? catalog.lessonNeighbors(lesson.id)
     : {}
 
-  // Judul tab browser mengikuti materi yang sedang dibuka.
-  usePageTitle(
-    lesson ? `${lesson.id} ${lesson.title}` : 'Materi tidak ditemukan',
-  )
+  // Judul tab, deskripsi, dan canonical mengikuti materi yang sedang dibuka.
+  // Deskripsi hanya memakai ringkasan materi (tanpa keterangan bagian), supaya
+  // tidak terpotong di tengah kalimat saat mesin pencari memotongnya.
+  useCoursePageMeta({
+    title: lesson ? `${lesson.id} ${lesson.title}` : 'Materi tidak ditemukan',
+    description: lesson
+      ? (lesson.summary ?? lesson.title)
+      : 'Materi yang kamu cari tidak ada di kursus ini.',
+    path: lesson ? routes.materi(lesson.slug) : routes.materi(slug ?? ''),
+    noindex: !lesson,
+  })
 
   // Catat materi terakhir yang dibuka.
   useEffect(() => {

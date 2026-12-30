@@ -16,18 +16,58 @@ dan isi materinya, komponennya satu.
 npm install
 npm run dev        # http://localhost:5173
 npm run typecheck  # cek tipe saja
-npm run build      # tsc -b + vite build ke dist/
+npm run build      # tsc -b + vite build + berkas SEO ke dist/
+npm run verify     # periksa isi materi + hasil build (butuh dist/)
 npm run preview    # coba hasil build
 ```
 
 Wajib `npm run build` hijau sebelum push: satu deploy melayani tiga halaman.
+`npm run verify` juga wajib hijau — GitHub Actions menjalankan keduanya di
+setiap push dan pull request (`.github/workflows/periksa.yml`).
+
+`npm run verify` menjalankan **semua contoh kode** (34 C++ dikompilasi dengan
+`g++`, 37 Python dijalankan dengan `python3`) lalu membandingkan keluarannya
+dengan teks yang tertulis di halaman, plus memeriksa bentuk data materi,
+`sitemap.xml`, `robots.txt`, `404.html`, `vercel.json`, dan rute app. Artinya
+salah ketik satu keluaran contoh langsung bikin CI merah.
+
+## Halaman dan metadata
+
+| Alamat | Halaman |
+| --- | --- |
+| `/` | portal |
+| `/cpp`, `/python` | beranda kursus |
+| `/cpp/ringkasan`, `/python/ringkasan` | contekan sintaks |
+| `/cpp/materi/<slug>` | satu materi |
+| lainnya | halaman 404 (status 404, `noindex`) |
+
+Metadata tiap halaman (judul, `description`, `canonical`, `og:*`, `twitter:*`)
+diperbarui saat halaman dibuka, jadi tautan materi tampil sebagai tautan materi —
+bukan tautan beranda. Satu sumber alamat produksi ada di `src/site.ts`. Nilai
+yang sama juga ditulis di `index.html` untuk crawler yang tidak menjalankan
+JavaScript.
+
+`robots.txt`, `sitemap.xml`, dan `404.html` **tidak ada di repo**: ketiganya
+dibuat oleh `scripts/seo.mjs` sesudah build dari data kursus. Menambah materi
+otomatis menambah alamat di sitemap. `vercel.json` sengaja tidak memakai rewrite
+catch-all (`/(.*)`), karena rewrite seperti itu membuat semua alamat cocok
+sehingga `404.html` tidak pernah disajikan dan alamat ngawur tetap dibalas 200.
+
 
 ## Struktur
 
 ```
+scripts/
+  seo.mjs                buat sitemap.xml, robots.txt, 404.html sesudah build
+  pages.mjs              daftar alamat halaman dari data kursus (dipakai 2 skrip)
+  verify.mjs             pemeriksa isi materi + hasil build (npm run verify)
+
 src/
   index.css              satu sistem tema (lihat bagian Tema)
-  App.tsx                rute: / , /cpp/* , /python/*
+  App.tsx                rute: / , /cpp/* , /python/* , 404
+  NotFoundPage.tsx       halaman alamat tidak dikenal (noindex)
+  site.ts                alamat produksi + metadata beranda (tanpa DOM)
+  seo.ts                 pasang judul/description/canonical/og per halaman
   theme.tsx              pasang <html data-theme="...">
   ScrollToHash.tsx       scroll ke #anchor saat pindah halaman
 
@@ -106,9 +146,10 @@ sebelumnya tidak terbawa otomatis: beda origin = beda localStorage.
 
 ## Deploy
 
-Vercel, statis. `vercel.json` sudah menangani SPA fallback (`rewrites` ke
-`/index.html`) plus header keamanan, jadi `/cpp/materi/...` tidak 404 saat
-di-refresh.
+Vercel, statis. `vercel.json` menangani SPA fallback **per prefix kursus**
+(`/cpp/(.*)` dan `/python/(.*)` ke `/index.html`) plus header keamanan dan cache
+panjang untuk `/assets/*`, jadi `/cpp/materi/...` tidak 404 saat di-refresh.
+Alamat di luar prefix itu jatuh ke `404.html` dengan status 404.
 
 ```bash
 npm run build

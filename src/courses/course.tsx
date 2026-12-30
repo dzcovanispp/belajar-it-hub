@@ -6,6 +6,7 @@ import type { CodeSegment } from './highlight'
 import type { PreviewTab } from './preview'
 import type { ProgressApi, ProgressStore } from './progress'
 import type { CourseRoutes } from './routes'
+import { usePageMeta } from '../seo'
 
 export type CourseCategory = 'Pemrograman' | 'Teknologi & Hardware'
 export type CourseStatus = 'active' | 'coming-soon'
@@ -96,6 +97,8 @@ export function useProgress(): ProgressApi {
 /**
  * Samakan judul tab browser dengan halaman yang sedang dibuka.
  * Tanpa `title`, judul kembali ke nama utama kursus (Beranda).
+ *
+ * Untuk metadata lengkap (deskripsi + canonical), pakai `useCoursePageMeta`.
  */
 export function usePageTitle(title?: string) {
   const { config } = useCourse()
@@ -103,4 +106,32 @@ export function usePageTitle(title?: string) {
   useEffect(() => {
     document.title = title ? `${title} — ${config.name}` : config.title
   }, [title, config.name, config.title])
+}
+
+/**
+ * Metadata lengkap satu halaman kursus (judul, deskripsi, canonical, og/twitter).
+ *
+ * Deskripsi diturunkan dari isi halaman, jadi tiap materi punya ringkasan
+ * sendiri saat tautannya dibagikan — bukan deskripsi portal yang seragam.
+ */
+export function useCoursePageMeta({
+  title,
+  description,
+  path,
+  noindex,
+}: {
+  /** Tanpa judul: judul utama kursus (Beranda). */
+  title?: string
+  description?: string
+  /** Alamat halaman, dibentuk dari `routes`. */
+  path: string
+  noindex?: boolean
+}) {
+  const { config, catalog } = useCourse()
+  const judul = title ? `${title} — ${config.name}` : config.title
+  const isi =
+    description ??
+    `${config.title}: ${catalog.totalLessons} materi dalam ${catalog.totalSections} bagian. ${config.card.description}`
+
+  usePageMeta({ title: judul, description: isi, path, noindex })
 }

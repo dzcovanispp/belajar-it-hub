@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { SearchX } from 'lucide-react'
 import ThemeScope from '../theme'
 import Navbar from './components/Navbar'
@@ -7,8 +7,8 @@ import CourseCard from './components/CourseCard'
 import Footer from './components/Footer'
 import { courses } from './data/courses'
 import type { CourseFilter } from './types'
-
-const PORTAL_TITLE = 'Belajar IT — Portal belajar teknologi dari nol'
+import { PORTAL_META } from '../site'
+import { usePageMeta } from '../seo'
 
 /**
  * Beranda portal: daftar kursus yang tersedia.
@@ -19,9 +19,7 @@ const PORTAL_TITLE = 'Belajar IT — Portal belajar teknologi dari nol'
 export default function PortalPage() {
   const [filter, setFilter] = useState<CourseFilter>('Semua')
 
-  useEffect(() => {
-    document.title = PORTAL_TITLE
-  }, [])
+  usePageMeta(PORTAL_META)
 
   const resetView = useCallback(() => {
     setFilter('Semua')

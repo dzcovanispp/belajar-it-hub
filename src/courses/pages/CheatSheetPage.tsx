@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { FileCode2, Search, X } from 'lucide-react'
 import Container from '../components/layout/Container'
 import CodeBlock from '../components/lesson/CodeBlock'
-import { useCourse, usePageTitle } from '../course'
+import { useCourse, useCoursePageMeta } from '../course'
 
 interface CheatGroupView {
   sectionId: number
@@ -48,8 +48,12 @@ function splitIntoColumns(groups: CheatGroupView[], columnCount: number) {
 }
 
 export default function CheatSheetPage() {
-  usePageTitle('Ringkasan Sintaks')
-  const { config, catalog, cheatSheet } = useCourse()
+  const { config, routes, catalog, cheatSheet } = useCourse()
+  useCoursePageMeta({
+    title: 'Ringkasan Sintaks',
+    description: `Contekan cepat ${config.shortName} per bagian: ${config.cheatIntro}, dengan contoh singkat dan catatan pemakaiannya.`,
+    path: routes.ringkasan,
+  })
   const [query, setQuery] = useState('')
 
   // Judul bagian diambil dari katalog (satu sumber), bukan ditulis ulang di data contekan.
