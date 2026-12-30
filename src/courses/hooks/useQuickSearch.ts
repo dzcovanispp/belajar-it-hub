@@ -1,10 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-/**
- * Open/closed state of the Quick Search modal, held in one place. Used by
- * the home hero button and the QuickSearch modal (mounted in App), so the
- * components do not thread props through each other.
- */
+/** Open state of the quick-search modal, shared by its two callers. */
 let open = false
 const listeners = new Set<() => void>()
 

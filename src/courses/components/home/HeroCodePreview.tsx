@@ -8,13 +8,7 @@ const ROTATE_MS = 2500
 const LOCK_MS = 9000
 const REDUCE_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 
-/**
- * Mini code editor in the home hero.
- *
- * Tab content (code + notes) comes from the course (`previewTabs`); this
- * component only handles presentation: a row highlight that advances on its
- * own every ~2.5s, stopping while the keyboard is in use or a row is clicked.
- */
+/** Hero mini editor: presentation only, content comes from the course. */
 export default function HeroCodePreview() {
   const { config, previewTabs, highlightPerLine } = useCourse()
   const reduceMotion = useMediaQuery(REDUCE_MOTION_QUERY)
@@ -30,7 +24,7 @@ export default function HeroCodePreview() {
     [tab, highlightPerLine],
   )
 
-  // Auto-advance the highlight unless the keyboard holds it or a row is locked.
+  // Auto-advance unless the keyboard holds it or a row is locked.
   useEffect(() => {
     if (reduceMotion || focused || locked) return
     if (tab.lines.length < 2) return
@@ -40,9 +34,7 @@ export default function HeroCodePreview() {
     return () => window.clearInterval(timer)
   }, [reduceMotion, focused, locked, tab])
 
-  // A row click holds the highlight so its note can be read, but only briefly:
-  // touch screens fire no `mouseleave`, so without a timeout a single tap
-  // would freeze the highlight forever.
+  // A row click holds the highlight briefly: touch screens fire no mouseleave.
   useEffect(() => {
     if (!locked) return
     const timer = window.setTimeout(() => setLocked(false), LOCK_MS)
@@ -59,10 +51,7 @@ export default function HeroCodePreview() {
 
   return (
     <div className="relative">
-      {/* Thin static PCB traces, rendered before the card so they sit behind it.
-          In the 460x300 viewBox the card edges fall near x 32..428 and y 29..271,
-          so path ends at x 8 / 452 and y 6 / 292 stick out past the card
-          (~25-30px on desktop). */}
+      {/* PCB traces behind the card; their ends stick out past its edges. */}
       <svg
         aria-hidden="true"
         viewBox="0 0 460 300"
@@ -206,9 +195,7 @@ export default function HeroCodePreview() {
                   }}
                   onClick={(event) => {
                     pickTab(item.id)
-                    // A mouse click focuses the button, pausing rotation via the
-                    // card's onFocus. Blur it so auto-highlight resumes. Keyboard
-                    // clicks (detail = 0) keep focus.
+                    // Blur mouse clicks so rotation resumes; keyboard keeps focus.
                     if (event.detail > 0) event.currentTarget.blur()
                   }}
                   className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-white ${

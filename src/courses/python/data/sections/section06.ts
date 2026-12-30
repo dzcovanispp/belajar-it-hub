@@ -1,10 +1,6 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
-/**
- * Section 6: storing many values at once.
- * Flow of every lesson: short core idea -> code-part breakdown -> full example -> practice task.
- * Metadata and lesson content live in this file.
- */
+/** Section 6: storing many values at once. */
 const content: Record<string, LessonContent> = {
   '6.1': {
     summary:

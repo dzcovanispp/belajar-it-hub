@@ -3,38 +3,17 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { courseRewrites } from './pages.mjs'
 
-/**
- * Generator of `vercel.json`.
- *
- * The only source of the rewrite rules is the course data (`scripts/pages.mjs`),
- * never hand-written rules. Every valid URL gets its own rewrite rule, so an
- * unlisted URL matches nothing and Vercel serves `404.html` with status 404
- * (instead of 200 containing a "not found" page).
- *
- * `vercel.json` still has to exist in the repo because Vercel reads it before
- * building. That is why the file is generated and then committed, and why
- * `npm run build` checks that it matches (`--periksa`) so it never falls behind
- * the material data.
- *
- * Run:
- *   node scripts/vercel.mjs            rewrite vercel.json
- *   node scripts/vercel.mjs --periksa  fail if vercel.json is out of sync
- */
+/** Generator of `vercel.json`; `--periksa` verifies it is up to date. */
 
 const ROOT = resolve(import.meta.dirname, '..')
 const FILE_PATH = join(ROOT, 'vercel.json')
 
-/**
- * Security, CSP and cache headers. This part does not depend on the material
- * data; the CSP hash is computed from the inline theme script in index.html.
- */
+/** Security, CSP and cache headers. */
 const HEADERS = [
   {
     source: '/(.*)',
     headers: [
-      // Only 'self' scripts plus the single inline theme script, matched by
-      // hash. No third-party origin is allowed to run code, load styles, fonts
-      // or images, so an injected <script src=...> or <img> fails outright.
+      // 'self' plus the inline theme script by hash; no third-party origin.
       {
         key: 'Content-Security-Policy',
         value: [
@@ -65,8 +44,7 @@ const HEADERS = [
     ],
   },
   {
-    // HTML must revalidate every load: the rewrite rules are generated per URL,
-    // so a stale HTML page would keep pointing at assets from an older deploy.
+    // HTML revalidates every load; hashed assets are cached for a year.
     source: '/(.*)',
     has: [{ type: 'header', key: 'accept', value: '.*text/html.*' }],
     headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }],
@@ -88,8 +66,7 @@ export async function buildVercel() {
 
   return {
     $schema: 'https://openapi.vercel.sh/vercel.json',
-    // Trailing-slash URLs are stripped first (308) so the per-URL rewrite rules
-    // still apply. Without this, `/cpp/materi/x/` matches nothing.
+    // Strip trailing slashes so the per-URL rules still match.
     trailingSlash: false,
     headers: HEADERS.map((rule) => ({
       ...rule,
@@ -119,15 +96,7 @@ const BOGUS_PATHS = [
   '/cpp/ringkasan/tambahan',
 ]
 
-/**
- * SHA-256 of the single inline script in index.html, in the `sha256-<base64>`
- * form a CSP expects.
- *
- * A hash lets the CSP run that one script while forbidding every other inline
- * script, so injected markup cannot execute. It is computed from index.html
- * rather than typed by hand, so it can never drift: edit the script and
- * `npm run build` fails until `npm run vercel:sync` is committed.
- */
+/** SHA-256 of the single inline script in index.html (CSP form). */
 function themeScriptHash() {
   const html = readFileSync(join(ROOT, 'index.html'), 'utf8')
   const inline = [
@@ -143,14 +112,7 @@ function themeScriptHash() {
   return `sha256-${createHash('sha256').update(inline[0], 'utf8').digest('base64')}`
 }
 
-/**
- * Check the rewrite rules: every valid URL must have a rule (otherwise deep
- * links die on refresh), and bogus URLs must not have one (otherwise we are
- * back to soft 404s).
- *
- * This is not the Vercel engine, just exact source-pattern matching — enough to
- * catch typos and unwanted `/(.*)` pattern rules.
- */
+/** Check the rewrite rules: no wildcards, no bogus URLs. */
 export function checkRules(config) {
   const problems = []
   const sources = (config.rewrites ?? []).map((rule) => rule.source)
@@ -174,7 +136,7 @@ export function checkRules(config) {
   return problems
 }
 
-/** Main section: only runs when this file is invoked, not when it is imported. */
+/** Runs only when this file is invoked. */
 const runDirectly =
   process.argv[1] !== undefined && resolve(process.argv[1]) === resolve(import.meta.filename)
 

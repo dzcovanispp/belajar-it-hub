@@ -1,9 +1,6 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
-/**
- * Section 6: arrays, vectors & strings.
- * Metadata and lesson content live in this file.
- */
+/** Section 6: arrays, vectors & strings. */
 const content: Record<string, LessonContent> = {
   '6.1': {
     summary:

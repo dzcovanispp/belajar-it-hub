@@ -1,9 +1,4 @@
-/**
- * Page addresses for a single course.
- *
- * Every course lives under one prefix (for example `/cpp`), so all addresses
- * are derived from that prefix. No component writes an address string itself.
- */
+/** Page addresses of one course, all derived from its prefix. */
 export interface CourseRoutes {
   /** Course prefix, for example `/cpp`. */
   base: string

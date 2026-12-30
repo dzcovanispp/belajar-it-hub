@@ -1,9 +1,6 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
-/**
- * Section 4: loops (repetition).
- * Metadata and lesson content live in this file.
- */
+/** Section 4: loops (repetition). */
 const content: Record<string, LessonContent> = {
   '4.1': {
     summary:

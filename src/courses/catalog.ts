@@ -6,12 +6,7 @@ export interface CatalogLesson extends Lesson {
   sectionTitle: string
 }
 
-/**
- * Catalog for one course.
- *
- * Every computation over the lesson list lives here, so components call
- * functions instead of recomputing anything themselves.
- */
+/** Catalog of one course: the only place lesson lists are computed. */
 export interface Catalog {
   sections: Section[]
   /** All lessons in learning order (1.1 → 8.x). */
@@ -39,10 +34,7 @@ function mergeKeywords(
   return [...new Set([...(metaKeywords ?? []), ...(contentKeywords ?? [])])]
 }
 
-/**
- * Build a catalog from a course's `sectionXX.ts` modules.
- * Adding a section: create `section09.ts` exporting `section`, nothing else.
- */
+/** Build a catalog from the section modules of one course. */
 export function buildCatalog(modules: SectionModule[]): Catalog {
   const sectionModules = [...modules].sort((a, b) => a.id - b.id)
 
@@ -95,11 +87,7 @@ export function buildCatalog(modules: SectionModule[]): Catalog {
   const isCourseComplete = (completed: string[]): boolean =>
     allLessons.every((lesson) => completed.includes(lesson.id))
 
-  /**
-   * Lesson opened by the "Lanjut Belajar" button: the last opened lesson if
-   * still unfinished, otherwise the first unfinished one; when everything is
-   * done, restart at the first lesson.
-   */
+  /** Lesson for the resume button: last unfinished, else first unfinished. */
   const resumeLesson = (
     completed: string[],
     lastLessonId: string | null,

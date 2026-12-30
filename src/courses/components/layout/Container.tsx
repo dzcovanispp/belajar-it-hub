@@ -1,10 +1,6 @@
 import type { ReactNode } from 'react'
 
-/**
- * Content-width wrapper used by Navbar, hero, Beranda, lesson and summary
- * views, so all of them share the same screen-edge padding.
- * No max-w cap: full-bleed on wide screens, no empty space at the sides.
- */
+/** Shared content wrapper: one screen-edge padding, no max-width cap. */
 export default function Container({
   id,
   className = '',

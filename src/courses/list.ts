@@ -2,13 +2,7 @@ import type { CourseConfig } from './course'
 import { cppConfig } from './cpp/config'
 import { pythonConfig } from './python/config'
 
-/**
- * Course registry. Identity only (each course's `config.ts`), no lesson
- * content — the portal stays light even with many courses.
- *
- * Adding a course: create `courses/<id>/config.ts`, import it here, then add
- * its route in `App.tsx`.
- */
+/** Course registry: identity only, no lesson content. */
 export const courseConfigs: CourseConfig[] = [cppConfig, pythonConfig]
 
 export interface CourseLink {

@@ -1,10 +1,6 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
-/**
- * Section 3: making the program choose.
- * Flow of every lesson: short core idea -> code-part breakdown -> full example -> practice task.
- * Metadata and lesson content live in this file.
- */
+/** Section 3: making the program choose. */
 const content: Record<string, LessonContent> = {
   '3.1': {
     summary:

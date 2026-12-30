@@ -9,10 +9,7 @@ interface ErrorBoundaryState {
   error: Error | null
 }
 
-/**
- * Last-resort guard: a component throwing during render still leaves a usable
- * page instead of a blank white one, with a short message and a reload button.
- */
+/** Last-resort guard: render errors show a message and a reload button. */
 export default class ErrorBoundary extends Component<
   ErrorBoundaryProps,
   ErrorBoundaryState

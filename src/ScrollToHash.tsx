@@ -1,10 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
-/**
- * Resolve the URL hash to an element without throwing.
- * Hashes like `#123` or `#peta%20bagian` just yield null, never a blank page.
- */
+/** Element for a URL hash, or null when it does not resolve. */
 function findTarget(hash: string): Element | null {
   try {
     const id = decodeURIComponent(hash.slice(1))
@@ -17,10 +14,7 @@ function findTarget(hash: string): Element | null {
 /** Upper bound on waiting for the target element to exist (course material is lazy-loaded). */
 const WAIT_LIMIT_MS = 10_000
 
-/**
- * Scroll to an anchor (#peta-bagian) after a navigation,
- * or to the top for a fresh page.
- */
+/** Scroll to the anchor after navigation, or to the top on a fresh page. */
 export default function ScrollToHash() {
   const { pathname, hash, key } = useLocation()
 
@@ -35,14 +29,8 @@ export default function ScrollToHash() {
       '(prefers-reduced-motion: reduce)',
     ).matches
 
-    /**
-     * Course pages are lazy chunks, so when a hashed link is opened directly
-     * from the browser the target element does not exist on the first render.
-     *
-     * The deadline is wall-clock time, not a frame count: a first visit (cold
-     * cache) can need >2s to download the course chunk, whereas a frame budget
-     * stops early and the anchor never gets scrolled to.
-     */
+    // The target may not exist yet: course chunks are lazy. Wait on wall-clock
+    // time, not frames, so a cold-cache visit still reaches the anchor.
     let raf = 0
     let stopped = false
     const started = performance.now()

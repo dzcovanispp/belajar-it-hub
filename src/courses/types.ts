@@ -12,10 +12,7 @@ export interface CodePart {
   role: string
 }
 
-/**
- * A complete code example, ready to copy into an editor. The title answers
- * "what is this code for", `codeLines` answer "what is this line for".
- */
+/** Complete code example, ready to copy into an editor. */
 export interface CodeExample {
   /** What the code is for, one sentence. */
   title: string
@@ -25,10 +22,7 @@ export interface CodeExample {
   output?: string
 }
 
-/**
- * Hands-on task done in the learner's own editor (not inside the web app).
- * No automatic answers here.
- */
+/** Hands-on task, done in the learner's own editor. */
 export interface PracticeTask {
   title: string
   /** Main instruction, 1–2 sentences. */
@@ -65,9 +59,7 @@ export interface Lesson extends LessonContent {
   title: string
 }
 
-/**
- * Material for one section, written in sectionXX.ts (one file = one section).
- */
+/** Material of one section: one file per section. */
 export interface SectionModule {
   /** Section number, e.g. 1. */
   id: number

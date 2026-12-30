@@ -1,6 +1,4 @@
-/**
- * Syntax cheat-sheet types (used by per-course data and the cheat-sheet page).
- */
+/** Cheat-sheet types. */
 export interface CheatItem {
   /** Short code snippet. */
   code: string

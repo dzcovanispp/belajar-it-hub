@@ -3,20 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { courseLinks } from './courses/list'
 import { usePageMeta } from './seo'
 
-/**
- * Page rendered for unknown addresses.
- *
- * Two ways to reach it:
- * - loading an unknown URL directly: the server answers with `404.html` (status 404);
- * - clicking a broken link inside the app: React Router renders this page.
- *
- * It uses only tokens present in all three themes (page/surface/line/ink/
- * ink-muted), so it looks right on the dark portal and on the light courses.
- * The page is deliberately kept out of search indexes (`noindex`).
- *
- * `embedded` is for rendering this page INSIDE a course shell (which already
- * has its own `<main>`), so there are never two nested `<main>` elements.
- */
+/** Unknown-address page (noindex; `embedded` when inside a course). */
 export default function NotFoundPage({ embedded = false }: { embedded?: boolean } = {}) {
   const { pathname } = useLocation()
   const Wrapper = embedded ? 'div' : 'main'

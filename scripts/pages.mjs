@@ -2,14 +2,7 @@ import { readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-/**
- * List of page URLs that must be reachable.
- *
- * Built from the course data (`src/courses/<id>/config.ts` + the slugs in
- * `data/sections/section*.ts`), so adding material or a course automatically
- * lands in the sitemap and the link checks. Used by `scripts/seo.mjs` and
- * `scripts/verify.mjs`.
- */
+/** Page URLs derived from the course data. */
 
 const ROOT = resolve(import.meta.dirname, '..')
 const COURSES = join(ROOT, 'src/courses')
@@ -42,7 +35,7 @@ export async function lessonSlugs(courseId) {
   return slugs
 }
 
-/** All page URLs, ordered from the home page then course by course. */
+/** All page URLs: home page first, then course by course. */
 export async function sitePages() {
   const { PORTAL_META } = await import(pathToFileURL(join(ROOT, 'src/site.ts')).href)
 
@@ -63,14 +56,7 @@ export async function sitePages() {
   return pages
 }
 
-/**
- * SPA rewrite rules for `vercel.json`, one rule per valid URL.
- *
- * Deliberately NOT using the `/<course>/(.*)` pattern: that makes any URL under
- * a course prefix match, so bogus URLs get served 200 with a "not found" page
- * (a soft 404) and search engines index them. With one rule per URL, anything
- * not listed falls through to `404.html` with a real 404 status.
- */
+/** SPA rewrite rules for `vercel.json`: one per valid URL, no catch-all. */
 export async function courseRewrites() {
   return (await sitePages())
     .map((page) => page.path)
@@ -83,7 +69,7 @@ export function urlEntry({ path, priority, changefreq }, siteUrl) {
   return `  <url><loc>${siteUrl}${path}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`
 }
 
-/** Read `SITE_URL` from `src/site.ts` (single source, shared with the components). */
+/** `SITE_URL` from `src/site.ts`. */
 export async function siteUrl() {
   const mod = await import(pathToFileURL(join(ROOT, 'src/site.ts')).href)
   return mod.SITE_URL

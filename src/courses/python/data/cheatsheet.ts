@@ -1,9 +1,6 @@
 import type { CheatGroup } from '../../cheatsheet'
 
-/**
- * Per-section Python syntax cheatsheet for CheatSheetPage.
- * Extended gradually as sections get their lessons written.
- */
+/** Per-section Python syntax cheatsheet. */
 export const cheatSheet: CheatGroup[] = [
   {
     sectionId: 1,

@@ -13,12 +13,7 @@ export interface CodeBlockProps {
   hideHeader?: boolean
 }
 
-/**
- * Code block for the course being read: soft dark background, and syntax
- * highlighting from that course's language grammar (configured in
- * `courses/<id>/index.ts`).
- * With `lines` set, clicking a row opens its explanation beneath the row.
- */
+/** Code block with the course grammar; clickable rows when `lines` is set. */
 export default function CodeBlock({
   code,
   lines,

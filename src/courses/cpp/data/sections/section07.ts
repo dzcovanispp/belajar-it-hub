@@ -1,9 +1,6 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
-/**
- * Section 7: memory, pointers & structs.
- * Metadata and lesson content live in this file.
- */
+/** Section 7: memory, pointers & structs. */
 const content: Record<string, LessonContent> = {
   '7.1': {
     summary:

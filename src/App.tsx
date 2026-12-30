@@ -4,10 +4,7 @@ import NotFoundPage from './NotFoundPage'
 import PortalPage from './portal/PortalPage'
 import ScrollToHash from './ScrollToHash'
 
-/**
- * Each course is a separate lazy chunk: opening the portal never pulls in the
- * C++ or Python material. One course = one JS file of its own.
- */
+/** One lazy chunk per course. */
 const CppCourse = lazy(() => import('./courses/cpp/Entry'))
 const PythonCourse = lazy(() => import('./courses/python/Entry'))
 

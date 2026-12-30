@@ -1,10 +1,6 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
-/**
- * Section 4: repeating commands automatically (loops).
- * Flow of every lesson: short core idea -> code-part breakdown -> full example -> practice task.
- * Metadata and lesson content live in this file.
- */
+/** Section 4: repeating commands automatically (loops). */
 const content: Record<string, LessonContent> = {
   '4.1': {
     summary:

@@ -9,11 +9,7 @@ import { cppConfig } from './config'
 import { cppPreviewTabs } from './preview'
 import { cheatSheet } from './data/cheatsheet'
 
-/**
- * All sections register themselves automatically from `data/sections/sectionXX.ts`
- * via import.meta.glob. Adding a section only means creating `section09.ts`
- * that exports `section`.
- */
+/** Sections register themselves via import.meta.glob. */
 const modules = import.meta.glob<SectionModule>('./data/sections/section*.ts', {
   eager: true,
   import: 'section',
@@ -21,12 +17,7 @@ const modules = import.meta.glob<SectionModule>('./data/sections/section*.ts', {
 
 const catalog = buildCatalog(Object.values(modules))
 
-/**
- * One complete course: identity, routes, catalog, cheatsheet, progress.
- * Registers only its own highlight.js grammar, so the bundle carries one
- * language instead of all of them. The Set of known lesson ids lets the
- * progress store drop stale ids from localStorage rather than count them.
- */
+/** Complete course runtime; registers only its own grammar. */
 export const cppCourse: CourseRuntime = {
   config: cppConfig,
   routes: createCourseRoutes(cppConfig.id),

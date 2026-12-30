@@ -1,7 +1,4 @@
-/**
- * Mini-editor data shown on the home hero. Content is per course (see
- * `courses/<id>/preview.ts`); the component itself is shared.
- */
+/** Hero mini-editor data; content is per course. */
 export interface PreviewLine {
   code: string
   note: string

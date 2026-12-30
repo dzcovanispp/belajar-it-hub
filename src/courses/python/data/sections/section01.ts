@@ -1,10 +1,6 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
-/**
- * Section 1: first contact & the first program.
- * Flow of every lesson: short core idea -> code-part breakdown -> full example -> practice task.
- * Metadata and lesson content live in this file.
- */
+/** Section 1: first contact & the first program. */
 const content: Record<string, LessonContent> = {
   '1.1': {
     summary:

@@ -1,9 +1,6 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
-/**
- * Section 3: branching.
- * Metadata and lesson content live in this file.
- */
+/** Section 3: branching. */
 const content: Record<string, LessonContent> = {
   '3.1': {
     summary:

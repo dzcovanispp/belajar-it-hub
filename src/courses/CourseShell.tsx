@@ -9,11 +9,7 @@ import CheatSheetPage from './pages/CheatSheetPage'
 import HomePage from './pages/HomePage'
 import LessonPage from './pages/LessonPage'
 
-/**
- * Course page body. Split from CourseShell so it can call useCourse() — the
- * provider must already be mounted above it. Route patterns here are
- * RELATIVE to the course prefix, e.g. `/cpp` + `materi/:slug`.
- */
+/** Course routes, relative to the course prefix. */
 function CoursePages() {
   const { routes } = useCourse()
 
@@ -23,23 +19,14 @@ function CoursePages() {
         <Route index element={<HomePage />} />
         <Route path={routes.patterns.lesson} element={<LessonPage />} />
         <Route path={routes.patterns.cheatSheet} element={<CheatSheetPage />} />
-        {/*
-         * Unknown addresses under the course prefix render the 404 page
-         * instead of silently redirecting to the course home: the server
-         * already answers 404 for them, so the visible page must match the
-         * status.
-         */}
+        {/* Unknown addresses render the 404 page, matching the server status. */}
         <Route path="*" element={<NotFoundPage embedded />} />
       </Routes>
     </main>
   )
 }
 
-/**
- * Frame of one course: theme, Navbar, pages, and quick search. Components
- * inside never know which course is open — all data comes from context, so
- * C++ and Python run on exactly the same code.
- */
+/** Frame of one course: theme, navbar, pages, quick search. */
 export default function CourseShell({ course }: { course: CourseRuntime }) {
   return (
     <CourseProvider course={course}>

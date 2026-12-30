@@ -20,22 +20,14 @@ export interface ProgressStore {
   useProgress: () => ProgressApi
 }
 
-/**
- * Create the progress store for one course.
- *
- * Each course owns its localStorage key, so C++ and Python progress never
- * overwrite each other even though both live on the same domain.
- */
+/** Progress store for one course, with its own localStorage key. */
 export function createProgressStore(
   storageKey: string,
   knownLessonIds: Set<string>,
 ): ProgressStore {
   const EMPTY: ProgressState = { completed: [], lastLessonId: null }
 
-  /**
-   * Drop ids that are not real lessons, plus duplicates, so old stored data
-   * cannot pollute progress.
-   */
+  /** Keep only known lesson ids, without duplicates. */
   function cleanCompleted(value: unknown): string[] {
     if (!Array.isArray(value)) return []
     const ids = value.filter(
@@ -77,10 +69,7 @@ export function createProgressStore(
 
   let listeningToTabs = false
 
-  /**
-   * Sync progress across tabs: when another tab writes localStorage, this
-   * tab refreshes too.
-   */
+  /** Follow localStorage writes from other tabs. */
   function listenToOtherTabs() {
     if (listeningToTabs || typeof window === 'undefined') return
     listeningToTabs = true

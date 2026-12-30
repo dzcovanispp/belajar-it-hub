@@ -1,10 +1,4 @@
-/**
- * Site identity: production address and home-page metadata.
- *
- * This file deliberately has no DOM and no React, so it can be imported from
- * `vite.config.ts` (at build time) as well as from components (in the browser).
- * Every page address is formed here, never restated inside a component.
- */
+/** Site identity: production address and home-page metadata (no DOM). */
 
 /** Production address. Used for `canonical`, `og:url`, and `sitemap.xml`. */
 export const SITE_URL = 'https://belajar-hub.vercel.app'

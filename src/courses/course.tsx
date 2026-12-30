@@ -28,10 +28,7 @@ export interface CourseCardInfo {
   fallbackLabel: string
 }
 
-/**
- * Identity of one course. Single source of course data, used by the course
- * pages AND the portal card.
- */
+/** Course identity: one source for the course pages and the portal card. */
 export interface CourseConfig {
   /** URL prefix (e.g. `/cpp`), also the progress localStorage key. */
   id: string
@@ -93,13 +90,7 @@ export function useProgress(): ProgressApi {
   return useCourse().progress.useProgress()
 }
 
-/**
- * Full metadata for one course page (title, description, canonical,
- * og/twitter).
- *
- * The description derives from page content, so every lesson has its own
- * summary when its link is shared — not the portal's generic one.
- */
+/** Per-page metadata; the description comes from the page content. */
 export function useCoursePageMeta({
   title,
   description,

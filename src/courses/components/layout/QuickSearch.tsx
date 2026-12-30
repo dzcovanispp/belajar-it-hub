@@ -45,7 +45,7 @@ export default function QuickSearch() {
   // Unmount cleanup: leaving the course page must not leave the dialog open.
   useEffect(() => () => quickSearch.close(), [])
 
-  // Global '/' shortcut opens this dialog from any page, except while typing.
+  // '/' opens the dialog anywhere except inside an input.
   useEffect(() => {
     if (open) return
     const onKey = (event: KeyboardEvent) => {
@@ -112,8 +112,7 @@ export default function QuickSearch() {
   const results = useMemo(() => {
     const q = query.trim()
     if (!q) return catalog.allLessons.slice(0, 6)
-    // Catalog order breaks score ties, so equal results stay in lesson order
-    // (4.3 before 4.4) instead of an arbitrary sort.
+    // Catalog order breaks score ties, so results stay in lesson order.
     const order = new Map(catalog.allLessons.map((lesson, index) => [lesson.id, index]))
     return catalog.allLessons
       .map((lesson) => ({ lesson, value: score(lesson, q) }))

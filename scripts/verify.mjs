@@ -5,23 +5,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-/**
- * Checker for the material contents and the build output.
- *
- * What it checks:
- * 1. the shape of every lesson's data (summary, examples, practice tasks, cautions);
- * 2. that every code example really runs, and that its output matches what the
- *    page says (C++ is compiled, Python is executed);
- * 3. that no code example contains a blank line (keeps the copyable snippet tidy);
- * 4. every URL in `sitemap.xml` has a matching page in the app;
- * 5. `dist/` contains `robots.txt`, `sitemap.xml`, `404.html`, and the images
- *    referenced by the components;
- * 6. `vercel.json` keeps the security headers (CSP with a hash that matches the
- *    inline theme script in `index.html`, HSTS, nosniff, DENY framing).
- *
- * Run: `npm run verify` (needs `npm run build` first for points 4-5).
- * Exits with code 1 when anything fails, so it works in CI.
- */
+/** Checks lesson data, code examples, build output and security headers. */
 
 const ROOT = resolve(import.meta.dirname, '..')
 const DIST = join(ROOT, 'dist')
@@ -87,14 +71,7 @@ function tidy(text) {
   return String(text).replace(/\r/g, '').replace(/[ \t]+$/gm, '').trim()
 }
 
-/**
- * Normalise output produced through a pipe (not a terminal).
- *
- * Python's `input()` does not echo the typed text when stdin is a pipe, while
- * the material describes the terminal view (typing visible, newline included).
- * So the typed text is stripped from both sides and line separators are ignored
- * — only for examples that actually read input.
- */
+/** Normalise piped output: input() does not echo the typed text. */
 function terminalForm(text, input) {
   return stripEcho(text, input)
     .replace(/\s*\n\s*/g, ' ')
@@ -167,10 +144,7 @@ function collectExamples(course) {
 /** Input answers fed to the examples (only so programs do not hang). */
 const EXAMPLE_INPUT = '17\nBudi Santoso\n'
 
-/**
- * Special input for material whose order differs.
- * Python example 2.4 asks for the name first, then the age.
- */
+/** Input for examples whose prompt order differs. */
 const SPECIAL_INPUT = {
   'python:2.4': 'Budi\n17\n',
 }
@@ -282,13 +256,7 @@ async function checkExamples(course) {
   return { matched, total }
 }
 
-/**
- * Check the hero code-example tabs (used by the course home page).
- *
- * The hero tabs hold code fragments (not whole programs): `Fungsi` has no
- * `#include`, `Loop` has no `return 0`. So each fragment is wrapped into a
- * complete program before running, and the only requirement is "it runs".
- */
+/** Check the hero tabs: fragments are wrapped into whole programs. */
 function checkPreview(course) {
   const workDir = mkdtempSync(join(tmpdir(), `verify-hero-${course.id}-`))
   try {
@@ -384,13 +352,10 @@ async function checkBuild(urlList) {
     if (!existsSync(join(DIST, name))) report('fail', `dist/${name} is missing`)
   }
 
-  // `404.html` must really be served by the server, not shadowed by a rewrite.
-  // On Vercel, the `/(.*)` rewrite makes every URL match, so 404.html is never
-  // served and bogus URLs still get a 200.
+  // 404.html must not be shadowed by a catch-all rewrite.
   await checkVercelRewrites()
 
-  // Routes used by the components must be in the URL list (no page that exists
-  // but cannot be opened, and no page listed that the router does not know).
+  // App routes must equal the published URL list.
   await checkAppRoutes()
 }
 
@@ -405,15 +370,7 @@ async function courseIdsOnDisk() {
   })
 }
 
-/**
- * Make sure `vercel.json` is in sync with the course data and has no rule that
- * makes bogus URLs get a 200 (soft 404).
- *
- * The rules come from `scripts/vercel.mjs` (built on `scripts/pages.mjs`).
- * Here `vercel.json` is recomputed and compared with the one in the repo, so
- * adding material without running `npm run vercel:sync` is caught immediately:
- * the new lesson's deep link would 404 on refresh.
- */
+/** vercel.json must match the regenerated rules (run vercel:sync). */
 async function checkVercelRewrites() {
   const path = join(ROOT, 'vercel.json')
   if (!existsSync(path)) {
@@ -433,8 +390,7 @@ async function checkVercelRewrites() {
     )
   }
 
-  // Every valid URL needs its own rewrite, otherwise that page 404s when opened
-  // directly / refreshed.
+  // Every valid URL needs its own rewrite.
   const { sitePages } = await importFile(join(ROOT, 'scripts/pages.mjs'))
   const sources = new Set(expected.rewrites.map((rule) => rule.source))
   const missing = (await sitePages())
@@ -449,11 +405,7 @@ async function checkVercelRewrites() {
   checkSecurityHeaders(expected)
 }
 
-/**
- * The security headers must stay in place and must be structurally valid: a CSP
- * with a typo in one directive silently drops that protection, and a missing
- * frame-ancestors or script-src turns it into decoration.
- */
+/** Security headers must be present and well formed. */
 function checkSecurityHeaders(config) {
   const all = (config.headers ?? []).flatMap((rule) =>
     (rule.headers ?? []).map((header) => ({ source: rule.source, ...header })),
@@ -486,8 +438,7 @@ function checkSecurityHeaders(config) {
     report('fail', "CSP script-src has no sha256 hash for the inline theme script")
   }
 
-  // The hash must match the inline script that index.html actually ships,
-  // otherwise the browser blocks it and every page loads without a theme.
+  // The CSP hash must match the inline script index.html ships.
   const html = readFileSync(join(ROOT, 'index.html'), 'utf8')
   const inline = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)]
   if (inline.length === 1 && hash) {

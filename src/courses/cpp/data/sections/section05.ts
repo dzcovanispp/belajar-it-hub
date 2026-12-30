@@ -1,9 +1,6 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
-/**
- * Section 5: functions.
- * Metadata and lesson content live in this file.
- */
+/** Section 5: functions. */
 const content: Record<string, LessonContent> = {
   '5.1': {
     summary:

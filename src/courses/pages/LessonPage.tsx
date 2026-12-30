@@ -90,9 +90,7 @@ export default function LessonPage() {
     ? catalog.lessonNeighbors(lesson.id)
     : {}
 
-  // Tab title, description, and canonical follow the open lesson.
-  // The description uses only the lesson summary (no section blurb) so search
-  // engines that trim it do not cut mid-sentence.
+  // Metadata follows the open lesson; the summary alone keeps it untrimmed.
   useCoursePageMeta({
     title: lesson ? `${lesson.id} ${lesson.title}` : 'Materi tidak ditemukan',
     description: lesson

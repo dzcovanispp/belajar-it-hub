@@ -10,12 +10,7 @@ import type { CourseFilter } from './types'
 import { PORTAL_META } from '../site'
 import { usePageMeta } from '../seo'
 
-/**
- * Portal home: the list of available courses.
- *
- * This page lives at `/`, each course under its own prefix (`/cpp`,
- * `/python`), so there are no more domain jumps.
- */
+/** Portal home: the course list. */
 export default function PortalPage() {
   const [filter, setFilter] = useState<CourseFilter>('Semua')
 

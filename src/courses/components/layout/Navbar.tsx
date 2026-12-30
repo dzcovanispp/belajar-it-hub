@@ -63,8 +63,7 @@ export default function Navbar() {
     setMenuOpen(false)
   }, [location.pathname, location.search, location.hash])
 
-  // On a home page without progress the CTA starts outlined and turns solid
-  // once the hero has scrolled past the navbar.
+  // CTA is outlined until the hero scrolls past the navbar.
   const [pastHero, setPastHero] = useState(false)
   useEffect(() => {
     if (!onHome) {

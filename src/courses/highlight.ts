@@ -5,22 +5,14 @@ export interface CodeSegment {
   className?: string
 }
 
-/**
- * Build a highlighter for one language.
- *
- * The caller (course module) registers the grammar, so a course bundle
- * carries only its own language — not every highlight.js grammar.
- */
+/** Highlighter for one language; the caller registers the grammar. */
 export function createHighlighter(
   language: string,
   grammar: Parameters<typeof hljs.registerLanguage>[1],
 ) {
   hljs.registerLanguage(language, grammar)
 
-  /**
-   * Split code into per-line segments so each line keeps syntax colours and
-   * can be handled on its own (clicked, highlighted, etc).
-   */
+  /** Split code into per-line segments. */
   return function highlightPerLine(code: string): CodeSegment[][] {
     const html = hljs.highlight(code, { language }).value
     const root = new DOMParser().parseFromString(

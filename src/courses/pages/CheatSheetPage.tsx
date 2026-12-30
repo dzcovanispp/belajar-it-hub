@@ -15,11 +15,7 @@ function itemWeight(item: { code: string }): number {
   return 3.2 + item.code.split('\n').length * 1.2
 }
 
-/**
- * Split groups into two columns of similar estimated height, keeping source
- * order (1..k, then the rest). Stops a short column from leaving the empty
- * gap that CSS grid placement would.
- */
+/** Split groups into two columns of similar estimated height. */
 function splitIntoColumns(groups: CheatGroupView[], columnCount: number) {
   if (columnCount <= 1 || groups.length <= 1) return [groups]
 

@@ -29,13 +29,7 @@ function setCanonical(href: string) {
   element.setAttribute('href', href)
 }
 
-/**
- * Write the title, description, canonical and link-preview tags (og/twitter)
- * for the page currently open.
- *
- * Without this every page shares the metadata of the portal, so a material
- * link looks like a link to the home page when shared in chat or on social.
- */
+/** Write title, description, canonical and link-preview tags for a page. */
 export function applyPageMeta({ title, description, path, noindex }: PageMeta) {
   const url = `${SITE_URL}${path}`
   const summary = ringkas(description)

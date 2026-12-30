@@ -15,10 +15,7 @@ interface HeroBannerProps {
   allDone?: boolean
 }
 
-/**
- * Home hero banner. Every target comes from props/catalog; no lesson slug is
- * written literally here.
- */
+/** Home hero banner. */
 export default function HeroBanner({
   targetLesson,
   hasProgress,

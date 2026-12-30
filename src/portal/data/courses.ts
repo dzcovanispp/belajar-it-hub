@@ -7,13 +7,7 @@ export const courseCategories: CourseFilter[] = [
   'Teknologi & Hardware',
 ]
 
-/**
- * Portal page contents.
- *
- * Finished courses are NOT rewritten here: their card is derived from the
- * own `config.ts` of each course, so name, logo and description change in
- * that one place only. Only courses that do not exist yet are written by hand.
- */
+/** Portal page contents; released courses come from their `config.ts`. */
 export const courses: Course[] = [
   ...courseConfigs.map((config) => ({
     id: config.id,

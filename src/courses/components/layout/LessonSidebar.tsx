@@ -18,11 +18,7 @@ interface LessonSidebarProps {
   onDismiss: () => void
 }
 
-/**
- * Accordion lesson list: one group per catalog section.
- * - Wide screens: thin panel on the left, dismissible in one click.
- * - Phones: a drawer coming in from the left.
- */
+/** Lesson list: side panel on wide screens, drawer on phones. */
 export default function LessonSidebar({
   currentLessonId,
   open,
@@ -49,8 +45,7 @@ export default function LessonSidebar({
     if (current) setExpanded(current.id)
   }, [currentLessonId])
 
-  // Phone drawer: focus moves into the list, Tab is trapped inside it, Escape
-  // closes it, and the page behind is locked against scrolling.
+  // Drawer: focus trapped inside, Escape closes, body scroll locked.
   useEffect(() => {
     if (!isDrawer) return
     const aside = asideRef.current
@@ -91,9 +86,7 @@ export default function LessonSidebar({
     }
   }, [isDrawer, onDismiss])
 
-  // Wide screens: Escape also closes the panel, but only while focus is inside
-  // the list. Elsewhere (say the quick-search dialog) Escape belongs to that
-  // component and is not claimed here.
+  // Escape closes the panel only while focus is inside the list.
   useEffect(() => {
     if (!open || isDrawer) return
     const aside = asideRef.current

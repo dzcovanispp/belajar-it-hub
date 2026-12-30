@@ -1,9 +1,6 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
-/**
- * Section 2: storing data & basic arithmetic.
- * Metadata and lesson content live in this file.
- */
+/** Section 2: storing data & basic arithmetic. */
 const content: Record<string, LessonContent> = {
   '2.1': {
     summary:

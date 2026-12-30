@@ -1,10 +1,6 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
-/**
- * Section 8: classes, objects & project structure.
- * Flow of every lesson: short core idea -> code-part breakdown -> full example -> practice task.
- * Metadata and lesson content live in this file.
- */
+/** Section 8: classes, objects & project structure. */
 const content: Record<string, LessonContent> = {
   '8.1': {
     summary:
