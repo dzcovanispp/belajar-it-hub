@@ -7,17 +7,17 @@ import Container from '../layout/Container'
 import HeroCodePreview from './HeroCodePreview'
 
 interface HeroBannerProps {
-  /** Materi yang dibuka saat tombol ditekan. Kosong = belum ada materi sama sekali. */
+  /** Lesson opened when the CTA is pressed. Undefined = no lesson at all. */
   targetLesson?: CatalogLesson
-  /** Kalau sudah ada progres, label berubah jadi "Lanjut: [Materi]". */
+  /** With saved progress the label becomes "Lanjut: [Materi]". */
   hasProgress: boolean
-  /** Semua materi sudah selesai: tombol mengajak mengulang dari materi pertama. */
+  /** Every lesson done: the CTA invites a restart from the first lesson. */
   allDone?: boolean
 }
 
 /**
- * Banner utama Beranda. Semua tujuannya datang dari props/katalog,
- * tidak ada slug materi yang ditulis langsung di sini.
+ * Home hero banner. Every target comes from props/catalog; no lesson slug is
+ * written literally here.
  */
 export default function HeroBanner({
   targetLesson,
@@ -31,7 +31,7 @@ export default function HeroBanner({
     : continueMode
       ? `Lanjut: ${targetLesson?.title}`
       : 'Mulai Belajar'
-  const to = targetLesson ? routes.materi(targetLesson.slug) : routes.home
+  const to = targetLesson ? routes.lesson(targetLesson.slug) : routes.home
   const PlayIcon = allDone ? RotateCcw : continueMode ? PlayCircle : ArrowRight
 
   return (
@@ -39,7 +39,6 @@ export default function HeroBanner({
       id="beranda"
       className="relative isolate overflow-hidden bg-gradient-to-br from-hero-from via-hero-from to-hero-to pb-24 pt-10 sm:pb-28 sm:pt-14"
     >
-      {/* Pola blueprint grid putih sangat halus */}
       <div
         aria-hidden="true"
         className="hero-blueprint pointer-events-none absolute inset-0"
@@ -67,7 +66,6 @@ export default function HeroBanner({
             </span>
           </Link>
 
-          {/* Cari cepat materi, tepat di bawah tombol utama */}
           <div className="mt-4 flex justify-center lg:justify-start">
             <button
               type="button"
@@ -95,7 +93,6 @@ export default function HeroBanner({
         </div>
       </Container>
 
-      {/* Wave divider melengkung, menyatu ke latar halaman */}
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 90"

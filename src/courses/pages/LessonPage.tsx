@@ -20,7 +20,7 @@ import { useCourse, useCoursePageMeta, useProgress } from '../course'
 import { useMediaQuery, WIDE_SCREEN_QUERY } from '../hooks/useMediaQuery'
 import type { CodeExample } from '../types'
 
-/** Satu contoh kode: judul "ini untuk apa", blok kode, dan hasil di layar. */
+/** One code example: title, code block, and its on-screen output. */
 function ExampleBlock({
   example,
   index,
@@ -69,10 +69,10 @@ export default function LessonPage() {
   const lesson = slug ? catalog.findLessonBySlug(slug) : undefined
   const { isCompleted } = useProgress()
   const isWideScreen = useMediaQuery(WIDE_SCREEN_QUERY)
-  // Di HP daftar materi mulai tertutup; di layar lebar mulai terbuka.
+  // Phone: the lesson list starts closed; wide screens start it open.
   const [sidebarOpen, setSidebarOpen] = useState(isWideScreen)
 
-  // Ikuti perubahan lebar layar (misal jendela diubah ukurannya).
+  // Follow width changes, e.g. when the window gets resized.
   useEffect(() => {
     setSidebarOpen(isWideScreen)
   }, [isWideScreen])
@@ -81,7 +81,7 @@ export default function LessonPage() {
     if (!isWideScreen) setSidebarOpen(false)
   }, [isWideScreen])
 
-  /** Tombol X / latar redup / Esc: tutup panel di lebar layar mana pun. */
+  /** X, scrim, and Esc close the panel at every width (unlike onClose). */
   const dismissSidebar = useCallback(() => {
     setSidebarOpen(false)
   }, [])
@@ -90,19 +90,19 @@ export default function LessonPage() {
     ? catalog.lessonNeighbors(lesson.id)
     : {}
 
-  // Judul tab, deskripsi, dan canonical mengikuti materi yang sedang dibuka.
-  // Deskripsi hanya memakai ringkasan materi (tanpa keterangan bagian), supaya
-  // tidak terpotong di tengah kalimat saat mesin pencari memotongnya.
+  // Tab title, description, and canonical follow the open lesson.
+  // The description uses only the lesson summary (no section blurb) so search
+  // engines that trim it do not cut mid-sentence.
   useCoursePageMeta({
     title: lesson ? `${lesson.id} ${lesson.title}` : 'Materi tidak ditemukan',
     description: lesson
       ? (lesson.summary ?? lesson.title)
       : 'Materi yang kamu cari tidak ada di kursus ini.',
-    path: lesson ? routes.materi(lesson.slug) : routes.materi(slug ?? ''),
+    path: lesson ? routes.lesson(lesson.slug) : routes.lesson(slug ?? ''),
     noindex: !lesson,
   })
 
-  // Catat materi terakhir yang dibuka.
+  // Record the last opened lesson; it feeds the home resume link.
   useEffect(() => {
     if (lesson) progress.setLastLesson(lesson.id)
   }, [lesson])
@@ -117,7 +117,7 @@ export default function LessonPage() {
   const finishAndNext = () => {
     if (!lesson) return
     progress.markComplete(lesson.id)
-    navigate(nextLesson ? routes.materi(nextLesson.slug) : routes.home)
+    navigate(nextLesson ? routes.lesson(nextLesson.slug) : routes.home)
   }
 
   return (
@@ -131,7 +131,6 @@ export default function LessonPage() {
 
       <div className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 xl:px-10">
         <div className="mx-auto w-full max-w-4xl">
-          {/* Baris atas: tombol daftar materi + breadcrumb */}
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
@@ -233,7 +232,6 @@ export default function LessonPage() {
                 </div>
               )}
 
-              {/* Bedah kode: ini bagian apa, tugasnya apa */}
               {parts.length > 0 && (
                 <section aria-label="Bedah kode" className="mt-6">
                   <h2 className="flex items-center gap-2 text-base font-semibold text-ink">
@@ -258,7 +256,6 @@ export default function LessonPage() {
                 </section>
               )}
 
-              {/* Contoh kode lengkap */}
               {examples.length > 0 && (
                 <section aria-label="Contoh kode" className="mt-6">
                   <h2 className="flex items-center gap-2 text-base font-semibold text-ink">
@@ -304,7 +301,6 @@ export default function LessonPage() {
                 </div>
               )}
 
-              {/* Tugas praktik dikerjakan di editor sendiri */}
               {practice.length > 0 && (
                 <section aria-label="Tugas praktik" className="mt-8">
                   <h2 className="flex items-center gap-2 text-base font-semibold text-ink">
@@ -324,14 +320,13 @@ export default function LessonPage() {
                 </section>
               )}
 
-              {/* Navigasi bawah */}
               <nav
                 aria-label="Navigasi materi"
                 className="sticky bottom-0 z-20 mt-8 flex items-center justify-between gap-3 border-t border-line bg-page/95 py-3 backdrop-blur"
               >
                 {prevLesson ? (
                   <Link
-                    to={routes.materi(prevLesson.slug)}
+                    to={routes.lesson(prevLesson.slug)}
                     className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-soft hover:text-soft-ink"
                   >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -365,7 +360,7 @@ export default function LessonPage() {
   )
 }
 
-/** Materi yang belum punya isi (summary/kode kosong). */
+/** A lesson with no content written yet (empty summary/code). */
 function EmptyLesson({
   lesson,
   nextLesson,
@@ -396,7 +391,7 @@ function EmptyLesson({
         </Link>
         {nextLesson && (
           <Link
-            to={routes.materi(nextLesson.slug)}
+            to={routes.lesson(nextLesson.slug)}
             className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
           >
             Materi Berikutnya

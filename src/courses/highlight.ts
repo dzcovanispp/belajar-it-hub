@@ -6,10 +6,10 @@ export interface CodeSegment {
 }
 
 /**
- * Bikin fungsi highlight untuk satu bahasa.
+ * Build a highlighter for one language.
  *
- * Grammar-nya didaftarkan oleh pemanggil (modul kursus), jadi bundel satu
- * kursus hanya membawa grammar bahasanya sendiri — bukan semua bahasa.
+ * The caller (course module) registers the grammar, so a course bundle
+ * carries only its own language — not every highlight.js grammar.
  */
 export function createHighlighter(
   language: string,
@@ -18,8 +18,8 @@ export function createHighlighter(
   hljs.registerLanguage(language, grammar)
 
   /**
-   * Pecah kode jadi potongan per baris biar tiap baris bisa diberi warna
-   * sintaks sekaligus diperlakukan sendiri (diklik, disorot, dsb).
+   * Split code into per-line segments so each line keeps syntax colours and
+   * can be handled on its own (clicked, highlighted, etc).
    */
   return function highlightPerLine(code: string): CodeSegment[][] {
     const html = hljs.highlight(code, { language }).value

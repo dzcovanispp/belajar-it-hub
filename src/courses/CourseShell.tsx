@@ -10,9 +10,9 @@ import HomePage from './pages/HomePage'
 import LessonPage from './pages/LessonPage'
 
 /**
- * Isi halaman kursus. Dipisah dari CourseShell supaya bisa memakai
- * useCourse() (butuh Provider yang sudah terpasang di atasnya).
- * Pola rute di sini RELATIF terhadap prefix kursus, contoh `/cpp` + `materi/:slug`.
+ * Course page body. Split from CourseShell so it can call useCourse() — the
+ * provider must already be mounted above it. Route patterns here are
+ * RELATIVE to the course prefix, e.g. `/cpp` + `materi/:slug`.
  */
 function CoursePages() {
   const { routes } = useCourse()
@@ -21,12 +21,13 @@ function CoursePages() {
     <main>
       <Routes>
         <Route index element={<HomePage />} />
-        <Route path={routes.patterns.materi} element={<LessonPage />} />
-        <Route path={routes.patterns.ringkasan} element={<CheatSheetPage />} />
+        <Route path={routes.patterns.lesson} element={<LessonPage />} />
+        <Route path={routes.patterns.cheatSheet} element={<CheatSheetPage />} />
         {/*
-         * Alamat asing di dalam prefix kursus menampilkan halaman 404, bukan
-         * dialihkan diam-diam ke beranda kursus: server sudah membalas 404 untuk
-         * alamat itu, jadi halaman yang terlihat harus sama dengan statusnya.
+         * Unknown addresses under the course prefix render the 404 page
+         * instead of silently redirecting to the course home: the server
+         * already answers 404 for them, so the visible page must match the
+         * status.
          */}
         <Route path="*" element={<NotFoundPage embedded />} />
       </Routes>
@@ -35,9 +36,9 @@ function CoursePages() {
 }
 
 /**
- * Kerangka satu kursus: tema, Navbar, halaman, dan kotak cari cepat.
- * Komponen di dalamnya tidak tahu kursus apa yang sedang dibuka — semua data
- * datang dari context, jadi C++ dan Python memakai kode yang sama persis.
+ * Frame of one course: theme, Navbar, pages, and quick search. Components
+ * inside never know which course is open — all data comes from context, so
+ * C++ and Python run on exactly the same code.
  */
 export default function CourseShell({ course }: { course: CourseRuntime }) {
   return (

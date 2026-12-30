@@ -1,8 +1,9 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
 /**
- * Bagian 3: Membuat Program Bisa Memilih.
- * Alur tiap materi: inti singkat -> bedah bagian kode -> contoh lengkap -> tugas praktik.
+ * Section 3: making the program choose.
+ * Flow of every lesson: short core idea -> code-part breakdown -> full example -> practice task.
+ * Metadata and lesson content live in this file.
  */
 const content: Record<string, LessonContent> = {
   '3.1': {
@@ -295,7 +296,6 @@ const content: Record<string, LessonContent> = {
   },
 }
 
-/** Bagian 3: Membuat Program Bisa Memilih. */
 export const section: SectionModule = {
   id: 3,
   title: 'Membuat Program Bisa Memilih',

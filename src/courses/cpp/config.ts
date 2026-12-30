@@ -1,6 +1,6 @@
 import type { CourseConfig } from '../course'
 
-/** Identitas kursus C++. Satu sumber untuk halaman kursus dan kartu portal. */
+/** C++ course identity. Single source for the course page and the portal card. */
 export const cppConfig: CourseConfig = {
   id: 'cpp',
   name: 'Belajar C++',

@@ -11,10 +11,10 @@ import { PORTAL_META } from '../site'
 import { usePageMeta } from '../seo'
 
 /**
- * Beranda portal: daftar kursus yang tersedia.
+ * Portal home: the list of available courses.
  *
- * Halaman ini tinggal di `/`, kursus tinggal di prefix masing-masing
- * (`/cpp`, `/python`), jadi tidak ada lompatan domain lagi.
+ * This page lives at `/`, each course under its own prefix (`/cpp`,
+ * `/python`), so there are no more domain jumps.
  */
 export default function PortalPage() {
   const [filter, setFilter] = useState<CourseFilter>('Semua')

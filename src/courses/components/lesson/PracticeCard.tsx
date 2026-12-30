@@ -2,8 +2,8 @@ import { ListChecks, Terminal } from 'lucide-react'
 import type { PracticeTask } from '../../types'
 
 /**
- * Kartu satu tugas praktik. Tugas dikerjakan pengguna di editor sendiri,
- * jadi tidak ada kotak jawaban atau tombol cek di sini.
+ * One practice-task card. The user solves it in their own editor, so there is
+ * no answer field and no check button here.
  */
 export default function PracticeCard({
   task,

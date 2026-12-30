@@ -1,6 +1,9 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
-/** Bagian 2: Menyimpan Data & Hitungan Dasar. */
+/**
+ * Section 2: storing data & basic arithmetic.
+ * Metadata and lesson content live in this file.
+ */
 const content: Record<string, LessonContent> = {
   '2.1': {
     summary:
@@ -434,7 +437,6 @@ const content: Record<string, LessonContent> = {
   },
 }
 
-/** Bagian 2: Menyimpan Data & Hitungan Dasar. */
 export const section: SectionModule = {
   id: 2,
   title: 'Menyimpan Data & Hitungan Dasar',

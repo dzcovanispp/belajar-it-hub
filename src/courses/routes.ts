@@ -1,27 +1,28 @@
 /**
- * Alamat halaman satu kursus.
+ * Page addresses for a single course.
  *
- * Kursus tinggal di bawah satu prefix (contoh `/cpp`), jadi semua alamat
- * dibentuk dari prefix itu. Tidak ada string alamat yang ditulis ulang di
- * komponen.
+ * Every course lives under one prefix (for example `/cpp`), so all addresses
+ * are derived from that prefix. No component writes an address string itself.
  */
 export interface CourseRoutes {
-  /** Prefix kursus, contoh: `/cpp`. */
+  /** Course prefix, for example `/cpp`. */
   base: string
-  /** Beranda kursus. */
+  /** Course home page. */
   home: string
-  /** Halaman contekan sintaks. */
-  ringkasan: string
-  /** Beranda + anchor peta bagian. */
-  petaBagian: string
-  /** Id elemen peta bagian (dipakai untuk scroll ke anchor). */
-  petaAnchorId: string
-  /** Alamat satu materi, contoh: `/cpp/materi/1-2-program-pertama`. */
-  materi: (slug: string) => string
-  /** Pola rute RELATIF untuk React Router di dalam prefix kursus. */
+  /** Syntax cheat sheet page. */
+  cheatSheet: string
+  /** Course home page plus the section map anchor. */
+  sectionsMap: string
+  /** Element id of the section map (used to scroll to the anchor). */
+  sectionsAnchorId: string
+  /** Address of one lesson, for example `/cpp/materi/1-2-program-pertama`. */
+  lesson: (slug: string) => string
+  /** RELATIVE route patterns for React Router inside the course prefix. */
   patterns: {
-    materi: string
-    ringkasan: string
+    /** URL segment stays Indonesian because the public address is `/materi/`. */
+    lesson: string
+    /** URL segment stays Indonesian because the public address is `/ringkasan`. */
+    cheatSheet: string
   }
 }
 
@@ -30,13 +31,13 @@ export function createCourseRoutes(id: string): CourseRoutes {
   return {
     base,
     home: base,
-    ringkasan: `${base}/ringkasan`,
-    petaBagian: `${base}#peta-bagian`,
-    petaAnchorId: 'peta-bagian',
-    materi: (slug: string) => `${base}/materi/${slug}`,
+    cheatSheet: `${base}/ringkasan`,
+    sectionsMap: `${base}#peta-bagian`,
+    sectionsAnchorId: 'peta-bagian',
+    lesson: (slug: string) => `${base}/materi/${slug}`,
     patterns: {
-      materi: 'materi/:slug',
-      ringkasan: 'ringkasan',
+      lesson: 'materi/:slug',
+      cheatSheet: 'ringkasan',
     },
   }
 }

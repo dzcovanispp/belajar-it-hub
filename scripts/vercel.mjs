@@ -1,40 +1,75 @@
+import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { rewriteKursus } from './pages.mjs'
+import { courseRewrites } from './pages.mjs'
 
 /**
- * Pembuat `vercel.json`.
+ * Generator of `vercel.json`.
  *
- * Satu-satunya sumber aturan rewrite adalah data kursus (`scripts/pages.mjs`),
- * bukan tulisan tangan. Tiap alamat sah dapat satu aturan rewrite sendiri, jadi
- * alamat yang tidak terdaftar tidak cocok dengan apa pun dan Vercel menyajikan
- * `404.html` dengan status 404 (bukan 200 berisi halaman "tidak ditemukan").
+ * The only source of the rewrite rules is the course data (`scripts/pages.mjs`),
+ * never hand-written rules. Every valid URL gets its own rewrite rule, so an
+ * unlisted URL matches nothing and Vercel serves `404.html` with status 404
+ * (instead of 200 containing a "not found" page).
  *
- * `vercel.json` tetap harus ada di repo karena Vercel membacanya sebelum build.
- * Karena itu berkasnya dihasilkan lalu di-commit, dan `npm run build` memeriksa
- * kecocokannya (`--periksa`) supaya tidak pernah tertinggal dari data materi.
+ * `vercel.json` still has to exist in the repo because Vercel reads it before
+ * building. That is why the file is generated and then committed, and why
+ * `npm run build` checks that it matches (`--periksa`) so it never falls behind
+ * the material data.
  *
- * Jalankan:
- *   node scripts/vercel.mjs            tulis ulang vercel.json
- *   node scripts/vercel.mjs --periksa  gagal kalau vercel.json tidak sinkron
+ * Run:
+ *   node scripts/vercel.mjs            rewrite vercel.json
+ *   node scripts/vercel.mjs --periksa  fail if vercel.json is out of sync
  */
 
 const ROOT = resolve(import.meta.dirname, '..')
-const BERKAS = join(ROOT, 'vercel.json')
+const FILE_PATH = join(ROOT, 'vercel.json')
 
-/** Header keamanan dan cache. Bagian ini tidak bergantung pada data materi. */
+/**
+ * Security, CSP and cache headers. This part does not depend on the material
+ * data; the CSP hash is computed from the inline theme script in index.html.
+ */
 const HEADERS = [
   {
     source: '/(.*)',
     headers: [
+      // Only 'self' scripts plus the single inline theme script, matched by
+      // hash. No third-party origin is allowed to run code, load styles, fonts
+      // or images, so an injected <script src=...> or <img> fails outright.
+      {
+        key: 'Content-Security-Policy',
+        value: [
+          "default-src 'self'",
+          "script-src 'self' '__THEME_SCRIPT_HASH__'",
+          "style-src 'self' 'unsafe-inline'",
+          "img-src 'self' data:",
+          "font-src 'self'",
+          "connect-src 'self'",
+          "object-src 'none'",
+          "base-uri 'self'",
+          "form-action 'none'",
+          "frame-ancestors 'none'",
+          'upgrade-insecure-requests',
+        ].join('; '),
+      },
+      {
+        key: 'Strict-Transport-Security',
+        value: 'max-age=63072000; includeSubDomains; preload',
+      },
       { key: 'X-Content-Type-Options', value: 'nosniff' },
       { key: 'X-Frame-Options', value: 'DENY' },
       { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
       {
         key: 'Permissions-Policy',
-        value: 'camera=(), microphone=(), geolocation=()',
+        value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
       },
     ],
+  },
+  {
+    // HTML must revalidate every load: the rewrite rules are generated per URL,
+    // so a stale HTML page would keep pointing at assets from an older deploy.
+    source: '/(.*)',
+    has: [{ type: 'header', key: 'accept', value: '.*text/html.*' }],
+    headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }],
   },
   {
     source: '/assets/(.*)',
@@ -47,25 +82,34 @@ const HEADERS = [
   },
 ]
 
-/** Isi `vercel.json` sebagai objek. */
-export async function bangunVercel() {
+/** The contents of `vercel.json` as an object. */
+export async function buildVercel() {
+  const cspHash = themeScriptHash()
+
   return {
     $schema: 'https://openapi.vercel.sh/vercel.json',
-    // Alamat dengan garis miring di akhir dibuang dulu (308) supaya aturan
-    // rewrite per alamat tetap kena. Tanpa ini `/cpp/materi/x/` tidak cocok.
+    // Trailing-slash URLs are stripped first (308) so the per-URL rewrite rules
+    // still apply. Without this, `/cpp/materi/x/` matches nothing.
     trailingSlash: false,
-    headers: HEADERS,
-    rewrites: await rewriteKursus(),
+    headers: HEADERS.map((rule) => ({
+      ...rule,
+      headers: rule.headers.map((header) =>
+        header.value.includes('__THEME_SCRIPT_HASH__')
+          ? { ...header, value: header.value.replace('__THEME_SCRIPT_HASH__', cspHash) }
+          : header,
+      ),
+    })),
+    rewrites: await courseRewrites(),
   }
 }
 
-/** Isi `vercel.json` sebagai teks siap tulis. */
-export async function teksVercel() {
-  return `${JSON.stringify(await bangunVercel(), null, 2)}\n`
+/** The contents of `vercel.json` as text ready to write. */
+export async function vercelText() {
+  return `${JSON.stringify(await buildVercel(), null, 2)}\n`
 }
 
-/** Alamat ngawur ini tidak boleh cocok dengan aturan apa pun. */
-const CONTOH_NGAWUR = [
+/** These bogus URLs must not match any rule. */
+const BOGUS_PATHS = [
   '/aku-ngawur',
   '/cpp/ngawur',
   '/python/ngawur',
@@ -76,68 +120,92 @@ const CONTOH_NGAWUR = [
 ]
 
 /**
- * Periksa aturan rewrite: semua alamat sah harus punya aturan (kalau tidak,
- * deep link mati saat di-refresh), dan alamat ngawur tidak boleh punya aturan
- * (kalau punya, jadinya soft 404 lagi).
+ * SHA-256 of the single inline script in index.html, in the `sha256-<base64>`
+ * form a CSP expects.
  *
- * Ini bukan mesin Vercel, hanya pencocokan sumber aturan persis — cukup untuk
- * menangkap salah tulis dan aturan pola `/(.*)` yang tidak diinginkan.
+ * A hash lets the CSP run that one script while forbidding every other inline
+ * script, so injected markup cannot execute. It is computed from index.html
+ * rather than typed by hand, so it can never drift: edit the script and
+ * `npm run build` fails until `npm run vercel:sync` is committed.
  */
-export function periksaAturan(config) {
-  const masalah = []
-  const sumber = (config.rewrites ?? []).map((aturan) => aturan.source)
+function themeScriptHash() {
+  const html = readFileSync(join(ROOT, 'index.html'), 'utf8')
+  const inline = [
+    ...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g),
+  ].map((match) => match[1])
 
-  for (const pattern of sumber) {
-    if (/[*()]/.test(pattern)) {
-      masalah.push(`rewrite berpola "${pattern}" membuat alamat ngawur ikut cocok (soft 404)`)
-    }
+  if (inline.length !== 1) {
+    throw new Error(
+      `index.html must contain exactly one inline script, found ${inline.length}`,
+    )
   }
 
-  for (const path of CONTOH_NGAWUR) {
-    if (sumber.includes(path)) masalah.push(`alamat ngawur "${path}" justru punya rewrite`)
-  }
-
-  for (const aturan of config.rewrites ?? []) {
-    if (aturan.destination !== '/index.html') {
-      masalah.push(`rewrite "${aturan.source}" tidak menuju /index.html`)
-    }
-  }
-
-  return masalah
+  return `sha256-${createHash('sha256').update(inline[0], 'utf8').digest('base64')}`
 }
 
-/** Bagian utama: hanya jalan kalau berkas ini yang dipanggil, bukan di-import. */
-const dijalankanLangsung =
+/**
+ * Check the rewrite rules: every valid URL must have a rule (otherwise deep
+ * links die on refresh), and bogus URLs must not have one (otherwise we are
+ * back to soft 404s).
+ *
+ * This is not the Vercel engine, just exact source-pattern matching — enough to
+ * catch typos and unwanted `/(.*)` pattern rules.
+ */
+export function checkRules(config) {
+  const problems = []
+  const sources = (config.rewrites ?? []).map((rule) => rule.source)
+
+  for (const pattern of sources) {
+    if (/[*()]/.test(pattern)) {
+      problems.push(`pattern rewrite "${pattern}" lets bogus URLs match too (soft 404)`)
+    }
+  }
+
+  for (const path of BOGUS_PATHS) {
+    if (sources.includes(path)) problems.push(`bogus URL "${path}" has a rewrite after all`)
+  }
+
+  for (const rule of config.rewrites ?? []) {
+    if (rule.destination !== '/index.html') {
+      problems.push(`rewrite "${rule.source}" does not point at /index.html`)
+    }
+  }
+
+  return problems
+}
+
+/** Main section: only runs when this file is invoked, not when it is imported. */
+const runDirectly =
   process.argv[1] !== undefined && resolve(process.argv[1]) === resolve(import.meta.filename)
 
-if (dijalankanLangsung) {
-  const target = await teksVercel()
-  const sekarang = (() => {
+if (runDirectly) {
+  const target = await vercelText()
+  const current = (() => {
     try {
-      return readFileSync(BERKAS, 'utf8')
+      return readFileSync(FILE_PATH, 'utf8')
     } catch {
       return ''
     }
   })()
 
   const config = JSON.parse(target)
-  const masalahAturan = periksaAturan(config)
-  if (masalahAturan.length) {
-    for (const baris of masalahAturan) console.error(`  GAGAL ${baris}`)
+  const ruleProblems = checkRules(config)
+  if (ruleProblems.length) {
+    for (const line of ruleProblems) console.error(`  FAIL ${line}`)
     process.exit(1)
   }
 
   if (process.argv.includes('--periksa')) {
-    if (sekarang !== target) {
-      console.error('  GAGAL vercel.json tidak sinkron dengan data kursus')
-      console.error('        jalankan: npm run vercel:sync lalu commit hasilnya')
+    if (current !== target) {
+      console.error('  FAIL vercel.json is out of sync with the course data')
+      console.error('        run: npm run vercel:sync, then commit the result')
       process.exit(1)
     }
     console.log(
-      `  ok   vercel.json sinkron: ${config.rewrites.length} alamat, tanpa pola catch-all`,
+      `  ok   vercel.json in sync: ${config.rewrites.length} URLs, no catch-all pattern`,
     )
   } else {
-    writeFileSync(BERKAS, target)
-    console.log(`vercel.json: ${config.rewrites.length} alamat ditulis`)
+    writeFileSync(FILE_PATH, target)
+    console.log(`vercel.json: ${config.rewrites.length} URLs written`)
   }
 }

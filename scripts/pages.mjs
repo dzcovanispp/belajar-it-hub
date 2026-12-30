@@ -3,19 +3,19 @@ import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 /**
- * Daftar alamat halaman yang harus bisa dibuka.
+ * List of page URLs that must be reachable.
  *
- * Dibentuk dari data kursus (folder `src/courses/<id>/config.ts` + slug di
- * `data/sections/section*.ts`), jadi menambah materi atau kursus otomatis ikut
- * masuk sitemap dan pemeriksaan tautan. Dipakai `scripts/seo.mjs` dan
+ * Built from the course data (`src/courses/<id>/config.ts` + the slugs in
+ * `data/sections/section*.ts`), so adding material or a course automatically
+ * lands in the sitemap and the link checks. Used by `scripts/seo.mjs` and
  * `scripts/verify.mjs`.
  */
 
 const ROOT = resolve(import.meta.dirname, '..')
 const COURSES = join(ROOT, 'src/courses')
 
-/** Semua id kursus: folder yang punya `config.ts`. */
-export function daftarKursus() {
+/** All course ids: folders that have a `config.ts`. */
+export function courseIds() {
   return readdirSync(COURSES)
     .filter((name) => {
       try {
@@ -27,8 +27,8 @@ export function daftarKursus() {
     .sort()
 }
 
-/** Semua slug materi satu kursus, urut sesuai nomor berkas bagiannya. */
-export async function slugMateri(courseId) {
+/** All lesson slugs of one course, ordered by their section file number. */
+export async function lessonSlugs(courseId) {
   const dir = join(COURSES, courseId, 'data/sections')
   const files = readdirSync(dir)
     .filter((name) => /^section\d+\.ts$/.test(name))
@@ -42,17 +42,17 @@ export async function slugMateri(courseId) {
   return slugs
 }
 
-/** Semua alamat halaman, urut dari beranda lalu per kursus. */
+/** All page URLs, ordered from the home page then course by course. */
 export async function sitePages() {
   const { PORTAL_META } = await import(pathToFileURL(join(ROOT, 'src/site.ts')).href)
 
-  const halaman = [{ path: PORTAL_META.path, priority: '1.0', changefreq: 'weekly' }]
+  const pages = [{ path: PORTAL_META.path, priority: '1.0', changefreq: 'weekly' }]
 
-  for (const id of daftarKursus()) {
-    halaman.push({ path: `/${id}`, priority: '0.9', changefreq: 'weekly' })
-    halaman.push({ path: `/${id}/ringkasan`, priority: '0.7', changefreq: 'monthly' })
-    for (const slug of await slugMateri(id)) {
-      halaman.push({
+  for (const id of courseIds()) {
+    pages.push({ path: `/${id}`, priority: '0.9', changefreq: 'weekly' })
+    pages.push({ path: `/${id}/ringkasan`, priority: '0.7', changefreq: 'monthly' })
+    for (const slug of await lessonSlugs(id)) {
+      pages.push({
         path: `/${id}/materi/${slug}`,
         priority: '0.8',
         changefreq: 'monthly',
@@ -60,40 +60,39 @@ export async function sitePages() {
     }
   }
 
-  return halaman
+  return pages
 }
 
 /**
- * Aturan rewrite SPA untuk `vercel.json`, satu aturan per alamat yang sah.
+ * SPA rewrite rules for `vercel.json`, one rule per valid URL.
  *
- * Sengaja TIDAK memakai pola `/<kursus>/(.*)`: pola itu membuat alamat apa pun
- * di bawah prefix kursus cocok, sehingga alamat ngawur dibalas 200 berisi
- * halaman "tidak ditemukan" (soft 404) dan ikut terindeks mesin pencari.
- * Dengan satu aturan per alamat, yang tidak terdaftar jatuh ke `404.html`
- * dengan status 404 sesungguhnya.
+ * Deliberately NOT using the `/<course>/(.*)` pattern: that makes any URL under
+ * a course prefix match, so bogus URLs get served 200 with a "not found" page
+ * (a soft 404) and search engines index them. With one rule per URL, anything
+ * not listed falls through to `404.html` with a real 404 status.
  */
-export async function rewriteKursus() {
+export async function courseRewrites() {
   return (await sitePages())
-    .map((halaman) => halaman.path)
+    .map((page) => page.path)
     .filter((path) => path !== '/')
     .map((path) => ({ source: path, destination: '/index.html' }))
 }
 
-/** Satu baris `<url>` untuk sitemap. */
+/** One `<url>` line for the sitemap. */
 export function urlEntry({ path, priority, changefreq }, siteUrl) {
   return `  <url><loc>${siteUrl}${path}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`
 }
 
-/** Baca `SITE_URL` dari `src/site.ts` (satu sumber dengan komponen). */
+/** Read `SITE_URL` from `src/site.ts` (single source, shared with the components). */
 export async function siteUrl() {
   const mod = await import(pathToFileURL(join(ROOT, 'src/site.ts')).href)
   return mod.SITE_URL
 }
 
-/** Isi lengkap `sitemap.xml`. */
+/** Full contents of `sitemap.xml`. */
 export async function buildSitemap() {
   const base = await siteUrl()
-  const urls = (await sitePages()).map((halaman) => urlEntry(halaman, base))
+  const urls = (await sitePages()).map((page) => urlEntry(page, base))
 
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -104,7 +103,7 @@ export async function buildSitemap() {
   ].join('\n')
 }
 
-/** Isi `robots.txt`. */
+/** Contents of `robots.txt`. */
 export async function buildRobots() {
   const base = await siteUrl()
   return ['User-agent: *', 'Allow: /', '', `Sitemap: ${base}/sitemap.xml`, ''].join('\n')

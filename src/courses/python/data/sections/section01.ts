@@ -1,9 +1,9 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
 /**
- * Bagian 1: Kenalan & Program Pertama.
- * Alur tiap materi: inti singkat -> bedah bagian kode -> contoh lengkap -> tugas praktik.
- * Tugas praktik dikerjakan di editor sendiri, jadi tidak ada jawaban tertulis.
+ * Section 1: first contact & the first program.
+ * Flow of every lesson: short core idea -> code-part breakdown -> full example -> practice task.
+ * Metadata and lesson content live in this file.
  */
 const content: Record<string, LessonContent> = {
   '1.1': {
@@ -250,7 +250,6 @@ const content: Record<string, LessonContent> = {
   },
 }
 
-/** Bagian 1: Kenalan & Program Pertama. Metadata + isi materi ada di satu file ini. */
 export const section: SectionModule = {
   id: 1,
   title: 'Kenalan & Program Pertama',

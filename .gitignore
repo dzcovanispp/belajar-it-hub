@@ -5,21 +5,21 @@ dist-ssr
 .DS_Store
 *.tsbuildinfo
 
-# semua catatan markdown tidak ikut ke repo, kecuali README
+# Working notes stay out of the repo; only the README is published.
 *.md
 !README.md
 
-# dokumen kerja internal (tidak untuk publik)
+# Internal working documents (not for the public repo).
 AGENTS.md
 CURRICULUM.md
 SPEC.md
 TASKS.md
 
-# bahan revisi mentah (logo sudah diolah ke public/)
+# Raw revision material (logos are processed into public/).
 revisi/
 
-# arsip materi versi lama - tidak ikut di-deploy
+# Old material archive — never deployed.
 .archive/
 
-# folder CLI Vercel
+# Vercel CLI state (contains project/env ids).
 .vercel

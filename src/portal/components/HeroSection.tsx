@@ -13,11 +13,10 @@ export default function HeroSection({
 }: HeroSectionProps) {
   return (
     <section className="hero-ambient relative overflow-hidden">
-      {/* Subtle dot grid yang memudar mulus ke latar halaman */}
+      {/* Dot grid that fades smoothly into the page background */}
       <div className="hero-dots pointer-events-none absolute inset-0" aria-hidden="true" />
 
       <div className="shell relative grid items-center gap-8 pb-4 pt-10 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-12 lg:pb-6">
-        {/* Sisi kiri: fokus aksi */}
         <div className="min-w-0">
           <h1 className="heading-glow text-[32px] font-extrabold leading-[1.1] tracking-tight sm:text-[42px] lg:text-[52px]">
             Belajar IT dari Nol
@@ -30,7 +29,6 @@ export default function HeroSection({
             Pilih materi, baca singkat, langsung latihan.
           </p>
 
-          {/* Pill filter kategori */}
           <div
             className="fade-up mt-6 flex flex-wrap items-center gap-2"
             style={{ animationDelay: '140ms' }}
@@ -56,11 +54,10 @@ export default function HeroSection({
           </div>
         </div>
 
-        {/* Sisi kanan: visual ekosistem IT */}
         <HeroVisual />
       </div>
 
-      {/* Wave divider mulus menyatu ke latar #161436 */}
+      {/* Wave divider: fill-page keeps it flush with the #161436 page background */}
       <svg
         viewBox="0 0 1440 90"
         preserveAspectRatio="none"

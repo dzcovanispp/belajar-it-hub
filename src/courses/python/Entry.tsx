@@ -2,8 +2,9 @@ import CourseShell from '../CourseShell'
 import { pythonCourse } from '.'
 
 /**
- * Pintu masuk kursus Python.
- * Dimuat terpisah (lazy) supaya membuka portal tidak ikut menarik 35 materi Python.
+ * Python course entry point.
+ * Lazy-loaded as its own chunk so opening the portal never pulls in the
+ * 35 Python lessons.
  */
 export default function PythonEntry() {
   return <CourseShell course={pythonCourse} />

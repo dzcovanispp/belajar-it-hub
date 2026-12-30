@@ -5,7 +5,7 @@ import type { Course } from '../types'
 
 interface CourseCardProps {
   course: Course
-  /** Urutan kartu untuk jeda animasi masuk (stagger). */
+  /** Card position, used to stagger the entrance animation. */
   index?: number
 }
 

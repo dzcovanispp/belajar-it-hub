@@ -1,4 +1,4 @@
-name: Periksa
+name: Check
 
 on:
   push:
@@ -6,27 +6,45 @@ on:
   pull_request:
   workflow_dispatch:
 
-jobs:
-  bangun-dan-periksa:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Ambil kode
-        uses: actions/checkout@v4
+# Read-only token; no job here needs to write to the repository.
+permissions:
+  contents: read
 
-      - name: Pasang Node
+# One run per branch: a new push cancels the previous still-running check.
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
-      - name: Pasang dependensi
+      - name: Install dependencies
         run: npm ci
 
-      - name: Periksa tipe
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
         run: npm run typecheck
 
       - name: Build
         run: npm run build
 
-      - name: Periksa isi materi
+      - name: Check material contents
         run: npm run verify
+
+      - name: Audit dependencies
+        run: npm audit --omit=dev --audit-level=high

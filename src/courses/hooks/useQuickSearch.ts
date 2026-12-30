@@ -1,9 +1,9 @@
 import { useSyncExternalStore } from 'react'
 
 /**
- * Status buka/tutup modal Cari Cepat, disimpan di satu tempat.
- * Dipakai tombol di Hero Beranda dan modal QuickSearch (yang dipasang di App),
- * jadi tidak perlu saling mengirim props antar komponen.
+ * Open/closed state of the Quick Search modal, held in one place. Used by
+ * the home hero button and the QuickSearch modal (mounted in App), so the
+ * components do not thread props through each other.
  */
 let open = false
 const listeners = new Set<() => void>()

@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
 
-/** Batas layar lebar (desktop): dipakai untuk bedakan panel samping vs laci HP. */
+/**
+ * Wide-screen (desktop) breakpoint: separates the side panel from the
+ * mobile drawer.
+ */
 export const WIDE_SCREEN_QUERY = '(min-width: 1024px)'
 
 /**
- * Pantau media query dan ikut berubah saat jendela diubah ukurannya.
- * Menggantikan pengecekan `window.matchMedia` yang ditulis ulang di banyak tempat.
+ * Track a media query and update when the window is resized. Replaces
+ * `window.matchMedia` checks rewritten in many places.
  */
 export function useMediaQuery(query: string): boolean {
   const [matches, setMatches] = useState(() => window.matchMedia(query).matches)

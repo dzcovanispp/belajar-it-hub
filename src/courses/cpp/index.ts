@@ -10,8 +10,9 @@ import { cppPreviewTabs } from './preview'
 import { cheatSheet } from './data/cheatsheet'
 
 /**
- * Semua bagian didaftarkan otomatis dari file `data/sections/sectionXX.ts`.
- * Menambah bagian baru cukup: buat `section09.ts` yang mengekspor `section`.
+ * All sections register themselves automatically from `data/sections/sectionXX.ts`
+ * via import.meta.glob. Adding a section only means creating `section09.ts`
+ * that exports `section`.
  */
 const modules = import.meta.glob<SectionModule>('./data/sections/section*.ts', {
   eager: true,
@@ -20,7 +21,12 @@ const modules = import.meta.glob<SectionModule>('./data/sections/section*.ts', {
 
 const catalog = buildCatalog(Object.values(modules))
 
-/** Satu kursus utuh: identitas, alamat, katalog, contekan, progres. */
+/**
+ * One complete course: identity, routes, catalog, cheatsheet, progress.
+ * Registers only its own highlight.js grammar, so the bundle carries one
+ * language instead of all of them. The Set of known lesson ids lets the
+ * progress store drop stale ids from localStorage rather than count them.
+ */
 export const cppCourse: CourseRuntime = {
   config: cppConfig,
   routes: createCourseRoutes(cppConfig.id),

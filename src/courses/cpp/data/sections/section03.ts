@@ -1,6 +1,9 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
-/** Bagian 3: Percabangan. */
+/**
+ * Section 3: branching.
+ * Metadata and lesson content live in this file.
+ */
 const content: Record<string, LessonContent> = {
   '3.1': {
     summary:
@@ -355,7 +358,6 @@ const content: Record<string, LessonContent> = {
   },
 }
 
-/** Bagian 3: Percabangan. */
 export const section: SectionModule = {
   id: 3,
   title: 'Percabangan',

@@ -1,8 +1,9 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
 /**
- * Bagian 6: Menyimpan Banyak Data Sekaligus.
- * Alur tiap materi: inti singkat -> bedah bagian kode -> contoh lengkap -> tugas praktik.
+ * Section 6: storing many values at once.
+ * Flow of every lesson: short core idea -> code-part breakdown -> full example -> practice task.
+ * Metadata and lesson content live in this file.
  */
 const content: Record<string, LessonContent> = {
   '6.1': {
@@ -374,7 +375,6 @@ const content: Record<string, LessonContent> = {
   },
 }
 
-/** Bagian 6: Menyimpan Banyak Data Sekaligus. */
 export const section: SectionModule = {
   id: 6,
   title: 'Menyimpan Banyak Data Sekaligus',

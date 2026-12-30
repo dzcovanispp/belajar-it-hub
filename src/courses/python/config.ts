@@ -1,6 +1,6 @@
 import type { CourseConfig } from '../course'
 
-/** Identitas kursus Python. Satu sumber untuk halaman kursus dan kartu portal. */
+/** Python course identity. Single source for the course page and the portal card. */
 export const pythonConfig: CourseConfig = {
   id: 'python',
   name: 'Belajar Python',

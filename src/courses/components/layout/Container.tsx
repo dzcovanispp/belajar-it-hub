@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 
 /**
- * Pembungkus lebar konten. Dipakai Navbar, hero, Beranda, materi, dan ringkasan
- * supaya semuanya memakai lebar penuh layar dengan jarak tepi yang sama.
- * Tidak ada batas max-w, jadi di layar laptop/lebar tidak ada ruang kosong di kiri-kanan.
+ * Content-width wrapper used by Navbar, hero, Beranda, lesson and summary
+ * views, so all of them share the same screen-edge padding.
+ * No max-w cap: full-bleed on wide screens, no empty space at the sides.
  */
 export default function Container({
   id,

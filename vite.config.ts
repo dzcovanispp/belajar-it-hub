@@ -4,18 +4,18 @@ import tailwindcss from '@tailwindcss/vite'
 import { courseConfigs } from './src/courses/list'
 
 /**
- * Prefix semua kursus, contoh `/cpp,/python`.
- * Dipakai script tema di `index.html` supaya daftar kursus tidak ditulis dua kali.
+ * Prefix of every course, e.g. `/cpp,/python`.
+ * Used by the theme script in `index.html` so the course list is not written twice.
  */
 function coursePrefixes(): string {
   return courseConfigs.map((config) => `/${config.id}`).join(',')
 }
 
 /**
- * Isi `__KURSUS_PREFIX__` di `index.html` dengan daftar prefix kursus.
+ * Fill `__KURSUS_PREFIX__` in `index.html` with the list of course prefixes.
  *
- * `sitemap.xml`, `robots.txt`, dan `404.html` dibuat oleh `scripts/seo.mjs`
- * sesudah build, karena berkas itu butuh membaca seluruh data materi.
+ * `sitemap.xml`, `robots.txt` and `404.html` are created by `scripts/seo.mjs`
+ * after the build, because those files need to read all the material data.
  */
 function hubMeta() {
   return {

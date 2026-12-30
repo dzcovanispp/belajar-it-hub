@@ -16,8 +16,8 @@ export default function HomePage() {
       ? 0
       : Math.round((doneCount / catalog.totalLessons) * 100)
 
-  // Hero cuma bilang "Lanjut: ..." kalau memang sudah ada progres.
-  // Pemula total tetap melihat "Mulai Belajar".
+  // The hero only says "Lanjut: ..." once real progress exists; a complete
+  // beginner still sees "Mulai Belajar".
   const nextLesson = catalog.resumeLesson(completed, lastLessonId)
   const allDone = catalog.isCourseComplete(completed)
 
@@ -32,7 +32,7 @@ export default function HomePage() {
       <InfoStrip />
 
       <Container
-        id={routes.petaAnchorId}
+        id={routes.sectionsAnchorId}
         className="scroll-mt-20 pb-16 pt-10 sm:pt-14"
       >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -88,7 +88,7 @@ export default function HomePage() {
             return (
               <Link
                 key={section.id}
-                to={first ? routes.materi(first.slug) : routes.home}
+                to={first ? routes.lesson(first.slug) : routes.home}
                 className="group flex flex-col rounded-2xl border border-line bg-surface p-5 shadow-[0_8px_24px_-14px_rgba(30,41,59,0.28)] transition-all hover:-translate-y-0.5 hover:border-hero-to/60"
               >
                 <div className="flex items-start gap-3">

@@ -1,6 +1,9 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
-/** Bagian 8: Dasar Class & Object (OOP). */
+/**
+ * Section 8: class & object basics (OOP).
+ * Metadata and lesson content live in this file.
+ */
 const content: Record<string, LessonContent> = {
   '8.1': {
     summary:
@@ -391,7 +394,6 @@ const content: Record<string, LessonContent> = {
   },
 }
 
-/** Bagian 8: Dasar Class & Object (OOP). */
 export const section: SectionModule = {
   id: 8,
   title: 'Dasar Class & Object (OOP)',

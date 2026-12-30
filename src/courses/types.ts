@@ -1,97 +1,97 @@
-/** Satu baris kode beserta penjelasan singkat (1 kalimat). */
+/** One code line with a one-sentence explanation. */
 export interface CodeLine {
   code: string
   note: string
 }
 
-/** Satu bagian kode dan tugasnya, misal `print(...)` atau `if`. */
+/** One code fragment and its job, e.g. `print(...)` or `if`. */
 export interface CodePart {
-  /** Potongan kode / nama fungsi / bagian yang dibahas. */
+  /** Code fragment, function name, or construct being discussed. */
   part: string
-  /** Tugasnya apa, 1 kalimat pendek. */
+  /** What it does, one short sentence. */
   role: string
 }
 
 /**
- * Satu contoh kode lengkap yang siap disalin ke editor.
- * Judul menjawab "kode ini untuk apa", `codeLines` menjawab "baris ini untuk apa".
+ * A complete code example, ready to copy into an editor. The title answers
+ * "what is this code for", `codeLines` answer "what is this line for".
  */
 export interface CodeExample {
-  /** Kode ini untuk apa, 1 kalimat. */
+  /** What the code is for, one sentence. */
   title: string
-  /** Baris kode + catatan per baris. */
+  /** Code lines with per-line notes. */
   codeLines: CodeLine[]
-  /** Teks yang tampil di layar kalau program dijalankan. */
+  /** Text shown on screen when the program runs. */
   output?: string
 }
 
 /**
- * Tugas praktik untuk dikerjakan di editor sendiri (bukan di dalam web).
- * Tidak ada jawaban otomatis di sini.
+ * Hands-on task done in the learner's own editor (not inside the web app).
+ * No automatic answers here.
  */
 export interface PracticeTask {
   title: string
-  /** Perintah utama, 1–2 kalimat. */
+  /** Main instruction, 1–2 sentences. */
   goal: string
-  /** Langkah pengerjaan, urut dari atas ke bawah. */
+  /** Steps in order, top to bottom. */
   steps: string[]
-  /** Hasil yang seharusnya tampil kalau programnya benar. */
+  /** Result that should appear when the program is correct. */
   expect?: string
-  /** Tantangan tambahan kalau sudah berhasil (opsional). */
+  /** Optional extra challenge once the task works. */
   extra?: string
 }
 
-/** Isi lengkap satu materi (bagian yang boleh kosong saat belum ditulis). */
+/** Full content of one lesson; every field may stay empty until written. */
 export interface LessonContent {
-  /** Inti materi, maksimal 2 kalimat. */
+  /** Core of the lesson, max 2 sentences. */
   summary?: string
-  /** Kata kunci tambahan untuk pencarian cepat. */
+  /** Extra keywords for quick search. */
   keywords?: string[]
-  /** Bedah bagian kode: ini untuk apa, itu untuk apa. */
+  /** Code breakdown: what each piece does. */
   parts?: CodePart[]
-  /** Contoh kode lengkap (minimal 1). */
+  /** Complete code examples (at least one). */
   examples?: CodeExample[]
-  /** Tugas praktik di editor sendiri. */
   practice?: PracticeTask[]
-  /** Jebakan umum, maksimal 3 poin. */
+  /** Common pitfalls, max 3 bullets. */
   cautions?: string[]
 }
 
-/** Kerangka satu materi: identitas + isi (boleh belum ada). */
+/** Lesson skeleton: identity plus content that may not exist yet. */
 export interface Lesson extends LessonContent {
-  /** Contoh: "1.2" */
+  /** Lesson number, e.g. "1.2". */
   id: string
-  /** Alamat di URL, contoh: "1-2-program-pertama-print" */
+  /** URL segment, e.g. "1-2-program-pertama-print". */
   slug: string
   title: string
 }
 
-/** Bahan satu bagian yang ditulis di sectionXX.ts (satu file = satu bagian). */
+/**
+ * Material for one section, written in sectionXX.ts (one file = one section).
+ */
 export interface SectionModule {
-  /** Nomor bagian, contoh: 1 */
+  /** Section number, e.g. 1. */
   id: number
   title: string
-  /** Satu kalimat ringkas isi bagian. */
+  /** One-sentence overview of the section. */
   summary: string
-  /** Daftar materi bagian ini. */
   lessons: Array<Pick<Lesson, 'id' | 'slug' | 'title' | 'keywords'>>
-  /** Isi lengkap tiap materi, dikunci dengan id materi. */
+  /** Full content of each lesson, keyed by lesson id. */
   content: Record<string, LessonContent | undefined>
 }
 
 export interface Section {
-  /** 1 sampai 8 */
+  /** 1 through 8. */
   id: number
   title: string
-  /** Satu kalimat ringkas isi bagian. */
+  /** One-sentence overview of the section. */
   summary: string
   lessons: Lesson[]
 }
 
-/** Progres belajar yang disimpan di localStorage. */
+/** Learning progress persisted in localStorage. */
 export interface ProgressState {
-  /** Daftar id materi yang sudah selesai. */
+  /** Ids of lessons already completed. */
   completed: string[]
-  /** Materi terakhir yang dibuka. */
+  /** Last lesson opened. */
   lastLessonId: string | null
 }

@@ -1,11 +1,11 @@
 import { useLayoutEffect } from 'react'
 
-/** Tema yang tersedia. Nilainya sama dengan blok `html[data-theme="..."]` di index.css. */
+/** Available themes. The values match the `html[data-theme="..."]` blocks in index.css. */
 export type ThemeName = 'portal' | 'cpp' | 'python'
 
 /**
- * Pasang tema pada <html> sebelum browser menggambar halaman, supaya tidak ada
- * kedip warna saat pindah dari portal (gelap) ke kursus (terang) atau sebaliknya.
+ * Set the theme on <html> before the browser paints, so there is no colour
+ * flash when moving from the portal (dark) to a course (light) or back.
  */
 export default function ThemeScope({ theme }: { theme: ThemeName }) {
   useLayoutEffect(() => {

@@ -1,6 +1,6 @@
 import type { PreviewTab } from '../preview'
 
-/** Contoh kode pendek + arti tiap barisnya (bahasa sesederhana materi). */
+/** Short code samples + what each line means (wording as plain as the lessons). */
 export const pythonPreviewTabs: PreviewTab[] = [
   {
     id: 'output',

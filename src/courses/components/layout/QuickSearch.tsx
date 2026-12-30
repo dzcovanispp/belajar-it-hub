@@ -19,7 +19,7 @@ function scoreToken(lesson: CatalogLesson, token: string): number {
   return 0
 }
 
-/** Semua kata dalam pencarian harus cocok; nilainya dijumlah supaya yang paling pas di atas. */
+/** Every token must match; scores are summed so the closest match ranks first. */
 function score(lesson: CatalogLesson, query: string): number {
   const tokens = query.toLowerCase().split(/\s+/).filter(Boolean)
   if (tokens.length === 0) return 0
@@ -42,10 +42,10 @@ export default function QuickSearch() {
   const open = useQuickSearchOpen()
   const onClose = quickSearch.close
 
-  // Kalau halaman kursus ditinggal (pindah ke portal), modal jangan tertinggal terbuka.
+  // Unmount cleanup: leaving the course page must not leave the dialog open.
   useEffect(() => () => quickSearch.close(), [])
 
-  // Pintasan `/` membuka modal ini dari halaman mana pun (kecuali sedang mengetik).
+  // Global '/' shortcut opens this dialog from any page, except while typing.
   useEffect(() => {
     if (open) return
     const onKey = (event: KeyboardEvent) => {
@@ -83,7 +83,7 @@ export default function QuickSearch() {
         onClose()
         return
       }
-      // Biarkan Tab berputar di dalam kotak pencarian saja.
+      // Tab is trapped inside the search dialog.
       if (event.key !== 'Tab') return
       const focusables = dialogRef.current?.querySelectorAll<HTMLElement>(
         'input, button:not([disabled])',
@@ -104,7 +104,7 @@ export default function QuickSearch() {
       window.clearTimeout(timer)
       document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', onKey)
-      // Kembalikan fokus ke tombol yang tadi dipakai membuka pencarian.
+      // Focus returns to the element that opened the search.
       previousFocus?.focus()
     }
   }, [open, onClose])
@@ -112,8 +112,8 @@ export default function QuickSearch() {
   const results = useMemo(() => {
     const q = query.trim()
     if (!q) return catalog.allLessons.slice(0, 6)
-    // Urutan katalog dipakai sebagai penentu seri, supaya hasil yang nilainya
-    // sama tetap urut materi (4.3 sebelum 4.4), bukan urutan acak sort.
+    // Catalog order breaks score ties, so equal results stay in lesson order
+    // (4.3 before 4.4) instead of an arbitrary sort.
     const order = new Map(catalog.allLessons.map((lesson, index) => [lesson.id, index]))
     return catalog.allLessons
       .map((lesson) => ({ lesson, value: score(lesson, q) }))
@@ -127,7 +127,7 @@ export default function QuickSearch() {
       .map((item) => item.lesson)
   }, [query, catalog])
 
-  // Hasil berubah (ketik atau dibuka ulang): sorotan kembali ke hasil teratas.
+  // New query or reopened dialog: the highlight resets to the top result.
   useEffect(() => {
     setActiveIndex(0)
   }, [query, open])
@@ -135,7 +135,7 @@ export default function QuickSearch() {
   if (!open) return null
 
   const go = (lesson: CatalogLesson) => {
-    navigate(routes.materi(lesson.slug))
+    navigate(routes.lesson(lesson.slug))
     onClose()
   }
 

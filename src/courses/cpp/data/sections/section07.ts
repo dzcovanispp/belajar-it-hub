@@ -1,6 +1,9 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
-/** Bagian 7: Memori, Pointer, Struct. */
+/**
+ * Section 7: memory, pointers & structs.
+ * Metadata and lesson content live in this file.
+ */
 const content: Record<string, LessonContent> = {
   '7.1': {
     summary:
@@ -367,7 +370,6 @@ const content: Record<string, LessonContent> = {
   },
 }
 
-/** Bagian 7: Memori, Pointer, Struct. */
 export const section: SectionModule = {
   id: 7,
   title: 'Memori, Pointer, Struct',

@@ -1,8 +1,9 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
 /**
- * Bagian 4: Mengulang Perintah Otomatis (Loop).
- * Alur tiap materi: inti singkat -> bedah bagian kode -> contoh lengkap -> tugas praktik.
+ * Section 4: repeating commands automatically (loops).
+ * Flow of every lesson: short core idea -> code-part breakdown -> full example -> practice task.
+ * Metadata and lesson content live in this file.
  */
 const content: Record<string, LessonContent> = {
   '4.1': {
@@ -328,7 +329,6 @@ const content: Record<string, LessonContent> = {
   },
 }
 
-/** Bagian 4: Mengulang Perintah Otomatis (Loop). */
 export const section: SectionModule = {
   id: 4,
   title: 'Mengulang Perintah Otomatis (Loop)',

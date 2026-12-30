@@ -1,26 +1,25 @@
 import type { Lesson, Section, SectionModule } from './types'
 
-/** Satu materi lengkap dengan info bagiannya (dipakai pencarian & navigasi). */
+/** A lesson plus its section info (used by search and navigation). */
 export interface CatalogLesson extends Lesson {
   sectionId: number
   sectionTitle: string
 }
 
 /**
- * Katalog satu kursus.
+ * Catalog for one course.
  *
- * Semua perhitungan yang butuh daftar materi ada di sini, jadi komponen cuma
- * memanggil fungsi dan tidak pernah menghitung ulang sendiri.
+ * Every computation over the lesson list lives here, so components call
+ * functions instead of recomputing anything themselves.
  */
 export interface Catalog {
   sections: Section[]
-  /** Semua materi dalam urutan belajar (1.1 → 8.x). */
+  /** All lessons in learning order (1.1 → 8.x). */
   allLessons: CatalogLesson[]
   totalLessons: number
   totalSections: number
   countCompletedLessons: (completed: string[]) => number
   findLessonBySlug: (slug: string) => CatalogLesson | undefined
-  findSectionByLessonId: (lessonId: string) => Section | undefined
   lessonNeighbors: (lessonId: string) => {
     prev?: CatalogLesson
     next?: CatalogLesson
@@ -41,8 +40,8 @@ function mergeKeywords(
 }
 
 /**
- * Susun katalog dari file `sectionXX.ts` milik satu kursus.
- * Menambah bagian baru cukup: buat `section09.ts` yang mengekspor `section`.
+ * Build a catalog from a course's `sectionXX.ts` modules.
+ * Adding a section: create `section09.ts` exporting `section`, nothing else.
  */
 export function buildCatalog(modules: SectionModule[]): Catalog {
   const sectionModules = [...modules].sort((a, b) => a.id - b.id)
@@ -80,11 +79,6 @@ export function buildCatalog(modules: SectionModule[]): Catalog {
   const findLessonBySlug = (slug: string): CatalogLesson | undefined =>
     allLessons.find((lesson) => lesson.slug === slug)
 
-  const findSectionByLessonId = (lessonId: string): Section | undefined =>
-    sections.find((section) =>
-      section.lessons.some((lesson) => lesson.id === lessonId),
-    )
-
   const lessonNeighbors = (lessonId: string) => {
     const index = allLessons.findIndex((lesson) => lesson.id === lessonId)
     if (index < 0) return {}
@@ -102,9 +96,9 @@ export function buildCatalog(modules: SectionModule[]): Catalog {
     allLessons.every((lesson) => completed.includes(lesson.id))
 
   /**
-   * Materi yang dibuka tombol "Lanjut Belajar": materi terakhir yang dibuka
-   * kalau belum selesai, kalau tidak materi pertama yang belum selesai;
-   * kalau semua selesai, mulai lagi dari materi pertama.
+   * Lesson opened by the "Lanjut Belajar" button: the last opened lesson if
+   * still unfinished, otherwise the first unfinished one; when everything is
+   * done, restart at the first lesson.
    */
   const resumeLesson = (
     completed: string[],
@@ -124,7 +118,6 @@ export function buildCatalog(modules: SectionModule[]): Catalog {
     totalSections: sections.length,
     countCompletedLessons,
     findLessonBySlug,
-    findSectionByLessonId,
     lessonNeighbors,
     firstUnfinishedLesson,
     isCourseComplete,

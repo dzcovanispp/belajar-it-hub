@@ -1,23 +1,23 @@
 /* ============================================================================
-   Tema tunggal untuk portal + semua kursus.
+   One theme system for the portal + every course.
 
-   Cara kerja:
-   1. Setiap warna punya nama semantik (--t-*), bukan nama warna.
-      Contoh: --t-accent, bukan --t-biru-tua.
-   2. Nilai --t-* ditukar per tema lewat atribut <html data-theme="...">.
-      Portal = indigo gelap, kursus = terang.
-   3. Blok @theme inline di bawah memetakan --t-* jadi utility Tailwind
-      (bg-accent, text-ink, dst) SEHINGGA utility tersebut membaca nilai
-      runtime. `inline` wajib: tanpa itu nilainya dikunci di :root dan
-      pergantian tema per halaman tidak jalan.
+   How it works:
+   1. Every colour has a semantic name (--t-*), not a colour name.
+      E.g. --t-accent, not --t-dark-blue.
+   2. The --t-* values are swapped per theme via <html data-theme="...">.
+      Portal = dark indigo, courses = light.
+   3. The @theme inline block below maps --t-* onto Tailwind utilities
+      (bg-accent, text-ink, ...) so those utilities read the RUNTIME value.
+      `inline` is mandatory: without it the values get locked to :root and
+      per-page theme switching stops working.
 
-   Menambah kursus baru = tambah satu blok html[data-theme="..."] di sini,
-   tidak perlu menyentuh komponen.
+   Adding a course = add one html[data-theme="..."] block here, no component
+   has to be touched.
    ========================================================================== */
 @import "tailwindcss";
 
 @theme inline {
-  /* --- dipakai portal dan semua kursus --- */
+  /* --- shared by the portal and every course --- */
   --color-page: var(--t-page);
   --color-surface: var(--t-surface);
   --color-line: var(--t-line);
@@ -37,7 +37,7 @@
   --color-warn-soft: var(--t-warn-soft);
   --color-warn-ink: var(--t-warn-ink);
 
-  /* --- khusus portal (tema gelap) --- */
+  /* --- portal only (dark theme) --- */
   --color-card: var(--t-card);
   --color-muted: var(--t-muted);
   --color-gold: var(--t-gold);
@@ -61,8 +61,8 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Nilai warna per tema.
-   :root dipakai sebelum JS menentukan tema (sekadar latar netral terang).
+   Colour values per theme.
+   :root applies before JS picks a theme (just a neutral light background).
    --------------------------------------------------------------------------- */
 
 :root {
@@ -87,7 +87,7 @@
   --t-focus: #1d4e89;
 }
 
-/* Portal: indigo gelap, aksen emas. */
+/* Portal: dark indigo, gold accent. */
 html[data-theme="portal"] {
   --t-page: #161436;
   --t-surface: #232056;
@@ -111,7 +111,7 @@ html[data-theme="portal"] {
   --t-code-num: #c4b5fd;
   --t-code-dim: #9aa4d6;
   --t-focus: #f7c948;
-  /* Portal memakai hero-cta untuk cincin fokus & tombol emas. */
+  /* Portal reuses hero-cta for the focus ring and the gold buttons. */
   --t-hero-from: #f7c948;
   --t-hero-to: #fde047;
   --t-hero-cta: #f7c948;
@@ -119,7 +119,7 @@ html[data-theme="portal"] {
   --t-hero-cta-ink: #161436;
 }
 
-/* Kursus C++: biru tua → biru sedang, tombol hero putih. */
+/* C++ course: dark blue -> mid blue, white hero button. */
 html[data-theme="cpp"] {
   --t-page: #f5f8fc;
   --t-surface: #ffffff;
@@ -142,7 +142,7 @@ html[data-theme="cpp"] {
   --t-focus: #3b6fd8;
 }
 
-/* Kursus Python: biru → biru, tombol hero kuning lembut. */
+/* Python course: blue -> blue, soft yellow hero button. */
 html[data-theme="python"] {
   --t-page: #f5f8fc;
   --t-surface: #ffffff;
@@ -179,7 +179,7 @@ html[data-theme="python"] {
     overflow-x: hidden;
   }
 
-  /* Cincin fokus yang jelas saat pindah pakai keyboard (Tab). */
+  /* Clearly visible focus ring when tabbing through the page. */
   :focus-visible {
     outline: 2px solid var(--t-focus);
     outline-offset: 2px;
@@ -188,13 +188,13 @@ html[data-theme="python"] {
 }
 
 @layer utilities {
-  /* Scrollbar lembut agar tidak mencolok */
+  /* Thin scrollbar so it stays out of the way */
   .scroll-soft {
     scrollbar-width: thin;
     scrollbar-color: #c3cedc transparent;
   }
 
-  /* Pola blueprint grid putih sangat halus untuk latar hero kursus */
+  /* Very faint white blueprint grid for course hero backgrounds */
   .hero-blueprint {
     background-image:
       linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
@@ -202,7 +202,7 @@ html[data-theme="python"] {
     background-size: 34px 34px;
   }
 
-  /* Masuk pelan dari bawah (dipasang bertahap lewat animationDelay) */
+  /* Enters from below, staggered per element via animationDelay */
   .fade-up {
     animation: fade-up 380ms ease-out both;
   }
@@ -220,10 +220,10 @@ html[data-theme="python"] {
 }
 
 /* ===========================================================================
-   Bagian khusus portal (tema gelap indigo).
+   Portal-specific rules (dark indigo theme).
    =========================================================================== */
 
-/* Kontainer full-width proporsional (1360px) untuk semua blok portal. */
+/* Proportional full-width container (1360px) for every portal block. */
 .shell {
   margin-inline: auto;
   width: 100%;
@@ -243,7 +243,6 @@ html[data-theme="python"] {
   }
 }
 
-/* Latar hero: gradasi indigo + semburat glow biru & ungu sangat tipis. */
 .hero-ambient {
   background-color: var(--t-page);
   background-image:
@@ -260,7 +259,6 @@ html[data-theme="python"] {
     linear-gradient(155deg, #1e2157 0%, #2b256f 52%, #211b52 100%);
 }
 
-/* Pola titik sangat halus yang memudar ke bawah. */
 .hero-dots {
   background-image: radial-gradient(
     rgba(255, 255, 255, 0.08) 1px,
@@ -282,7 +280,7 @@ html[data-theme="python"] {
   );
 }
 
-/* Semburat glow hero yang melayang pelan: bikin latar terasa hidup. */
+/* Slowly drifting hero glow: keeps the background from looking flat. */
 .hero-ambient::before {
   content: "";
   position: absolute;
@@ -317,7 +315,6 @@ html[data-theme="python"] {
   }
 }
 
-/* Kilau tipis yang menyapu judul hero, pelan saja. */
 .heading-glow {
   background: linear-gradient(
     100deg,
@@ -346,7 +343,6 @@ html[data-theme="python"] {
   }
 }
 
-/* Aura di belakang kartu kode berdenyut halus. */
 .aura-pulse {
   animation: aura-pulse 9s ease-in-out infinite alternate;
 }
@@ -362,7 +358,6 @@ html[data-theme="python"] {
   }
 }
 
-/* Bingkai gradasi kartu kode bergeser pelan. */
 .code-frame {
   background-size: 200% 200%;
   animation: frame-shift 10s ease-in-out infinite alternate;
@@ -377,7 +372,7 @@ html[data-theme="python"] {
   }
 }
 
-/* Cuplikan kode berganti halus antara C++ dan Python. */
+/* The two code snippets cross-fade: C++ first, then Python. */
 @keyframes snippet-a {
   0%,
   40% {
@@ -414,7 +409,6 @@ html[data-theme="python"] {
   animation: snippet-b 12s ease-in-out infinite;
 }
 
-/* Hover taktil kartu materi sesuai aksen masing-masing materi. */
 .course-card {
   transition:
     transform 250ms ease-out,
@@ -438,7 +432,7 @@ html[data-theme="python"] {
     0 0 0 1px rgba(247, 201, 72, 0.2);
 }
 
-/* Sembunyikan tombol clear bawaan browser; pakai tombol × sendiri. */
+/* Hide the native clear button of the browser; the app draws its own ×. */
 .search-input::-webkit-search-cancel-button,
 .search-input::-webkit-search-decoration {
   -webkit-appearance: none;
@@ -446,14 +440,14 @@ html[data-theme="python"] {
 }
 
 /* ===========================================================================
-   Warna sintaks kode (highlight.js), dipisah per tema kursus.
-   Semua kombinasi >= 4.5:1 di atas latar --t-code.
+   Code syntax colours (highlight.js), split per course theme.
+   Every combination is >= 4.5:1 on the --t-code background.
    =========================================================================== */
 
-/* C++: keluarga biru + putih. */
+/* C++: blue + white family. */
 html[data-theme="cpp"] .hljs-comment,
 html[data-theme="cpp"] .hljs-quote {
-  /* #8496ad hanya 3.85:1 di atas baris aktif, jadi dipakai versi lebih terang. */
+  /* #8496ad is only 3.85:1 on the active line, so a lighter variant is used. */
   color: #9aa9bd;
   font-style: italic;
 }
@@ -497,7 +491,7 @@ html[data-theme="cpp"] .hljs-punctuation {
   color: #cbd5e1;
 }
 
-/* Python: biru–kuning lembut. */
+/* Python: soft blue-yellow. */
 html[data-theme="python"] .hljs-comment,
 html[data-theme="python"] .hljs-quote {
   color: #93a5ba;
@@ -545,7 +539,7 @@ html[data-theme="python"] .hljs-punctuation {
 }
 
 /* ===========================================================================
-   Hormati preferensi pengguna: matikan semua gerakan.
+   Respect the stated preference of the user: switch off all motion.
    =========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   html {

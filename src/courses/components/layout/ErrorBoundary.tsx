@@ -10,8 +10,8 @@ interface ErrorBoundaryState {
 }
 
 /**
- * Jaring pengaman terakhir: kalau ada komponen yang error saat tampil,
- * halaman tidak jadi putih kosong. Pengguna dapat pesan singkat dan tombol muat ulang.
+ * Last-resort guard: a component throwing during render still leaves a usable
+ * page instead of a blank white one, with a short message and a reload button.
  */
 export default class ErrorBoundary extends Component<
   ErrorBoundaryProps,
@@ -30,7 +30,7 @@ export default class ErrorBoundary extends Component<
   render() {
     if (!this.state.error) return this.props.children
 
-    // Kalau yang gagal adalah halaman kursus, tawarkan kembali ke kursus itu.
+    // If a course page is what failed, the link offers that course back.
     const coursePrefix =
       ['/cpp', '/python'].find((prefix) =>
         window.location.pathname.startsWith(prefix),

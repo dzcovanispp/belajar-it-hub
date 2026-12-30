@@ -1,8 +1,9 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
 /**
- * Bagian 7: Teks, File & Error.
- * Alur tiap materi: inti singkat -> bedah bagian kode -> contoh lengkap -> tugas praktik.
+ * Section 7: text, files & errors.
+ * Flow of every lesson: short core idea -> code-part breakdown -> full example -> practice task.
+ * Metadata and lesson content live in this file.
  */
 const content: Record<string, LessonContent> = {
   '7.1': {
@@ -307,7 +308,6 @@ const content: Record<string, LessonContent> = {
   },
 }
 
-/** Bagian 7: Teks, File & Error. */
 export const section: SectionModule = {
   id: 7,
   title: 'Teks, File & Error',

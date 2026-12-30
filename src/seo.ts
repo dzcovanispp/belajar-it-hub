@@ -4,7 +4,7 @@ import type { PageMeta } from './site'
 
 export type { PageMeta }
 
-/** Pasang atau perbarui satu <meta> di <head>. */
+/** Insert or update one <meta> tag in <head>. */
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
   const selector = `meta[${attr}="${key}"]`
   let element = document.head.querySelector<HTMLMetaElement>(selector)
@@ -16,7 +16,7 @@ function setMeta(attr: 'name' | 'property', key: string, content: string) {
   element.setAttribute('content', content)
 }
 
-/** Pasang atau perbarui <link rel="canonical">. */
+/** Insert or update <link rel="canonical">. */
 function setCanonical(href: string) {
   let element = document.head.querySelector<HTMLLinkElement>(
     'link[rel="canonical"]',
@@ -30,27 +30,27 @@ function setCanonical(href: string) {
 }
 
 /**
- * Tulis judul, deskripsi, canonical, dan tag pratinjau tautan (og/twitter)
- * sesuai halaman yang sedang dibuka.
+ * Write the title, description, canonical and link-preview tags (og/twitter)
+ * for the page currently open.
  *
- * Tanpa ini semua halaman berbagi metadata portal, sehingga tautan materi
- * tampil seperti tautan beranda saat dibagikan ke chat atau media sosial.
+ * Without this every page shares the metadata of the portal, so a material
+ * link looks like a link to the home page when shared in chat or on social.
  */
 export function applyPageMeta({ title, description, path, noindex }: PageMeta) {
   const url = `${SITE_URL}${path}`
-  const isi = ringkas(description)
+  const summary = ringkas(description)
 
   document.title = title
-  setMeta('name', 'description', isi)
+  setMeta('name', 'description', summary)
   setMeta('property', 'og:title', title)
-  setMeta('property', 'og:description', isi)
+  setMeta('property', 'og:description', summary)
   setMeta('property', 'og:url', url)
   setMeta('name', 'twitter:title', title)
-  setMeta('name', 'twitter:description', isi)
+  setMeta('name', 'twitter:description', summary)
 
   if (noindex) {
-    // Halaman yang tidak boleh diindeks juga tidak boleh punya canonical:
-    // canonical dipakai mesin pencari untuk memilih versi resmi sebuah alamat.
+    // A page that must not be indexed must not carry a canonical either:
+    // search engines use canonical to pick the official version of an address.
     setMeta('name', 'robots', 'noindex, follow')
     document.head.querySelector('link[rel="canonical"]')?.remove()
   } else {
@@ -59,7 +59,7 @@ export function applyPageMeta({ title, description, path, noindex }: PageMeta) {
   }
 }
 
-/** Versi hook: metadata diperbarui setiap kali isinya berubah. */
+/** Hook form: metadata is rewritten whenever its contents change. */
 export function usePageMeta({ title, description, path, noindex }: PageMeta) {
   useEffect(() => {
     applyPageMeta({ title, description, path, noindex })

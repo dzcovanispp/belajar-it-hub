@@ -2,8 +2,8 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
 /**
- * Cari elemen berdasarkan id dari hash URL tanpa melempar error.
- * Hash seperti `#123` atau `#peta%20bagian` cuma menghasilkan null, tidak bikin halaman blank.
+ * Resolve the URL hash to an element without throwing.
+ * Hashes like `#123` or `#peta%20bagian` just yield null, never a blank page.
  */
 function findTarget(hash: string): Element | null {
   try {
@@ -14,19 +14,19 @@ function findTarget(hash: string): Element | null {
   }
 }
 
-/** Batas menunggu elemen tujuan muncul (materi kursus dimuat terpisah/lazy). */
-const BATAS_TUNGGU_MS = 10_000
+/** Upper bound on waiting for the target element to exist (course material is lazy-loaded). */
+const WAIT_LIMIT_MS = 10_000
 
 /**
- * Scroll ke anchor (#peta-bagian) setelah pindah halaman,
- * atau ke atas untuk halaman baru.
+ * Scroll to an anchor (#peta-bagian) after a navigation,
+ * or to the top for a fresh page.
  */
 export default function ScrollToHash() {
   const { pathname, hash, key } = useLocation()
 
   useEffect(() => {
     if (!hash) {
-      // 'instant' supaya halaman baru langsung terlihat dari atas, tidak meluncur pelan.
+      // 'instant' so a new page opens at the top instead of gliding down slowly.
       window.scrollTo({ top: 0, behavior: 'instant' })
       return
     }
@@ -36,55 +36,55 @@ export default function ScrollToHash() {
     ).matches
 
     /**
-     * Halaman kursus dimuat terpisah (lazy), jadi saat tautan ber-hash dibuka
-     * langsung dari browser, elemen tujuannya belum ada pada render pertama.
+     * Course pages are lazy chunks, so when a hashed link is opened directly
+     * from the browser the target element does not exist on the first render.
      *
-     * Patokannya waktu, bukan jumlah frame: kunjungan pertama (cache kosong)
-     * bisa butuh >2 detik untuk mengunduh chunk kursus, sedangkan hitungan
-     * frame berhenti lebih awal dan anchor tidak pernah tergulir.
+     * The deadline is wall-clock time, not a frame count: a first visit (cold
+     * cache) can need >2s to download the course chunk, whereas a frame budget
+     * stops early and the anchor never gets scrolled to.
      */
     let raf = 0
-    let berhenti = false
-    const mulai = performance.now()
+    let stopped = false
+    const started = performance.now()
 
-    // Kalau pengunjung sudah menggulir sendiri, jangan rebut kendali layar.
-    const saatTombolDitekan = (event: KeyboardEvent) => {
-      const tombolGulir = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']
-      if (tombolGulir.includes(event.key)) bersihkan()
+    // Once the visitor scrolls on their own, stop fighting for the viewport.
+    const onScrollKey = (event: KeyboardEvent) => {
+      const scrollKeys = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']
+      if (scrollKeys.includes(event.key)) cleanup()
     }
 
-    const bersihkan = () => {
-      berhenti = true
+    const cleanup = () => {
+      stopped = true
       window.cancelAnimationFrame(raf)
-      window.removeEventListener('wheel', bersihkan)
-      window.removeEventListener('touchstart', bersihkan)
-      window.removeEventListener('keydown', saatTombolDitekan)
+      window.removeEventListener('wheel', cleanup)
+      window.removeEventListener('touchstart', cleanup)
+      window.removeEventListener('keydown', onScrollKey)
     }
 
     const attempt = () => {
-      if (berhenti) return
+      if (stopped) return
       const target = findTarget(hash)
       if (target) {
-        bersihkan()
+        cleanup()
         target.scrollIntoView({
           behavior: reduceMotion ? 'instant' : 'smooth',
           block: 'start',
         })
         return
       }
-      if (performance.now() - mulai < BATAS_TUNGGU_MS) {
+      if (performance.now() - started < WAIT_LIMIT_MS) {
         raf = window.requestAnimationFrame(attempt)
       } else {
-        bersihkan()
+        cleanup()
       }
     }
 
-    window.addEventListener('wheel', bersihkan, { passive: true, once: true })
-    window.addEventListener('touchstart', bersihkan, { passive: true, once: true })
-    window.addEventListener('keydown', saatTombolDitekan)
+    window.addEventListener('wheel', cleanup, { passive: true, once: true })
+    window.addEventListener('touchstart', cleanup, { passive: true, once: true })
+    window.addEventListener('keydown', onScrollKey)
 
     raf = window.requestAnimationFrame(attempt)
-    return bersihkan
+    return cleanup
   }, [pathname, hash, key])
 
   return null

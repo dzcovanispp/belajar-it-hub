@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { CheckCircle2, RotateCcw } from 'lucide-react'
 import { useCourse, useProgress } from '../../course'
 
-/** Tombol reset progres di Beranda. Progres cuma tersimpan di browser ini. */
+/** Home progress-reset button. Progress lives only in this browser. */
 export default function ProgressTools() {
   const [message, setMessage] = useState<string | null>(null)
   const { progress } = useCourse()

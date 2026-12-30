@@ -3,11 +3,11 @@ import { cppConfig } from './cpp/config'
 import { pythonConfig } from './python/config'
 
 /**
- * Daftar kursus. Hanya berisi identitas (file `config.ts` tiap kursus),
- * bukan materi — jadi portal tetap ringan walau kursusnya banyak.
+ * Course registry. Identity only (each course's `config.ts`), no lesson
+ * content — the portal stays light even with many courses.
  *
- * Menambah kursus: buat `courses/<id>/config.ts`, impor di sini, lalu
- * tambahkan rutenya di `App.tsx`.
+ * Adding a course: create `courses/<id>/config.ts`, import it here, then add
+ * its route in `App.tsx`.
  */
 export const courseConfigs: CourseConfig[] = [cppConfig, pythonConfig]
 
@@ -16,7 +16,7 @@ export interface CourseLink {
   name: string
   shortName: string
   logo: string
-  /** Alamat beranda kursus, contoh `/cpp`. */
+  /** Course home route, e.g. `/cpp`. */
   home: string
 }
 
@@ -28,7 +28,7 @@ export const courseLinks: CourseLink[] = courseConfigs.map((config) => ({
   home: `/${config.id}`,
 }))
 
-/** Kursus lain selain `id` (dipakai menu "Pindah kursus" di Navbar). */
+/** Other courses besides `id` (feeds the Navbar "Pindah kursus" menu). */
 export function otherCourseLinks(id: string): CourseLink[] {
   return courseLinks.filter((link) => link.id !== id)
 }

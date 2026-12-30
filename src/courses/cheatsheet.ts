@@ -1,10 +1,10 @@
 /**
- * Tipe contekan sintaks (dipakai data tiap kursus dan halaman Ringkasan).
+ * Syntax cheat-sheet types (used by per-course data and the cheat-sheet page).
  */
 export interface CheatItem {
-  /** Contoh kode singkat. */
+  /** Short code snippet. */
   code: string
-  /** Keterangan satu baris. */
+  /** One-line explanation. */
   note: string
 }
 

@@ -2,8 +2,9 @@ import CourseShell from '../CourseShell'
 import { cppCourse } from '.'
 
 /**
- * Pintu masuk kursus C++.
- * Dimuat terpisah (lazy) supaya membuka portal tidak ikut menarik 33 materi C++.
+ * C++ course entry point.
+ * Lazy-loaded as its own chunk so opening the portal never pulls in the
+ * 33 C++ lessons.
  */
 export default function CppEntry() {
   return <CourseShell course={cppCourse} />

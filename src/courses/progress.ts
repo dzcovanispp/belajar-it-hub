@@ -1,17 +1,17 @@
 import { useSyncExternalStore } from 'react'
 import type { ProgressState } from './types'
 
-/** Data progres yang dibaca komponen. */
+/** Progress data read by components. */
 export interface ProgressApi {
   completed: string[]
   lastLessonId: string | null
   isCompleted: (lessonId: string) => boolean
   completedCount: number
-  /** Ada progres tersimpan (pernah selesai atau pernah membuka materi). */
+  /** Stored progress exists (a lesson was completed or opened before). */
   hasProgress: boolean
 }
 
-/** API progres satu kursus. */
+/** Progress API of one course. */
 export interface ProgressStore {
   markComplete: (lessonId: string) => void
   unmarkComplete: (lessonId: string) => void
@@ -21,10 +21,10 @@ export interface ProgressStore {
 }
 
 /**
- * Bikin penyimpan progres untuk satu kursus.
+ * Create the progress store for one course.
  *
- * Tiap kursus punya kunci localStorage sendiri, jadi progres C++ dan Python
- * tidak saling menimpa walau keduanya berada di domain yang sama.
+ * Each course owns its localStorage key, so C++ and Python progress never
+ * overwrite each other even though both live on the same domain.
  */
 export function createProgressStore(
   storageKey: string,
@@ -32,7 +32,10 @@ export function createProgressStore(
 ): ProgressStore {
   const EMPTY: ProgressState = { completed: [], lastLessonId: null }
 
-  /** Buang id yang bukan materi asli dan id ganda, supaya data lama tidak mengotori progres. */
+  /**
+   * Drop ids that are not real lessons, plus duplicates, so old stored data
+   * cannot pollute progress.
+   */
   function cleanCompleted(value: unknown): string[] {
     if (!Array.isArray(value)) return []
     const ids = value.filter(
@@ -67,14 +70,17 @@ export function createProgressStore(
     try {
       localStorage.setItem(storageKey, JSON.stringify(next))
     } catch {
-      // localStorage penuh atau diblokir: progres tetap jalan di memori.
+      // Full or blocked localStorage is not fatal: progress stays in memory.
     }
     listeners.forEach((listener) => listener())
   }
 
   let listeningToTabs = false
 
-  /** Samakan progres antar-tab: kalau tab lain mengubah localStorage, tab ini ikut segar. */
+  /**
+   * Sync progress across tabs: when another tab writes localStorage, this
+   * tab refreshes too.
+   */
   function listenToOtherTabs() {
     if (listeningToTabs || typeof window === 'undefined') return
     listeningToTabs = true

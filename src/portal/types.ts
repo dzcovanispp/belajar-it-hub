@@ -6,14 +6,14 @@ export type {
   CourseStatus,
 } from '../courses/course'
 
-/** Filter pill: semua kategori atau salah satu kategori. */
+/** Filter pill: all categories, or one specific category. */
 export type CourseFilter = 'Semua' | CourseCategory
 
 export interface Course extends CourseCardInfo {
-  /** Slug unik untuk key React dan anchor. */
+  /** Unique slug, used as React key and as an anchor. */
   id: string
-  /** Judul materi yang tampil di kartu. */
+  /** Course title shown on the card. */
   title: string
-  /** Alamat internal kursus, contoh `/cpp`. Kosong untuk yang belum siap. */
+  /** Internal course route, e.g. `/cpp`. Empty for unreleased courses. */
   path?: string
 }

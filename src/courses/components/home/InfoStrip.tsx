@@ -9,11 +9,11 @@ interface InfoItem {
   caption: string
 }
 
-/** Satu baris strip putih ramping di bawah hero: 3 poin sejajar. */
+/** Slim strip under the hero: three aligned points in one row. */
 export default function InfoStrip() {
   const { catalog } = useCourse()
 
-  // Jumlah bagian diambil dari katalog, bukan ditulis manual.
+  // Section count comes from the catalog, not typed in by hand.
   const items: InfoItem[] = [
     {
       icon: Layers,

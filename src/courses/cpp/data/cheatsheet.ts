@@ -1,7 +1,7 @@
 import type { CheatGroup } from '../../cheatsheet'
 
 /**
- * Contekan sintaks C++ per bagian (1-8) untuk CheatSheetPage.
+ * Per-section (1-8) C++ syntax cheatsheet for CheatSheetPage.
  */
 export const cheatSheet: CheatGroup[] = [
   {

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 interface NavbarProps {
-  /** Klik logo: reset filter/pencarian, lalu scroll mulus ke atas. */
+  /** Logo click: reset filter/search, then scroll smoothly to the top. */
   onResetView: () => void
 }
 
@@ -11,7 +11,6 @@ export default function Navbar({ onResetView }: NavbarProps) {
   return (
     <header className="sticky top-0 z-50 h-14 border-b border-white/10 bg-[#18163B]/80 backdrop-blur-md">
       <nav className="shell flex h-full items-center">
-        {/* Kiri: logo + nama situs */}
         <a
           href="#top"
           onClick={onResetView}

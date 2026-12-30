@@ -10,14 +10,15 @@ interface CheatGroupView {
   items: { code: string; note: string }[]
 }
 
-/** Perkiraan tinggi satu kartu: 1 baris kode + keterangan. */
+/** Estimated height of one card: one code line plus its note. */
 function itemWeight(item: { code: string }): number {
   return 3.2 + item.code.split('\n').length * 1.2
 }
 
 /**
- * Bagi kelompok ke 2 kolom yang tingginya mirip, urutan tetap (1..k lalu sisanya).
- * Tujuannya supaya kolom pendek tidak menyisakan lubang kosong seperti di CSS grid.
+ * Split groups into two columns of similar estimated height, keeping source
+ * order (1..k, then the rest). Stops a short column from leaving the empty
+ * gap that CSS grid placement would.
  */
 function splitIntoColumns(groups: CheatGroupView[], columnCount: number) {
   if (columnCount <= 1 || groups.length <= 1) return [groups]
@@ -32,7 +33,7 @@ function splitIntoColumns(groups: CheatGroupView[], columnCount: number) {
   let bestDiff = Number.POSITIVE_INFINITY
   let running = 0
 
-  // Coba semua titik potong, pilih yang selisih tinggi kiri-kanannya paling kecil.
+  // Try every split point; keep the smallest left/right height gap.
   for (let i = 1; i < groups.length; i++) {
     running += weights[i - 1]
     const diff = Math.abs(total - running * 2)
@@ -42,7 +43,7 @@ function splitIntoColumns(groups: CheatGroupView[], columnCount: number) {
     }
   }
 
-  // Kalau titik potongnya di ujung, cukup satu kolom (misal saat hasil cari cuma 1 bagian).
+  // A split at the edge means one column (e.g. a search hitting one section).
   if (bestIndex >= groups.length) return [groups]
   return [groups.slice(0, bestIndex), groups.slice(bestIndex)]
 }
@@ -52,11 +53,11 @@ export default function CheatSheetPage() {
   useCoursePageMeta({
     title: 'Ringkasan Sintaks',
     description: `Contekan cepat ${config.shortName} per bagian: ${config.cheatIntro}, dengan contoh singkat dan catatan pemakaiannya.`,
-    path: routes.ringkasan,
+    path: routes.cheatSheet,
   })
   const [query, setQuery] = useState('')
 
-  // Judul bagian diambil dari katalog (satu sumber), bukan ditulis ulang di data contekan.
+  // Section titles come from the catalog (single source), not the cheat data.
   const groups = useMemo(
     () =>
       cheatSheet
@@ -90,7 +91,6 @@ export default function CheatSheetPage() {
 
   return (
     <Container className="py-8">
-      {/* Judul + kotak cari */}
       <div className="rounded-2xl border border-line bg-surface p-5 shadow-[0_8px_24px_-14px_rgba(30,41,59,0.28)]">
         <div className="flex items-start gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-soft text-soft-ink">
@@ -133,7 +133,6 @@ export default function CheatSheetPage() {
         </div>
       </div>
 
-      {/* Daftar contekan per bagian */}
       {filtered.length === 0 ? (
         <div className="mt-5 rounded-2xl border border-dashed border-line bg-surface p-6 text-center text-sm text-ink-muted">
           Belum ada sintaks yang cocok. Coba kata lain.

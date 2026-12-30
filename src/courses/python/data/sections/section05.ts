@@ -1,8 +1,9 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
 /**
- * Bagian 5: Memecah Kode Jadi Fungsi.
- * Alur tiap materi: inti singkat -> bedah bagian kode -> contoh lengkap -> tugas praktik.
+ * Section 5: splitting code into functions.
+ * Flow of every lesson: short core idea -> code-part breakdown -> full example -> practice task.
+ * Metadata and lesson content live in this file.
  */
 const content: Record<string, LessonContent> = {
   '5.1': {
@@ -322,7 +323,6 @@ const content: Record<string, LessonContent> = {
   },
 }
 
-/** Bagian 5: Memecah Kode Jadi Fungsi. */
 export const section: SectionModule = {
   id: 5,
   title: 'Memecah Kode Jadi Fungsi',

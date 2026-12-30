@@ -5,13 +5,13 @@ import PortalPage from './portal/PortalPage'
 import ScrollToHash from './ScrollToHash'
 
 /**
- * Tiap kursus dimuat terpisah (lazy): buka portal tidak ikut menarik materi
- * C++ maupun Python. Satu kursus = satu berkas JS sendiri.
+ * Each course is a separate lazy chunk: opening the portal never pulls in the
+ * C++ or Python material. One course = one JS file of its own.
  */
 const CppCourse = lazy(() => import('./courses/cpp/Entry'))
 const PythonCourse = lazy(() => import('./courses/python/Entry'))
 
-/** Tampilan sementara selagi berkas kursus diunduh. */
+/** Shown while a course file is still downloading. */
 function CourseLoading() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-page px-4">

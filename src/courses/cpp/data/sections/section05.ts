@@ -1,6 +1,9 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
-/** Bagian 5: Fungsi. */
+/**
+ * Section 5: functions.
+ * Metadata and lesson content live in this file.
+ */
 const content: Record<string, LessonContent> = {
   '5.1': {
     summary:
@@ -363,7 +366,6 @@ const content: Record<string, LessonContent> = {
   },
 }
 
-/** Bagian 5: Fungsi. */
 export const section: SectionModule = {
   id: 5,
   title: 'Fungsi',

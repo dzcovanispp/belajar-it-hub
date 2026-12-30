@@ -4,18 +4,18 @@ import { courseLinks } from './courses/list'
 import { usePageMeta } from './seo'
 
 /**
- * Halaman yang ditampilkan kalau alamatnya tidak dikenal.
+ * Page rendered for unknown addresses.
  *
- * Dua jalur sampai ke sini:
- * - pembukaan langsung alamat asing: server membalas `404.html` (status 404);
- * - klik tautan rusak di dalam app: React Router memakai halaman ini.
+ * Two ways to reach it:
+ * - loading an unknown URL directly: the server answers with `404.html` (status 404);
+ * - clicking a broken link inside the app: React Router renders this page.
  *
- * Warnanya hanya memakai token yang ada di ketiga tema (page/surface/line/ink/
- * ink-muted), jadi tampilannya tetap benar di portal gelap maupun kursus terang.
- * Halaman ini sengaja tidak masuk indeks mesin pencari (`noindex`).
+ * It uses only tokens present in all three themes (page/surface/line/ink/
+ * ink-muted), so it looks right on the dark portal and on the light courses.
+ * The page is deliberately kept out of search indexes (`noindex`).
  *
- * `embedded` dipakai saat halaman ini tampil DI DALAM kerangka kursus (yang
- * sudah punya `<main>` sendiri), supaya tidak ada dua `<main>` bersarang.
+ * `embedded` is for rendering this page INSIDE a course shell (which already
+ * has its own `<main>`), so there are never two nested `<main>` elements.
  */
 export default function NotFoundPage({ embedded = false }: { embedded?: boolean } = {}) {
   const { pathname } = useLocation()

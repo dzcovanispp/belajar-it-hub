@@ -1,8 +1,9 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
 /**
- * Bagian 2: Variabel, Tipe Data & Input.
- * Alur tiap materi: inti singkat -> bedah bagian kode -> contoh lengkap -> tugas praktik.
+ * Section 2: variables, data types & input.
+ * Flow of every lesson: short core idea -> code-part breakdown -> full example -> practice task.
+ * Metadata and lesson content live in this file.
  */
 const content: Record<string, LessonContent> = {
   '2.1': {
@@ -383,7 +384,6 @@ const content: Record<string, LessonContent> = {
   },
 }
 
-/** Bagian 2: Variabel, Tipe Data & Input. */
 export const section: SectionModule = {
   id: 2,
   title: 'Variabel, Tipe Data & Input',

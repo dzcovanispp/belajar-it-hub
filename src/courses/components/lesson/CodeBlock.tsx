@@ -3,21 +3,21 @@ import { useCourse } from '../../course'
 import type { CodeLine } from '../../types'
 
 export interface CodeBlockProps {
-  /** Kode mentah (dipakai untuk highlight). */
+  /** Raw source; this is the text that gets highlighted. */
   code: string
-  /** Kalau ada, tiap baris bisa diklik untuk melihat penjelasan singkat. */
+  /** When set, every line is clickable to reveal a short explanation. */
   lines?: CodeLine[]
-  /** Judul kecil di atas blok kode. */
+  /** Small heading above the code block. */
   label?: string
-  /** Sembunyikan judul atas (dipakai kartu yang sudah punya judul sendiri). */
+  /** Hide that heading (used by cards carrying their own title). */
   hideHeader?: boolean
 }
 
 /**
- * Blok kode kursus yang sedang dibuka: latar gelap lembut dan highlight sintaks
- * memakai grammar bahasa kursus itu (diatur di
+ * Code block for the course being read: soft dark background, and syntax
+ * highlighting from that course's language grammar (configured in
  * `courses/<id>/index.ts`).
- * Kalau `lines` diisi, klik satu baris untuk melihat kolom penjelasan di bawahnya.
+ * With `lines` set, clicking a row opens its explanation beneath the row.
  */
 export default function CodeBlock({
   code,
@@ -31,12 +31,11 @@ export default function CodeBlock({
   const interactive = Boolean(lines && lines.length > 0)
   const rendered = useMemo(() => highlightPerLine(code), [code, highlightPerLine])
 
-  // Kalau kode diganti (pindah materi), tutup pilihan baris.
+  // New code (another lesson) clears the selected row.
   useEffect(() => {
     setActive(null)
   }, [code])
 
-  // Pastikan kotak penjelasan langsung terlihat.
   useEffect(() => {
     if (active !== null) {
       explanationRef.current?.scrollIntoView({
@@ -104,7 +103,6 @@ export default function CodeBlock({
                 </div>
               )}
 
-              {/* Kotak penjelasan langsung di bawah baris terpilih */}
               {isActive && note && (
                 <div
                   ref={explanationRef}

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { useCourse, useProgress } from '../../course'
 import { useMediaQuery, WIDE_SCREEN_QUERY } from '../../hooks/useMediaQuery'
 
-/** Id elemen daftar materi; dipakai tombol di LessonPage lewat aria-controls. */
+/** List element id; referenced by the LessonPage toggle via aria-controls. */
 export const SIDEBAR_ID = 'daftar-materi'
 
 const SidebarCloseContext = createContext<() => void>(() => {})
@@ -12,16 +12,16 @@ const SidebarCloseContext = createContext<() => void>(() => {})
 interface LessonSidebarProps {
   currentLessonId?: string
   open: boolean
-  /** Dipanggil setelah memilih materi: di HP menutup laci, di desktop panel dibiarkan. */
+  /** Called after picking a lesson: closes the phone drawer, keeps the desktop panel. */
   onClose: () => void
-  /** Tombol X dan latar redup: selalu menutup panel, termasuk di layar lebar. */
+  /** The X button and the backdrop: always close, including on wide screens. */
   onDismiss: () => void
 }
 
 /**
- * Daftar materi model accordion (satu grup per bagian di katalog).
- * - Di layar lebar: panel tipis di kiri (bisa ditutup dengan 1 klik).
- * - Di HP: jadi laci (drawer) dari kiri.
+ * Accordion lesson list: one group per catalog section.
+ * - Wide screens: thin panel on the left, dismissible in one click.
+ * - Phones: a drawer coming in from the left.
  */
 export default function LessonSidebar({
   currentLessonId,
@@ -41,7 +41,7 @@ export default function LessonSidebar({
     return current ? current.id : (catalog.sections[0]?.id ?? null)
   })
 
-  // Saat pindah materi, buka otomatis bagian yang sedang dipelajari.
+  // Changing lesson auto-expands the section holding the current one.
   useEffect(() => {
     const current = catalog.sections.find((section) =>
       section.lessons.some((lesson) => lesson.id === currentLessonId),
@@ -49,8 +49,8 @@ export default function LessonSidebar({
     if (current) setExpanded(current.id)
   }, [currentLessonId])
 
-  // Laci di HP: fokus pindah ke daftar, Tab berputar di dalamnya, Esc menutup,
-  // dan halaman di belakang dikunci supaya tidak ikut ter-scroll.
+  // Phone drawer: focus moves into the list, Tab is trapped inside it, Escape
+  // closes it, and the page behind is locked against scrolling.
   useEffect(() => {
     if (!isDrawer) return
     const aside = asideRef.current
@@ -86,14 +86,14 @@ export default function LessonSidebar({
     return () => {
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = previousOverflow
-      // Kembalikan fokus ke tombol yang tadi dipakai membuka daftar.
+      // Focus returns to the element that opened the list.
       previousFocus?.focus()
     }
   }, [isDrawer, onDismiss])
 
-  // Di layar lebar: Esc juga menutup panel, tapi hanya kalau fokus sedang di
-  // dalam daftar. Kalau fokus di tempat lain (mis. kotak cari cepat), Esc tetap
-  // milik komponen itu — jangan direbut.
+  // Wide screens: Escape also closes the panel, but only while focus is inside
+  // the list. Elsewhere (say the quick-search dialog) Escape belongs to that
+  // component and is not claimed here.
   useEffect(() => {
     if (!open || isDrawer) return
     const aside = asideRef.current
@@ -111,7 +111,6 @@ export default function LessonSidebar({
 
   return (
     <SidebarCloseContext.Provider value={onClose}>
-      {/* Latar redup khusus HP */}
       <div
         aria-hidden="true"
         onClick={onDismiss}
@@ -217,7 +216,7 @@ function SidebarItem({
   return (
     <li>
       <Link
-        to={routes.materi(slug)}
+        to={routes.lesson(slug)}
         onClick={close}
         aria-current={active ? 'page' : undefined}
         className={`flex items-start gap-2 rounded-xl px-2.5 py-2.5 text-sm transition-colors ${

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect } from 'react'
+import { createContext, useContext } from 'react'
 import type { ReactNode } from 'react'
 import type { Catalog } from './catalog'
 import type { CheatGroup } from './cheatsheet'
@@ -12,50 +12,49 @@ export type CourseCategory = 'Pemrograman' | 'Teknologi & Hardware'
 export type CourseStatus = 'active' | 'coming-soon'
 export type CourseAccent = 'cpp' | 'python' | 'neutral'
 
-/** Info yang dipakai kartu kursus di portal. */
+/** Data behind the course card on the portal. */
 export interface CourseCardInfo {
-  /** Satu kalimat pendek saja. */
+  /** One short sentence. */
   description: string
   category: CourseCategory
   status: CourseStatus
-  /** Warna border/glow saat kartu di-hover. */
+  /** Border/glow colour while the card is hovered. */
   accent: CourseAccent
-  /** Info ringkas 1 baris di footer kartu aktif, misal "8 Bagian · Pemula". */
+  /** One-line footer on an active card, e.g. "8 Bagian · Pemula". */
   meta?: string
-  /** Path logo versi kartu (folder public/logos). */
+  /** Card logo path (public/logos folder). */
   logoPath?: string
-  /** Label singkat pengganti logo kalau gambarnya belum ada. */
+  /** Short label shown instead of the logo when the image is missing. */
   fallbackLabel: string
 }
 
 /**
- * Identitas satu kursus. Ini satu-satunya tempat data kursus ditulis,
- * dipakai halaman kursus DAN kartu di portal.
+ * Identity of one course. Single source of course data, used by the course
+ * pages AND the portal card.
  */
 export interface CourseConfig {
-  /** Dipakai di URL (contoh `/cpp`) sekaligus kunci localStorage progres. */
+  /** URL prefix (e.g. `/cpp`), also the progress localStorage key. */
   id: string
-  /** Nama situs kursus, contoh "Belajar C++". */
+  /** Course site name, e.g. "Belajar C++". */
   name: string
-  /** Judul utama di hero Beranda, contoh "Belajar C++ dari Nol". */
+  /** Main hero title on the home page, e.g. "Belajar C++ dari Nol". */
   title: string
-  /** Nama pendek di Course Switcher Navbar. */
+  /** Short name in the Navbar course switcher. */
   shortName: string
-  /** Logo di public/brand. */
+  /** Logo file under public/brand. */
   logo: string
-  /** Judul kecil di atas blok kode. */
+  /** Small caption above code blocks. */
   codeLabel: string
-  /** Contoh kata kunci di kotak cari cepat. */
+  /** Sample keywords for the quick-search box. */
   searchPlaceholder: string
-  /** Contoh kata kunci di halaman Ringkasan: "cout atau getline". */
+  /** Sample keywords on the cheat-sheet page: "cout atau getline". */
   cheatIntro: string
-  /** Placeholder kotak cari Ringkasan: "cout, const, getline...". */
+  /** Cheat-sheet search placeholder: "cout, const, getline...". */
   cheatSearchPlaceholder: string
-  /** Info untuk kartu di portal. */
   card: CourseCardInfo
 }
 
-/** Semua yang dibutuhkan komponen bersama untuk melayani satu kursus. */
+/** Everything shared components need to serve one course. */
 export interface CourseRuntime {
   config: CourseConfig
   routes: CourseRoutes
@@ -80,39 +79,26 @@ export function CourseProvider({
   )
 }
 
-/** Ambil data kursus yang sedang dibuka. Wajib dipakai di dalam CourseProvider. */
+/** The course currently open. Must be called inside CourseProvider. */
 export function useCourse(): CourseRuntime {
   const course = useContext(CourseContext)
   if (!course) {
-    throw new Error('useCourse dipakai di luar CourseProvider')
+    throw new Error('useCourse must be used inside a CourseProvider')
   }
   return course
 }
 
-/** Progres belajar kursus yang sedang dibuka. */
+/** Progress of the course currently open. */
 export function useProgress(): ProgressApi {
   return useCourse().progress.useProgress()
 }
 
 /**
- * Samakan judul tab browser dengan halaman yang sedang dibuka.
- * Tanpa `title`, judul kembali ke nama utama kursus (Beranda).
+ * Full metadata for one course page (title, description, canonical,
+ * og/twitter).
  *
- * Untuk metadata lengkap (deskripsi + canonical), pakai `useCoursePageMeta`.
- */
-export function usePageTitle(title?: string) {
-  const { config } = useCourse()
-
-  useEffect(() => {
-    document.title = title ? `${title} — ${config.name}` : config.title
-  }, [title, config.name, config.title])
-}
-
-/**
- * Metadata lengkap satu halaman kursus (judul, deskripsi, canonical, og/twitter).
- *
- * Deskripsi diturunkan dari isi halaman, jadi tiap materi punya ringkasan
- * sendiri saat tautannya dibagikan — bukan deskripsi portal yang seragam.
+ * The description derives from page content, so every lesson has its own
+ * summary when its link is shared — not the portal's generic one.
  */
 export function useCoursePageMeta({
   title,
@@ -120,18 +106,18 @@ export function useCoursePageMeta({
   path,
   noindex,
 }: {
-  /** Tanpa judul: judul utama kursus (Beranda). */
+  /** Omitted on the home page: the course main title is used instead. */
   title?: string
   description?: string
-  /** Alamat halaman, dibentuk dari `routes`. */
+  /** Page address, built from `routes`. */
   path: string
   noindex?: boolean
 }) {
   const { config, catalog } = useCourse()
-  const judul = title ? `${title} — ${config.name}` : config.title
-  const isi =
+  const pageTitle = title ? `${title} — ${config.name}` : config.title
+  const pageDescription =
     description ??
     `${config.title}: ${catalog.totalLessons} materi dalam ${catalog.totalSections} bagian. ${config.card.description}`
 
-  usePageMeta({ title: judul, description: isi, path, noindex })
+  usePageMeta({ title: pageTitle, description: pageDescription, path, noindex })
 }

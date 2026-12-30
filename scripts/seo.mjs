@@ -3,12 +3,12 @@ import { resolve } from 'node:path'
 import { buildRobots, buildSitemap } from './pages.mjs'
 
 /**
- * Buat `sitemap.xml`, `robots.txt`, dan `404.html` di folder hasil build.
+ * Writes `sitemap.xml`, `robots.txt` and `404.html` into the build output folder.
  *
- * Daftar alamat diambil dari data kursus (`scripts/pages.mjs`), jadi menambah
- * materi atau kursus tidak perlu menyunting berkas ini.
+ * The URL list comes from the course data (`scripts/pages.mjs`), so adding
+ * material or a course never requires editing this file.
  *
- * Jalankan: `node scripts/seo.mjs dist`
+ * Run: `node scripts/seo.mjs dist`
  */
 
 const OUT = resolve(import.meta.dirname, '..', process.argv[2] ?? 'dist')
@@ -17,10 +17,10 @@ const sitemap = await buildSitemap()
 writeFileSync(resolve(OUT, 'sitemap.xml'), sitemap)
 writeFileSync(resolve(OUT, 'robots.txt'), await buildRobots())
 
-// Vercel menyajikan `404.html` dengan status 404 untuk alamat yang tidak dikenal.
-// Isinya sama dengan index.html, jadi React langsung menampilkan halaman
-// "tidak ditemukan" lengkap dengan tema dan navigasinya.
+// Vercel serves `404.html` with status 404 for unknown URLs.
+// Its contents match index.html, so React immediately renders the
+// "not found" page with the right theme and navigation.
 writeFileSync(resolve(OUT, '404.html'), readFileSync(resolve(OUT, 'index.html')))
 
-const jumlah = (sitemap.match(/<url>/g) ?? []).length
-console.log(`seo: ${jumlah} alamat di sitemap, robots.txt dan 404.html siap di ${OUT}`)
+const count = (sitemap.match(/<url>/g) ?? []).length
+console.log(`seo: ${count} URLs in the sitemap, robots.txt and 404.html ready in ${OUT}`)

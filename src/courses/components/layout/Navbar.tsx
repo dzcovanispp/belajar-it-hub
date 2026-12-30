@@ -12,7 +12,7 @@ import { useCourse, useProgress } from '../../course'
 import { otherCourseLinks } from '../../list'
 import Container from './Container'
 
-/** Tinggi navbar (56px), dipakai juga untuk rootMargin pengamat hero. */
+/** Navbar height in px; also the hero observer rootMargin offset. */
 const NAV_HEIGHT = 56
 
 export default function Navbar() {
@@ -36,14 +36,13 @@ export default function Navbar() {
     : hasProgress
       ? `Lanjut ${nextLesson.id}`
       : 'Mulai Belajar'
-  const ctaTo = routes.materi(nextLesson.slug)
+  const ctaTo = routes.lesson(nextLesson.slug)
 
   const onHome = location.pathname === routes.home
-  const onRingkasan = location.pathname === routes.ringkasan
-  const onKurikulumOnly =
-    onHome && location.hash === `#${routes.petaAnchorId}`
+  const onCheatSheet = location.pathname === routes.cheatSheet
+  const onCurriculumOnly =
+    onHome && location.hash === `#${routes.sectionsAnchorId}`
 
-  // Dropdown pindah kursus: tutup saat klik di luar atau tekan Esc.
   useEffect(() => {
     if (!menuOpen) return
     const onPointer = (event: PointerEvent) => {
@@ -60,12 +59,12 @@ export default function Navbar() {
     }
   }, [menuOpen])
 
-  // Tutup dropdown saat pindah halaman.
   useEffect(() => {
     setMenuOpen(false)
   }, [location.pathname, location.search, location.hash])
 
-  // Di Beranda tanpa progres: CTA berubah solid setelah hero ter-scroll lewat.
+  // On a home page without progress the CTA starts outlined and turns solid
+  // once the hero has scrolled past the navbar.
   const [pastHero, setPastHero] = useState(false)
   useEffect(() => {
     if (!onHome) {
@@ -97,7 +96,6 @@ export default function Navbar() {
     <>
       <header className="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur-md">
         <Container className="flex h-14 items-center gap-1.5 sm:gap-2">
-          {/* Kiri: Belajar IT / [Logo] kursus ▾ */}
           <div className="flex min-w-0 items-center gap-1 sm:gap-1.5">
             <Link
               to="/"
@@ -208,51 +206,48 @@ export default function Navbar() {
               )}
             </div>
 
-            {/* Garis pemisah tipis: identitas | navigasi */}
             <span
               aria-hidden="true"
               className="mx-0.5 h-5 w-px shrink-0 bg-line sm:mx-1"
             />
 
-            {/* Navigasi utama: sejajar di kiri setelah Course Switcher */}
             <nav
               aria-label="Navigasi utama"
               className="hidden items-center gap-0.5 md:flex"
             >
               <Link
-                to={routes.petaBagian}
-                aria-current={onKurikulumOnly ? 'location' : undefined}
-                className={`${linkBase} ${onKurikulumOnly ? linkActive : linkIdle}`}
+                to={routes.sectionsMap}
+                aria-current={onCurriculumOnly ? 'location' : undefined}
+                className={`${linkBase} ${onCurriculumOnly ? linkActive : linkIdle}`}
               >
                 Kurikulum
               </Link>
               <Link
-                to={routes.ringkasan}
-                aria-current={onRingkasan ? 'page' : undefined}
-                className={`${linkBase} ${onRingkasan ? linkActive : linkIdle}`}
+                to={routes.cheatSheet}
+                aria-current={onCheatSheet ? 'page' : undefined}
+                className={`${linkBase} ${onCheatSheet ? linkActive : linkIdle}`}
               >
                 Sintaks
               </Link>
             </nav>
 
-            {/* Versi HP: ikon saja, tetap di kiri (tidak di tengah) */}
             <nav
               aria-label="Navigasi utama versi HP"
               className="flex items-center gap-0.5 md:hidden"
             >
               <Link
-                to={routes.petaBagian}
+                to={routes.sectionsMap}
                 aria-label="Kurikulum"
                 className={`${iconBase} text-ink-muted hover:bg-soft hover:text-soft-ink`}
               >
                 <LayoutGrid className="h-5 w-5" aria-hidden="true" />
               </Link>
               <Link
-                to={routes.ringkasan}
+                to={routes.cheatSheet}
                 aria-label="Sintaks"
-                aria-current={onRingkasan ? 'page' : undefined}
+                aria-current={onCheatSheet ? 'page' : undefined}
                 className={`${iconBase} ${
-                  onRingkasan
+                  onCheatSheet
                     ? 'bg-soft text-soft-ink'
                     : 'text-ink-muted hover:bg-soft hover:text-soft-ink'
                 }`}
@@ -262,7 +257,6 @@ export default function Navbar() {
             </nav>
           </div>
 
-          {/* Kanan: Smart CTA */}
           <div className="ml-auto flex shrink-0 items-center">
             <Link
               to={ctaTo}

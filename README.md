@@ -1,170 +1,201 @@
-# Belajar IT
+# Belajar Hub
 
-Satu aplikasi web untuk portal belajar IT **dan** semua kursus materinya.
+One web app for the IT learning portal **and** every course it publishes.
 
-- `/` — portal (daftar materi)
-- `/cpp` — kursus C++ (33 materi, 8 bagian)
-- `/python` — kursus Python (35 materi, 8 bagian)
+- `/` — portal (course catalogue)
+- `/cpp` — C++ course (33 lessons, 8 sections)
+- `/python` — Python course (35 lessons, 8 sections)
 
-Dulu ketiganya tiga repo dan tiga web terpisah. Sekarang satu repo, satu deploy,
-satu domain: portal dan kursus tinggal di path berbeda. Yang berbeda hanya tema
-dan isi materinya, komponennya satu.
+The three sites used to live in three repositories and on three domains. Now it
+is one repository, one deploy, one domain: the portal and the courses share the
+same components and differ only in theme, routes and lesson data.
 
-## Perintah
+## Commands
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run typecheck  # cek tipe saja
-npm run build      # tsc -b + vite build + berkas SEO ke dist/
-npm run verify     # periksa isi materi + hasil build (butuh dist/)
-npm run preview    # coba hasil build
+npm run lint       # eslint (flat config, TS + react-hooks)
+npm run typecheck  # tsc only, no output
+npm run build      # tsc -b + vite build + SEO files + vercel.json sync check
+npm run verify     # lesson data + build output + security header checks (needs dist/)
+npm run preview    # serve the production build locally
+npm run vercel:sync  # regenerate vercel.json after adding lessons or courses
 ```
 
-Wajib `npm run build` hijau sebelum push: satu deploy melayani tiga halaman.
-`npm run verify` juga wajib hijau — GitHub Actions menjalankan keduanya di
-setiap push dan pull request (`.github/workflows/periksa.yml`).
+`npm run build` and `npm run verify` must both pass before pushing: a single
+deploy serves the portal and both courses, so a red build takes all three down.
+GitHub Actions runs the same pipeline on every push and pull request
+(`.github/workflows/periksa.yml`).
 
-`npm run verify` menjalankan **semua contoh kode** (34 C++ dikompilasi dengan
-`g++`, 37 Python dijalankan dengan `python3`) lalu membandingkan keluarannya
-dengan teks yang tertulis di halaman, plus memeriksa bentuk data materi,
-`sitemap.xml`, `robots.txt`, `404.html`, `vercel.json`, dan rute app. Artinya
-salah ketik satu keluaran contoh langsung bikin CI merah.
+`npm run verify` **executes** every code example (34 C++ programs compiled with
+`g++`, 37 Python scripts run with `python3`) and compares the real output with
+the text written on the lesson page. It also validates lesson data shape,
+`sitemap.xml`, `robots.txt`, `404.html`, `vercel.json` and the app routes. A
+single typo in an expected output fails CI.
 
-## Halaman dan metadata
+## Pages and metadata
 
-| Alamat | Halaman |
+| Address | Page |
 | --- | --- |
 | `/` | portal |
-| `/cpp`, `/python` | beranda kursus |
-| `/cpp/ringkasan`, `/python/ringkasan` | contekan sintaks |
-| `/cpp/materi/<slug>` | satu materi |
-| lainnya | halaman 404 (status 404, `noindex`) |
+| `/cpp`, `/python` | course home |
+| `/cpp/ringkasan`, `/python/ringkasan` | syntax cheat sheet |
+| `/cpp/materi/<slug>` | one lesson |
+| anything else | 404 page (HTTP 404, `noindex`) |
 
-Metadata tiap halaman (judul, `description`, `canonical`, `og:*`, `twitter:*`)
-diperbarui saat halaman dibuka, jadi tautan materi tampil sebagai tautan materi —
-bukan tautan beranda. Satu sumber alamat produksi ada di `src/site.ts`. Nilai
-yang sama juga ditulis di `index.html` untuk crawler yang tidak menjalankan
+Page metadata (title, `description`, `canonical`, `og:*`, `twitter:*`) is
+updated when a route opens, so a lesson link previews as that lesson instead of
+the portal home. The production origin lives in one place, `src/site.ts`. The
+same values are also written into `index.html` for crawlers that do not run
 JavaScript.
 
-`robots.txt`, `sitemap.xml`, dan `404.html` **tidak ada di repo**: ketiganya
-dibuat oleh `scripts/seo.mjs` sesudah build dari data kursus. Menambah materi
-otomatis menambah alamat di sitemap.
+`robots.txt`, `sitemap.xml` and `404.html` are **not** stored in the repository:
+`scripts/seo.mjs` generates them after the build from the course data. Adding a
+lesson adds a sitemap URL automatically.
 
-`vercel.json` **dibuat**, bukan ditulis tangan: `npm run vercel:sync` menulis
-satu aturan rewrite per alamat yang sah dari `scripts/pages.mjs`. Pola
-`/(.*)`/`/cpp/(.*)` sengaja tidak dipakai — pola itu membuat alamat apa pun
-cocok, sehingga `404.html` tidak pernah disajikan dan alamat ngawur dibalas 200
-berisi halaman "tidak ditemukan" (soft 404, ikut terindeks mesin pencari).
-Dengan satu aturan per alamat, yang tidak terdaftar jatuh ke `404.html` dengan
-status 404 sungguhan. Menambah materi = jalankan `npm run vercel:sync` lalu
-commit `vercel.json`; `npm run build` dan `npm run verify` gagal kalau lupa.
+`vercel.json` is **generated**, never hand-written: `npm run vercel:sync` emits
+one rewrite rule per valid address from `scripts/pages.mjs`. Catch-all patterns
+such as `/(.*)` or `/cpp/(.*)` are deliberately not used — they match every
+path, so `404.html` is never served and unknown addresses answer 200 with a
+"not found" page inside it (a soft 404, which search engines index). With one
+rule per address, anything unlisted falls through to `404.html` with a real 404
+status. Adding a lesson means running `npm run vercel:sync` and committing
+`vercel.json`; `npm run build` and `npm run verify` fail if you forget.
 
-
-## Struktur
+## Project layout
 
 ```
 scripts/
-  seo.mjs                buat sitemap.xml, robots.txt, 404.html sesudah build
-  vercel.mjs             buat/periksa vercel.json (satu rewrite per alamat)
-  pages.mjs              daftar alamat halaman dari data kursus (dipakai 2 skrip)
-  verify.mjs             pemeriksa isi materi + hasil build (npm run verify)
+  seo.mjs                generate sitemap.xml, robots.txt, 404.html after build
+  vercel.mjs             generate/verify vercel.json (one rewrite per address)
+  pages.mjs              page address list derived from course data (shared)
+  verify.mjs             lesson data + build output checks (npm run verify)
 
 src/
-  index.css              satu sistem tema (lihat bagian Tema)
-  App.tsx                rute: / , /cpp/* , /python/* , 404
-  NotFoundPage.tsx       halaman alamat tidak dikenal (noindex)
-  site.ts                alamat produksi + metadata beranda (tanpa DOM)
-  seo.ts                 pasang judul/description/canonical/og per halaman
-  theme.tsx              pasang <html data-theme="...">
-  ScrollToHash.tsx       scroll ke #anchor saat pindah halaman
+  index.css              the whole theme system (see Theming)
+  App.tsx                routes: / , /cpp/* , /python/* , 404
+  NotFoundPage.tsx       unknown address page (noindex)
+  site.ts                production origin + portal metadata (no DOM)
+  seo.ts                 per-page title/description/canonical/og
+  theme.tsx              sets <html data-theme="...">
+  ScrollToHash.tsx       scroll to #anchor after navigation
 
-  portal/                halaman portal (tema gelap indigo)
+  portal/                portal pages (dark indigo theme)
     PortalPage.tsx
     components/          Navbar, HeroSection, HeroVisual, CourseCard, Footer
-    data/courses.ts      kartu kursus; kursus aktif dibentuk dari config kursus
+    data/courses.ts      course cards; live courses come from course config
     types.ts
 
-  courses/               kode yang dipakai SEMUA kursus
-    course.tsx           tipe CourseConfig + Provider + useCourse/useProgress/usePageTitle
-    catalog.ts           buildCatalog(): daftar materi, pencarian, navigasi
-    progress.ts          createProgressStore(): progres di localStorage per kursus
-    highlight.ts         createHighlighter(): pewarnaan sintaks per bahasa
+  courses/               code shared by EVERY course
+    course.tsx           CourseConfig types + provider + useCourse/useProgress/useCoursePageMeta
+    catalog.ts           buildCatalog(): lesson list, lookup, navigation
+    progress.ts          createProgressStore(): per-course localStorage progress
+    highlight.ts         createHighlighter(): per-language syntax highlighting
     routes.ts            createCourseRoutes(): /cpp, /cpp/ringkasan, /cpp/materi/:slug
-    cheatsheet.ts        tipe contekan sintaks
-    preview.ts           tipe mini editor di hero
-    list.ts              daftar kursus (untuk menu "Pindah kursus" & kartu portal)
-    CourseShell.tsx      kerangka satu kursus: tema + Navbar + halaman + cari cepat
-    components/          Navbar, LessonSidebar, QuickSearch, CodeBlock, dll
+    cheatsheet.ts        cheat sheet types
+    preview.ts           hero mini editor types
+    list.ts              course list (course switcher + portal cards)
+    CourseShell.tsx      one course: theme + Navbar + pages + quick search
+    components/          Navbar, LessonSidebar, QuickSearch, CodeBlock, ...
     pages/               HomePage, LessonPage, CheatSheetPage
     hooks/               useMediaQuery, useQuickSearch
     cpp/                 config, preview, index (runtime), Entry, data/
-    python/              idem
+    python/              same shape
 ```
 
-Aturan penting: **komponen di `courses/components` dan `courses/pages` tidak
-boleh tahu kursus apa yang sedang dibuka.** Semua data diambil lewat
-`useCourse()` (`config`, `routes`, `catalog`, `cheatSheet`, `highlightPerLine`,
-`previewTabs`, `progress`). Satu-satunya yang berbeda antar kursus adalah isi
-folder `courses/<id>/`.
+Hard rule: **components in `courses/components` and `courses/pages` must not
+know which course is open.** Everything arrives through `useCourse()`
+(`config`, `routes`, `catalog`, `cheatSheet`, `highlightPerLine`, `previewTabs`,
+`progress`). The only thing that differs between courses is the content of
+`courses/<id>/`.
 
-## Menambah kursus baru
+## Adding a course
 
-Contoh menambah kursus "Linux" di `/linux`:
+Example: a "Linux" course at `/linux`.
 
-1. `src/courses/linux/config.ts` — salin `cpp/config.ts`, ganti `id`, `name`,
-   `title`, `shortName`, `logo`, `codeLabel`, `searchPlaceholder`, `cheatIntro`,
-   `cheatSearchPlaceholder`, dan `card`.
-2. `src/courses/linux/preview.ts` — 3 tab contoh kode untuk mini editor hero.
-3. `src/courses/linux/data/sections/section01.ts` … — materi; satu file satu
-   bagian, mengekspor `section`. Tidak perlu daftar manual di tempat lain.
-4. `src/courses/linux/data/cheatsheet.ts` — contekan sintaks per bagian.
-5. `src/courses/linux/index.ts` + `Entry.tsx` — salin dari Python, ganti bahasa
-   grammar (`highlight.js/lib/languages/...`) dan id kunci progres.
-6. `src/courses/list.ts` — tambahkan config-nya ke `courseConfigs`.
-7. `src/App.tsx` — tambahkan satu rute, misal
-   `const LinuxCourse = lazy(() => import('./courses/linux/Entry'))` lalu
+1. `src/courses/linux/config.ts` — copy `cpp/config.ts`, change `id`, `name`,
+   `title`, `shortName`, `logo`, `codeLabel`, `searchPlaceholder`,
+   `cheatIntro`, `cheatSearchPlaceholder` and `card`.
+2. `src/courses/linux/preview.ts` — three hero editor tabs.
+3. `src/courses/linux/data/sections/section01.ts` … — lesson data, one file per
+   section exporting `section`. No registry to update.
+4. `src/courses/linux/data/cheatsheet.ts` — syntax cheat sheet per section.
+5. `src/courses/linux/index.ts` + `Entry.tsx` — copy from Python, change the
+   highlight.js grammar and the progress storage key.
+6. `src/courses/list.ts` — add the config to `courseConfigs`.
+7. `src/App.tsx` — add one route, e.g.
+   `const LinuxCourse = lazy(() => import('./courses/linux/Entry'))` and
    `<Route path="/linux/*" element={<LinuxCourse />} />`.
-8. `src/index.css` — tambahkan blok `html[data-theme="linux"] { ... }` berisi
-   nilai `--t-*` (minimal salin dari `python`, ganti warna aksennya).
-9. Taruh logo di `public/brand/` (versi navbar) dan `public/logos/` (versi kartu).
+8. `src/index.css` — add an `html[data-theme="linux"] { ... }` block with its
+   `--t-*` values (copy from `python`, change the accent).
+9. Put the logo in `public/brand/` (navbar) and `public/logos/` (card).
 
-Kartu di portal otomatis muncul karena dibentuk dari `config.ts`.
+The portal card appears automatically because it is built from `config.ts`.
+Then run `npm run vercel:sync` so the new addresses get rewrite rules.
 
-## Tema
+## Theming
 
-Semua warna punya nama semantik (`--t-page`, `--t-accent`, `--t-hero-from`,
-`--t-soft`, …), bukan nama warna. Nilainya ditukar per halaman lewat
-`<html data-theme="portal|cpp|python">`. Blok `@theme inline` di `index.css`
-memetakan token itu jadi utility Tailwind, jadi di komponen cukup menulis
-`bg-accent`, `text-ink`, `border-line` — tidak ada warna yang ditulis langsung.
+Every colour has a semantic name (`--t-page`, `--t-accent`, `--t-hero-from`,
+`--t-soft`, …), never a colour name. Values are swapped per page through
+`<html data-theme="portal|cpp|python">`. The `@theme inline` block in
+`index.css` maps those tokens to Tailwind utilities, so components write
+`bg-accent`, `text-ink`, `border-line` and never a raw colour.
 
-`inline` pada `@theme` wajib: tanpa itu nilai terkunci di `:root` dan ganti tema
-per halaman tidak jalan.
+`inline` on `@theme` is mandatory: without it the values are frozen at `:root`
+and per-page theming stops working.
 
-Warna sintaks kode juga per tema: `html[data-theme="cpp"] .hljs-*`. Menambah
-bahasa baru = tambah blok itu, jangan menimpa warna kursus lain.
+Syntax colours are per theme too: `html[data-theme="cpp"] .hljs-*`. A new
+language means a new block, never an override of another course.
 
-## Progres belajar
+## Progress
 
-Disimpan di localStorage dengan kunci per kursus
-(`belajar-cpp-progress-v1`, `belajar-python-progress-v1`), jadi progres C++ dan
-Python tidak saling menimpa walau satu domain. Progres lama dari domain web
-sebelumnya tidak terbawa otomatis: beda origin = beda localStorage.
+Stored in localStorage with one key per course (`belajar-cpp-progress-v1`,
+`belajar-python-progress-v1`), so C++ and Python progress never overwrite each
+other on the same origin. Progress from the old separate domains does not carry
+over: different origin, different localStorage.
+
+## Security
+
+`vercel.json` ships the security headers for every route:
+
+| Header | Value |
+| --- | --- |
+| `Content-Security-Policy` | `default-src 'self'`, `script-src 'self' 'sha256-…'` (the one inline theme script, hashed), `object-src 'none'`, `frame-ancestors 'none'` |
+| `Strict-Transport-Security` | 2 years, `includeSubDomains` |
+| `X-Content-Type-Options` | `nosniff` |
+| `X-Frame-Options` | `DENY` |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` |
+| `Permissions-Policy` | camera, microphone, geolocation disabled |
+
+The CSP hash is computed by `scripts/vercel.mjs` from the inline script in
+`index.html`, so it can never drift: change that script and
+`npm run vercel:sync` rewrites the header, while `npm run build` fails until it
+is committed. HTML is served with `must-revalidate` so a new deploy is visible
+immediately; `/assets/*` is cached for a year because the filenames are hashed.
+
+There is no backend, no user input reaches the DOM as HTML, no third-party
+script, font or image is loaded, and `npm audit` reports no known
+vulnerabilities. `npm ci` + typecheck + build + verify run on every push.
 
 ## Deploy
 
-Vercel, statis. `vercel.json` berisi satu aturan rewrite SPA per alamat yang
-sah (dibuat `npm run vercel:sync`), plus header keamanan dan cache panjang untuk
-`/assets/*`, jadi `/cpp/materi/...` tidak 404 saat dibuka langsung atau
-di-refresh. Alamat yang tidak terdaftar jatuh ke `404.html` dengan status 404
-sungguhan, dan app menampilkan halaman 404 di dalam kerangka kursus — bukan
-diam-diam mengalihkan ke beranda.
+Vercel, fully static.
 
 ```bash
 npm run build
 npx vercel deploy --prod
 ```
 
-Domain lama (`belajar-cpp-woad`, `belajar-python-delta`) sebaiknya diarahkan
-redirect 301 ke `/cpp` dan `/python` supaya tautan lama tetap hidup.
+Domain redirects from the old separate sites (`belajar-cpp-woad`,
+`belajar-python-delta`) should 301 to `/cpp` and `/python` so old links keep
+working.
+
+## Conventions
+
+- Code, comments and identifiers are in English; lesson content and every
+  user-visible string stay Indonesian (the audience is Indonesian learners).
+- One source of truth per fact: course identity in `courses/<id>/config.ts`,
+  addresses in `createCourseRoutes()`, lesson content in `courses/<id>/data/`.
+- No raw colours in components; add a `--t-*` token to all three themes instead.
+- No hard-coded addresses; use `routes.*` from `useCourse()` or `<Link to>`.

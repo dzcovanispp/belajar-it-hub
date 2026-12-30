@@ -1,6 +1,9 @@
 import type { LessonContent, SectionModule } from '../../../types'
 
-/** Bagian 4: Loop (Pengulangan). */
+/**
+ * Section 4: loops (repetition).
+ * Metadata and lesson content live in this file.
+ */
 const content: Record<string, LessonContent> = {
   '4.1': {
     summary:
@@ -363,7 +366,6 @@ const content: Record<string, LessonContent> = {
   },
 }
 
-/** Bagian 4: Loop (Pengulangan). */
 export const section: SectionModule = {
   id: 4,
   title: 'Loop (Pengulangan)',

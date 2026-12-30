@@ -1,8 +1,8 @@
 import type { CheatGroup } from '../../cheatsheet'
 
 /**
- * Contekan sintaks Python per bagian untuk CheatSheetPage.
- * Ditambah bertahap mengikuti bagian yang materinya sudah ditulis.
+ * Per-section Python syntax cheatsheet for CheatSheetPage.
+ * Extended gradually as sections get their lessons written.
  */
 export const cheatSheet: CheatGroup[] = [
   {

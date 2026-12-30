@@ -13,19 +13,20 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script>
-      // Tema dipasang sebelum halaman digambar, supaya portal gelap tidak
-      // berkedip putih saat dibuka atau dimuat ulang.
+      // The theme is set before the page is painted, so the dark portal does not
+      // flash white when opened or reloaded.
       //
-      // Daftar prefix kursus diisi otomatis saat build dari `src/courses/list.ts`
-      // (lihat plugin `seoFiles`). Menambah kursus baru tidak perlu mengubah
-      // berkas ini, jadi tidak ada daftar ganda yang bisa ketinggalan.
+      // The course prefix list is filled in automatically at build time from
+      // `src/courses/list.ts` (see the `belajar-hub:meta` plugin in
+      // vite.config.ts). Adding a new course never requires editing this file,
+      // so there is no duplicate list to fall behind.
       ;(function () {
         var meta = document.querySelector('meta[name="kursus-prefix"]')
-        var daftar = (meta ? meta.content : '').split(',')
+        var prefixes = (meta ? meta.content : '').split(',')
         var path = window.location.pathname
         var theme = 'portal'
-        for (var i = 0; i < daftar.length; i++) {
-          var prefix = daftar[i].trim()
+        for (var i = 0; i < prefixes.length; i++) {
+          var prefix = prefixes[i].trim()
           if (prefix && (path === prefix || path.indexOf(prefix + '/') === 0)) {
             theme = prefix.slice(1)
             break
