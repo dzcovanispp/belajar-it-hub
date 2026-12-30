@@ -1,0 +1,144 @@
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { useCourse } from '../../course'
+import type { CodeLine } from '../../types'
+
+export interface CodeBlockProps {
+  /** Kode mentah (dipakai untuk highlight). */
+  code: string
+  /** Kalau ada, tiap baris bisa diklik untuk melihat penjelasan singkat. */
+  lines?: CodeLine[]
+  /** Judul kecil di atas blok kode. */
+  label?: string
+  /** Sembunyikan judul atas (dipakai kartu yang sudah punya judul sendiri). */
+  hideHeader?: boolean
+}
+
+/**
+ * Blok kode kursus yang sedang dibuka: latar gelap lembut dan highlight sintaks
+ * memakai grammar bahasa kursus itu (diatur di
+ * `courses/<id>/index.ts`).
+ * Kalau `lines` diisi, klik satu baris untuk melihat kolom penjelasan di bawahnya.
+ */
+export default function CodeBlock({
+  code,
+  lines,
+  label,
+  hideHeader = false,
+}: CodeBlockProps) {
+  const { config, highlightPerLine } = useCourse()
+  const [active, setActive] = useState<number | null>(null)
+  const explanationRef = useRef<HTMLDivElement>(null)
+  const interactive = Boolean(lines && lines.length > 0)
+  const rendered = useMemo(() => highlightPerLine(code), [code, highlightPerLine])
+
+  // Kalau kode diganti (pindah materi), tutup pilihan baris.
+  useEffect(() => {
+    setActive(null)
+  }, [code])
+
+  // Pastikan kotak penjelasan langsung terlihat.
+  useEffect(() => {
+    if (active !== null) {
+      explanationRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+      })
+    }
+  }, [active])
+
+  const pick = (index: number) => {
+    if (!interactive) return
+    setActive((prev) => (prev === index ? null : index))
+  }
+
+  return (
+    <div className="overflow-hidden rounded-2xl bg-code shadow-[0_12px_30px_-18px_rgba(30,41,59,0.6)]">
+      {!hideHeader && (
+        <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2">
+          <span className="text-xs font-medium text-white/70">
+            {label ?? config.codeLabel}
+          </span>
+          {interactive && (
+            <span className="hidden text-[11px] text-white/60 sm:inline">
+              Klik satu baris untuk lihat artinya
+            </span>
+          )}
+        </div>
+      )}
+
+      <div className="overflow-x-auto font-mono text-[13px] leading-6 scroll-soft">
+        {rendered.map((segments, index) => {
+          const note = lines?.[index]?.note
+          const isActive = active === index
+
+          return (
+            <Fragment key={index}>
+              {interactive ? (
+                <button
+                  type="button"
+                  onClick={() => pick(index)}
+                  aria-expanded={isActive}
+                  className={`flex w-max min-w-full items-baseline gap-3 px-4 py-0.5 text-left transition-colors focus-visible:-outline-offset-2 focus-visible:outline-white ${
+                    isActive ? 'bg-hero-to/30' : 'hover:bg-white/[0.06]'
+                  }`}
+                >
+                  <LineNumber n={index + 1} active={isActive} />
+                  <code className="whitespace-pre text-white/90">
+                    {segments.map((seg, i) => (
+                      <span key={i} className={seg.className}>
+                        {seg.text}
+                      </span>
+                    ))}
+                  </code>
+                </button>
+              ) : (
+                <div className="flex w-max min-w-full items-baseline gap-3 px-4 py-0.5">
+                  <LineNumber n={index + 1} active={false} />
+                  <code className="whitespace-pre text-white/90">
+                    {segments.map((seg, i) => (
+                      <span key={i} className={seg.className}>
+                        {seg.text}
+                      </span>
+                    ))}
+                  </code>
+                </div>
+              )}
+
+              {/* Kotak penjelasan langsung di bawah baris terpilih */}
+              {isActive && note && (
+                <div
+                  ref={explanationRef}
+                  className="mx-4 my-1.5 rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-xs leading-relaxed text-white"
+                >
+                  <span className="font-semibold text-white">Baris {index + 1}:</span>{' '}
+                  {note}
+                </div>
+              )}
+            </Fragment>
+          )
+        })}
+      </div>
+
+      {interactive && (
+        <div className="border-t border-white/10 px-4 py-2.5 text-xs text-white/70">
+          {active === null || !lines?.[active]?.note
+            ? 'Belum ada baris dipilih. Klik satu baris di atas untuk lihat artinya.'
+            : `Baris ${active + 1} sudah dibuka penjelasannya di atas.`}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function LineNumber({ n, active }: { n: number; active: boolean }) {
+  return (
+    <span
+      className={`w-5 shrink-0 select-none text-right text-[11px] tabular-nums ${
+        active ? 'text-white' : 'text-white/50'
+      }`}
+      aria-hidden="true"
+    >
+      {n}
+    </span>
+  )
+}

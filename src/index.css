@@ -1,0 +1,601 @@
+/* ============================================================================
+   Tema tunggal untuk portal + semua kursus.
+
+   Cara kerja:
+   1. Setiap warna punya nama semantik (--t-*), bukan nama warna.
+      Contoh: --t-accent, bukan --t-biru-tua.
+   2. Nilai --t-* ditukar per tema lewat atribut <html data-theme="...">.
+      Portal = indigo gelap, kursus = terang.
+   3. Blok @theme inline di bawah memetakan --t-* jadi utility Tailwind
+      (bg-accent, text-ink, dst) SEHINGGA utility tersebut membaca nilai
+      runtime. `inline` wajib: tanpa itu nilainya dikunci di :root dan
+      pergantian tema per halaman tidak jalan.
+
+   Menambah kursus baru = tambah satu blok html[data-theme="..."] di sini,
+   tidak perlu menyentuh komponen.
+   ========================================================================== */
+@import "tailwindcss";
+
+@theme inline {
+  /* --- dipakai portal dan semua kursus --- */
+  --color-page: var(--t-page);
+  --color-surface: var(--t-surface);
+  --color-line: var(--t-line);
+  --color-line-strong: var(--t-line-strong);
+  --color-ink: var(--t-ink);
+  --color-ink-muted: var(--t-ink-muted);
+  --color-code: var(--t-code);
+  --color-soft: var(--t-soft);
+  --color-soft-ink: var(--t-soft-ink);
+  --color-accent: var(--t-accent);
+  --color-accent-hover: var(--t-accent-hover);
+  --color-hero-from: var(--t-hero-from);
+  --color-hero-to: var(--t-hero-to);
+  --color-hero-cta: var(--t-hero-cta);
+  --color-hero-cta-hover: var(--t-hero-cta-hover);
+  --color-hero-cta-ink: var(--t-hero-cta-ink);
+  --color-warn-soft: var(--t-warn-soft);
+  --color-warn-ink: var(--t-warn-ink);
+
+  /* --- khusus portal (tema gelap) --- */
+  --color-card: var(--t-card);
+  --color-muted: var(--t-muted);
+  --color-gold: var(--t-gold);
+  --color-gold-hover: var(--t-gold-hover);
+  --color-cpp: var(--t-cpp);
+  --color-python: var(--t-python);
+  --color-chip-ink: var(--t-chip-ink);
+  --color-pill-idle: var(--t-pill-idle);
+  --color-foot: var(--t-foot);
+  --color-code-bg: var(--t-code-bg);
+  --color-code-ink: var(--t-code-ink);
+  --color-code-kw: var(--t-code-kw);
+  --color-code-str: var(--t-code-str);
+  --color-code-num: var(--t-code-num);
+  --color-code-dim: var(--t-code-dim);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+}
+
+/* ---------------------------------------------------------------------------
+   Nilai warna per tema.
+   :root dipakai sebelum JS menentukan tema (sekadar latar netral terang).
+   --------------------------------------------------------------------------- */
+
+:root {
+  --t-page: #f5f8fc;
+  --t-surface: #ffffff;
+  --t-line: #e2e8f0;
+  --t-line-strong: #cbd5e1;
+  --t-ink: #1e293b;
+  --t-ink-muted: #5a6b82;
+  --t-code: #1b2430;
+  --t-soft: #eaf2ff;
+  --t-soft-ink: #2553a6;
+  --t-accent: #2667b0;
+  --t-accent-hover: #1f5a9e;
+  --t-hero-from: #1d4e89;
+  --t-hero-to: #2f6db5;
+  --t-hero-cta: #ffd966;
+  --t-hero-cta-hover: #f7cc4e;
+  --t-hero-cta-ink: #1e293b;
+  --t-warn-soft: #fff8e1;
+  --t-warn-ink: #7a5200;
+  --t-focus: #1d4e89;
+}
+
+/* Portal: indigo gelap, aksen emas. */
+html[data-theme="portal"] {
+  --t-page: #161436;
+  --t-surface: #232056;
+  --t-card: #232056;
+  --t-line: rgba(255, 255, 255, 0.12);
+  --t-line-strong: rgba(255, 255, 255, 0.28);
+  --t-ink: #f8fafc;
+  --t-ink-muted: #b8c0e0;
+  --t-muted: #b8c0e0;
+  --t-gold: #f7c948;
+  --t-gold-hover: #fde047;
+  --t-cpp: #60a5fa;
+  --t-python: #f7c948;
+  --t-chip-ink: #c7d2fe;
+  --t-pill-idle: #e2e8f0;
+  --t-foot: #94a3b8;
+  --t-code-bg: #1a1848;
+  --t-code-ink: #dde3f7;
+  --t-code-kw: #7da2f5;
+  --t-code-str: #f7c948;
+  --t-code-num: #c4b5fd;
+  --t-code-dim: #9aa4d6;
+  --t-focus: #f7c948;
+  /* Portal memakai hero-cta untuk cincin fokus & tombol emas. */
+  --t-hero-from: #f7c948;
+  --t-hero-to: #fde047;
+  --t-hero-cta: #f7c948;
+  --t-hero-cta-hover: #fde047;
+  --t-hero-cta-ink: #161436;
+}
+
+/* Kursus C++: biru tua → biru sedang, tombol hero putih. */
+html[data-theme="cpp"] {
+  --t-page: #f5f8fc;
+  --t-surface: #ffffff;
+  --t-line: #e2e8f0;
+  --t-line-strong: #cbd5e1;
+  --t-ink: #1e293b;
+  --t-ink-muted: #5a6b82;
+  --t-code: #1e293b;
+  --t-soft: #eaf2ff;
+  --t-soft-ink: #1e3a8a;
+  --t-accent: #1e3a8a;
+  --t-accent-hover: #16306f;
+  --t-hero-from: #1e3a8a;
+  --t-hero-to: #3b6fd8;
+  --t-hero-cta: #ffffff;
+  --t-hero-cta-hover: #eaf2ff;
+  --t-hero-cta-ink: #1e3a8a;
+  --t-warn-soft: #fff8e1;
+  --t-warn-ink: #7a5200;
+  --t-focus: #3b6fd8;
+}
+
+/* Kursus Python: biru → biru, tombol hero kuning lembut. */
+html[data-theme="python"] {
+  --t-page: #f5f8fc;
+  --t-surface: #ffffff;
+  --t-line: #e2e8f0;
+  --t-line-strong: #cbd5e1;
+  --t-ink: #1e293b;
+  --t-ink-muted: #5a6b82;
+  --t-code: #1b2430;
+  --t-soft: #eaf2ff;
+  --t-soft-ink: #2553a6;
+  --t-accent: #2667b0;
+  --t-accent-hover: #1f5a9e;
+  --t-hero-from: #1d4e89;
+  --t-hero-to: #2f6db5;
+  --t-hero-cta: #ffd966;
+  --t-hero-cta-hover: #f7cc4e;
+  --t-hero-cta-ink: #1e293b;
+  --t-warn-soft: #fff8e1;
+  --t-warn-ink: #7a5200;
+  --t-focus: #1d4e89;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--t-page);
+    color: var(--t-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Cincin fokus yang jelas saat pindah pakai keyboard (Tab). */
+  :focus-visible {
+    outline: 2px solid var(--t-focus);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+}
+
+@layer utilities {
+  /* Scrollbar lembut agar tidak mencolok */
+  .scroll-soft {
+    scrollbar-width: thin;
+    scrollbar-color: #c3cedc transparent;
+  }
+
+  /* Pola blueprint grid putih sangat halus untuk latar hero kursus */
+  .hero-blueprint {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 34px 34px;
+  }
+
+  /* Masuk pelan dari bawah (dipasang bertahap lewat animationDelay) */
+  .fade-up {
+    animation: fade-up 380ms ease-out both;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===========================================================================
+   Bagian khusus portal (tema gelap indigo).
+   =========================================================================== */
+
+/* Kontainer full-width proporsional (1360px) untuk semua blok portal. */
+.shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1360px;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .shell {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .shell {
+    padding-inline: 3rem;
+  }
+}
+
+/* Latar hero: gradasi indigo + semburat glow biru & ungu sangat tipis. */
+.hero-ambient {
+  background-color: var(--t-page);
+  background-image:
+    radial-gradient(
+      36rem 20rem at 8% -6%,
+      rgba(59, 130, 246, 0.26) 0%,
+      rgba(59, 130, 246, 0) 70%
+    ),
+    radial-gradient(
+      34rem 22rem at 92% 4%,
+      rgba(124, 58, 237, 0.3) 0%,
+      rgba(124, 58, 237, 0) 72%
+    ),
+    linear-gradient(155deg, #1e2157 0%, #2b256f 52%, #211b52 100%);
+}
+
+/* Pola titik sangat halus yang memudar ke bawah. */
+.hero-dots {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  background-position: -1px -1px;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.5) 60%,
+    transparent 95%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.5) 60%,
+    transparent 95%
+  );
+}
+
+/* Semburat glow hero yang melayang pelan: bikin latar terasa hidup. */
+.hero-ambient::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      30rem 20rem at 22% 28%,
+      rgba(59, 130, 246, 0.22) 0%,
+      rgba(59, 130, 246, 0) 70%
+    ),
+    radial-gradient(
+      28rem 20rem at 76% 42%,
+      rgba(124, 58, 237, 0.26) 0%,
+      rgba(124, 58, 237, 0) 72%
+    ),
+    radial-gradient(
+      20rem 14rem at 52% 88%,
+      rgba(247, 201, 72, 0.1) 0%,
+      rgba(247, 201, 72, 0) 70%
+    );
+  animation: ambient-drift 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+  }
+}
+
+/* Kilau tipis yang menyapu judul hero, pelan saja. */
+.heading-glow {
+  background: linear-gradient(
+    100deg,
+    #f8fafc 0%,
+    #c7d2fe 32%,
+    #f7e7b0 50%,
+    #c7d2fe 68%,
+    #f8fafc 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    fade-up 380ms ease-out both,
+    heading-sheen 9s ease-in-out infinite;
+}
+
+@keyframes heading-sheen {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Aura di belakang kartu kode berdenyut halus. */
+.aura-pulse {
+  animation: aura-pulse 9s ease-in-out infinite alternate;
+}
+
+@keyframes aura-pulse {
+  from {
+    transform: scale(0.96);
+    opacity: 0.75;
+  }
+  to {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+/* Bingkai gradasi kartu kode bergeser pelan. */
+.code-frame {
+  background-size: 200% 200%;
+  animation: frame-shift 10s ease-in-out infinite alternate;
+}
+
+@keyframes frame-shift {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 100%;
+  }
+}
+
+/* Gerak mengambang sangat pelan untuk lencana ikon di hero. */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.float-chip {
+  animation: float-y 7s ease-in-out infinite;
+}
+
+/* Cuplikan kode berganti halus antara C++ dan Python. */
+@keyframes snippet-a {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  50%,
+  90% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes snippet-b {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  50%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.snippet-a {
+  animation: snippet-a 12s ease-in-out infinite;
+}
+
+.snippet-b {
+  animation: snippet-b 12s ease-in-out infinite;
+}
+
+/* Hover taktil kartu materi sesuai aksen masing-masing materi. */
+.course-card {
+  transition:
+    transform 250ms ease-out,
+    border-color 250ms ease-out,
+    box-shadow 250ms ease-out;
+}
+
+.course-card[data-accent="cpp"]:hover,
+.course-card[data-accent="cpp"]:focus-visible {
+  border-color: var(--t-cpp);
+  box-shadow:
+    0 18px 40px -22px rgba(96, 165, 250, 0.55),
+    0 0 0 1px rgba(96, 165, 250, 0.18);
+}
+
+.course-card[data-accent="python"]:hover,
+.course-card[data-accent="python"]:focus-visible {
+  border-color: var(--t-python);
+  box-shadow:
+    0 18px 40px -22px rgba(247, 201, 72, 0.5),
+    0 0 0 1px rgba(247, 201, 72, 0.2);
+}
+
+/* Sembunyikan tombol clear bawaan browser; pakai tombol × sendiri. */
+.search-input::-webkit-search-cancel-button,
+.search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* ===========================================================================
+   Warna sintaks kode (highlight.js), dipisah per tema kursus.
+   Semua kombinasi >= 4.5:1 di atas latar --t-code.
+   =========================================================================== */
+
+/* C++: keluarga biru + putih. */
+html[data-theme="cpp"] .hljs-comment,
+html[data-theme="cpp"] .hljs-quote {
+  color: #8496ad;
+  font-style: italic;
+}
+
+html[data-theme="cpp"] .hljs-keyword,
+html[data-theme="cpp"] .hljs-selector-tag,
+html[data-theme="cpp"] .hljs-literal {
+  color: #8fb8ff;
+}
+
+html[data-theme="cpp"] .hljs-built_in,
+html[data-theme="cpp"] .hljs-type,
+html[data-theme="cpp"] .hljs-title.class_ {
+  color: #b9d3ff;
+}
+
+html[data-theme="cpp"] .hljs-string,
+html[data-theme="cpp"] .hljs-char,
+html[data-theme="cpp"] .hljs-string-link {
+  color: #6ec6ff;
+}
+
+html[data-theme="cpp"] .hljs-number,
+html[data-theme="cpp"] .hljs-boolean {
+  color: #dbe9ff;
+}
+
+html[data-theme="cpp"] .hljs-meta,
+html[data-theme="cpp"] .hljs-meta .hljs-keyword,
+html[data-theme="cpp"] .hljs-meta .hljs-string {
+  color: #9ec2f5;
+}
+
+html[data-theme="cpp"] .hljs-title.function_,
+html[data-theme="cpp"] .hljs-function .hljs-title {
+  color: #ffffff;
+}
+
+html[data-theme="cpp"] .hljs-operator,
+html[data-theme="cpp"] .hljs-punctuation {
+  color: #cbd5e1;
+}
+
+/* Python: biru–kuning lembut. */
+html[data-theme="python"] .hljs-comment,
+html[data-theme="python"] .hljs-quote {
+  color: #93a5ba;
+  font-style: italic;
+}
+
+html[data-theme="python"] .hljs-keyword,
+html[data-theme="python"] .hljs-meta .hljs-keyword {
+  color: #7db8f0;
+}
+
+html[data-theme="python"] .hljs-built_in,
+html[data-theme="python"] .hljs-title.class_,
+html[data-theme="python"] .hljs-type {
+  color: #bfd9f5;
+}
+
+html[data-theme="python"] .hljs-string {
+  color: #f2d98b;
+}
+
+html[data-theme="python"] .hljs-number,
+html[data-theme="python"] .hljs-literal {
+  color: #f5c24b;
+}
+
+html[data-theme="python"] .hljs-title.function_,
+html[data-theme="python"] .hljs-title.function_.invoke__,
+html[data-theme="python"] .hljs-function .hljs-title {
+  color: #ffffff;
+}
+
+html[data-theme="python"] .hljs-params {
+  color: #d6e3f2;
+}
+
+html[data-theme="python"] .hljs-meta,
+html[data-theme="python"] .hljs-meta .hljs-string {
+  color: #9cc4ee;
+}
+
+html[data-theme="python"] .hljs-operator,
+html[data-theme="python"] .hljs-punctuation {
+  color: #c2cedb;
+}
+
+/* ===========================================================================
+   Hormati preferensi pengguna: matikan semua gerakan.
+   =========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .fade-up,
+  .hero-ambient::before,
+  .heading-glow,
+  .aura-pulse,
+  .code-frame,
+  .float-chip,
+  .snippet-a,
+  .snippet-b {
+    animation: none !important;
+  }
+
+  .snippet-a {
+    opacity: 1;
+  }
+
+  .snippet-b {
+    opacity: 0;
+  }
+
+  .course-card:hover,
+  .course-card:hover .card-arrow {
+    translate: none !important;
+  }
+}
