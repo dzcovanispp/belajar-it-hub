@@ -192,6 +192,36 @@ const content: Record<string, LessonContent> = {
         ],
         output: 'Ketemu: 3',
       },
+      {
+        title: 'Melewati angka ganjil dengan continue, lalu lanjut ke putaran berikutnya.',
+        codeLines: [
+          {
+            code: 'for angka in range(1, 7):',
+            note: 'Coba angka 1 sampai 6 satu per satu.',
+          },
+          {
+            code: '    if angka % 2 != 0:',
+            note: 'Cek apakah angka ganjil (sisa baginya bukan 0).',
+          },
+          {
+            code: '        continue',
+            note: 'Lewati sisa perintah putaran ini; angka ganjil tidak dicetak.',
+          },
+          {
+            code: '    print(angka)',
+            note: 'Hanya dijalankan untuk angka genap.',
+          },
+          {
+            code: 'else:',
+            note: 'Bagian ini milik for; jalan karena loop selesai tanpa break.',
+          },
+          {
+            code: '    print("Selesai, semua sudah dicek")',
+            note: 'Pesan penutup setelah loop habis.',
+          },
+        ],
+        output: '2\n4\n6\nSelesai, semua sudah dicek',
+      },
     ],
     practice: [
       {

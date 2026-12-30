@@ -308,11 +308,11 @@ const content: Record<string, LessonContent> = {
     keywords: ['comprehension', 'list', 'satu baris'],
     parts: [
       {
-        part: '[x * 2 for x in range(4)]',
-        role: 'Ambil tiap x dari range(4), kalikan 2, lalu kumpulkan hasilnya jadi list.',
+        part: '[x * x for x in range(5)]',
+        role: 'Ambil tiap x dari range(5), kalikan dengan dirinya sendiri, lalu kumpulkan jadi list.',
       },
       {
-        part: 'for x in range(4)',
+        part: 'for x in range(5)',
         role: 'Loop yang sama seperti for biasa, tapi ditulis di dalam kurung.',
       },
       {

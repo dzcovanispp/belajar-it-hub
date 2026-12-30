@@ -23,8 +23,8 @@ const content: Record<string, LessonContent> = {
         role: 'Mengganti isi variabel; isi lama langsung tertimpa.',
       },
       {
-        part: 'nama_lengkap',
-        role: 'Kebiasaan penulisan nama variabel: huruf kecil semua, kata dipisah garis bawah (snake_case).',
+        part: 'snake_case',
+        role: 'Kebiasaan penulisan nama variabel: huruf kecil semua, kata dipisah garis bawah, misal nama_lengkap.',
       },
     ],
     examples: [
@@ -205,8 +205,12 @@ const content: Record<string, LessonContent> = {
             code: 'print(type(umur))',
             note: "Tipe umur adalah int; tampil sebagai <class 'int'>.",
           },
+          {
+            code: 'print(float("2.5"))',
+            note: 'Teks desimal diubah jadi float; hasilnya 2.5.',
+          },
         ],
-        output: "18\nUmur saya 17\n<class 'int'>",
+        output: "18\nUmur saya 17\n<class 'int'>\n2.5",
       },
     ],
     practice: [
@@ -244,7 +248,7 @@ const content: Record<string, LessonContent> = {
         role: 'Hasil ketikan disimpan ke variabel nama.',
       },
       {
-        part: 'int(input(...))',
+        part: 'int(input("Umur kamu: "))',
         role: 'Ketikan selalu berupa teks, jadi dibungkus int() kalau mau dipakai berhitung.',
       },
     ],

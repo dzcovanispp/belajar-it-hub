@@ -319,6 +319,48 @@ const content: Record<string, LessonContent> = {
         ],
         output: 'Mimi mengeong',
       },
+      {
+        title: 'Class turunan membuat __init__ sendiri dan memanggil super().',
+        codeLines: [
+          {
+            code: 'class Hewan:',
+            note: 'Class induk yang menyimpan nama hewan.',
+          },
+          {
+            code: '    def __init__(self, nama):',
+            note: 'Dijalankan otomatis saat object dibuat.',
+          },
+          {
+            code: '        self.nama = nama',
+            note: 'Simpan nama ke atribut object.',
+          },
+          {
+            code: 'class Kucing(Hewan):',
+            note: 'Kucing mewarisi semua isi class Hewan.',
+          },
+          {
+            code: '    def __init__(self, nama):',
+            note: 'Kucing punya __init__ sendiri karena menambah data baru.',
+          },
+          {
+            code: '        super().__init__(nama)',
+            note: 'Panggil __init__ milik Hewan supaya atribut nama tetap terisi.',
+          },
+          {
+            code: '        self.jenis = "kucing"',
+            note: 'Tambahkan atribut baru yang hanya dimiliki Kucing.',
+          },
+          {
+            code: 'kucing = Kucing("Mimi")',
+            note: 'Object dibuat; kedua __init__ ikut berjalan.',
+          },
+          {
+            code: 'print(kucing.nama, kucing.jenis)',
+            note: 'Atribut warisan dan atribut baru sama-sama bisa dibaca.',
+          },
+        ],
+        output: 'Mimi kucing',
+      },
     ],
     practice: [
       {

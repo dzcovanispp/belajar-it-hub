@@ -79,7 +79,7 @@ export default function CodeBlock({
                   onClick={() => pick(index)}
                   aria-expanded={isActive}
                   className={`flex w-max min-w-full items-baseline gap-3 px-4 py-0.5 text-left transition-colors focus-visible:-outline-offset-2 focus-visible:outline-white ${
-                    isActive ? 'bg-hero-to/30' : 'hover:bg-white/[0.06]'
+                    isActive ? 'bg-hero-to/25' : 'hover:bg-white/[0.06]'
                   }`}
                 >
                   <LineNumber n={index + 1} active={isActive} />
@@ -134,7 +134,7 @@ function LineNumber({ n, active }: { n: number; active: boolean }) {
   return (
     <span
       className={`w-5 shrink-0 select-none text-right text-[11px] tabular-nums ${
-        active ? 'text-white' : 'text-white/50'
+        active ? 'text-white' : 'text-white/65'
       }`}
       aria-hidden="true"
     >

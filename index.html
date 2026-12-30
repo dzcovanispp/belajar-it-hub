@@ -11,25 +11,47 @@
     />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/logo-belajar-it.png" />
+    <script>
+      // Tema dipasang sebelum halaman digambar, supaya portal gelap tidak
+      // berkedip putih saat dibuka atau dimuat ulang.
+      ;(function () {
+        var path = window.location.pathname
+        var theme =
+          path.indexOf('/cpp') === 0
+            ? 'cpp'
+            : path.indexOf('/python') === 0
+              ? 'python'
+              : 'portal'
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="id_ID" />
     <meta property="og:site_name" content="Belajar IT" />
+    <meta property="og:url" content="https://belajar-hub.vercel.app/" />
     <meta property="og:title" content="Belajar IT — Portal belajar teknologi dari nol" />
     <meta
       property="og:description"
       content="Pilih materi, baca singkat, langsung latihan. Mulai dari C++ dan Python."
     />
-    <meta property="og:image" content="/og-image.png" />
+    <meta
+      property="og:image"
+      content="https://belajar-hub.vercel.app/og-image.png"
+    />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Belajar IT — Belajar IT dari Nol" />
+    <meta property="og:image:type" content="image/png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Belajar IT — Portal belajar teknologi dari nol" />
     <meta
       name="twitter:description"
       content="Pilih materi, baca singkat, langsung latihan. Mulai dari C++ dan Python."
     />
-    <meta name="twitter:image" content="/og-image.png" />
+    <meta
+      name="twitter:image"
+      content="https://belajar-hub.vercel.app/og-image.png"
+    />
   </head>
   <body>
     <div id="root"></div>

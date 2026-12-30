@@ -12,7 +12,10 @@ const SidebarCloseContext = createContext<() => void>(() => {})
 interface LessonSidebarProps {
   currentLessonId?: string
   open: boolean
+  /** Dipanggil setelah memilih materi: di HP menutup laci, di desktop panel dibiarkan. */
   onClose: () => void
+  /** Tombol X dan latar redup: selalu menutup panel, termasuk di layar lebar. */
+  onDismiss: () => void
 }
 
 /**
@@ -24,6 +27,7 @@ export default function LessonSidebar({
   currentLessonId,
   open,
   onClose,
+  onDismiss,
 }: LessonSidebarProps) {
   const { catalog } = useCourse()
   const { completed } = useProgress()
@@ -57,7 +61,7 @@ export default function LessonSidebar({
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        onClose()
+        onDismiss()
         return
       }
       if (event.key !== 'Tab' || !aside) return
@@ -85,7 +89,7 @@ export default function LessonSidebar({
       // Kembalikan fokus ke tombol yang tadi dipakai membuka daftar.
       previousFocus?.focus()
     }
-  }, [isDrawer, onClose])
+  }, [isDrawer, onDismiss])
 
   if (!open) return null
 
@@ -94,7 +98,7 @@ export default function LessonSidebar({
       {/* Latar redup khusus HP */}
       <div
         aria-hidden="true"
-        onClick={onClose}
+        onClick={onDismiss}
         className="fixed inset-0 z-40 bg-ink/40 lg:hidden"
       />
 
@@ -103,7 +107,7 @@ export default function LessonSidebar({
         ref={asideRef}
         tabIndex={-1}
         aria-label="Daftar materi"
-        className="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-line bg-surface outline-none lg:sticky lg:top-16 lg:z-10 lg:h-[calc(100vh-4rem)] lg:w-64 lg:max-w-none lg:shrink-0"
+        className="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-line bg-surface outline-none lg:sticky lg:top-[57px] lg:z-10 lg:h-[calc(100vh-57px)] lg:w-64 lg:max-w-none lg:shrink-0"
       >
         <div className="flex items-center justify-between border-b border-line px-4 py-3">
           <span className="flex items-center gap-2 text-sm font-semibold text-ink">
@@ -112,8 +116,9 @@ export default function LessonSidebar({
           </span>
           <button
             type="button"
-            onClick={onClose}
+            onClick={onDismiss}
             aria-label="Tutup daftar materi"
+            title="Tutup daftar materi"
             className="flex h-10 w-10 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-soft hover:text-soft-ink"
           >
             <X className="h-4 w-4" aria-hidden="true" />

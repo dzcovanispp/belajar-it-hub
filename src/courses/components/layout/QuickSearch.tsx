@@ -34,6 +34,7 @@ function score(lesson: CatalogLesson, query: string): number {
 
 export default function QuickSearch() {
   const [query, setQuery] = useState('')
+  const [activeIndex, setActiveIndex] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
@@ -111,13 +112,25 @@ export default function QuickSearch() {
   const results = useMemo(() => {
     const q = query.trim()
     if (!q) return catalog.allLessons.slice(0, 6)
+    // Urutan katalog dipakai sebagai penentu seri, supaya hasil yang nilainya
+    // sama tetap urut materi (4.3 sebelum 4.4), bukan urutan acak sort.
+    const order = new Map(catalog.allLessons.map((lesson, index) => [lesson.id, index]))
     return catalog.allLessons
       .map((lesson) => ({ lesson, value: score(lesson, q) }))
       .filter((item) => item.value > 0)
-      .sort((a, b) => b.value - a.value)
+      .sort(
+        (a, b) =>
+          b.value - a.value ||
+          (order.get(a.lesson.id) ?? 0) - (order.get(b.lesson.id) ?? 0),
+      )
       .slice(0, 8)
       .map((item) => item.lesson)
   }, [query, catalog])
+
+  // Hasil berubah (ketik atau dibuka ulang): sorotan kembali ke hasil teratas.
+  useEffect(() => {
+    setActiveIndex(0)
+  }, [query, open])
 
   if (!open) return null
 
@@ -127,7 +140,19 @@ export default function QuickSearch() {
   }
 
   const onInputKey = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Enter' && results.length > 0) go(results[0])
+    if (event.key === 'ArrowDown') {
+      event.preventDefault()
+      setActiveIndex((index) => Math.min(index + 1, results.length - 1))
+      return
+    }
+    if (event.key === 'ArrowUp') {
+      event.preventDefault()
+      setActiveIndex((index) => Math.max(index - 1, 0))
+      return
+    }
+    if (event.key === 'Enter' && results.length > 0) {
+      go(results[Math.min(activeIndex, results.length - 1)])
+    }
   }
 
   return (
@@ -170,12 +195,16 @@ export default function QuickSearch() {
               Belum ketemu. Coba kata lain.
             </li>
           ) : (
-            results.map((lesson) => (
+            results.map((lesson, index) => (
               <li key={lesson.id}>
                 <button
                   type="button"
                   onClick={() => go(lesson)}
-                  className="flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-soft/60"
+                  onMouseMove={() => setActiveIndex(index)}
+                  aria-current={index === activeIndex ? 'true' : undefined}
+                  className={`flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
+                    index === activeIndex ? 'bg-soft/60' : 'hover:bg-soft/60'
+                  }`}
                 >
                   <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-soft text-xs font-semibold text-soft-ink">
                     {lesson.id}
@@ -194,6 +223,9 @@ export default function QuickSearch() {
             ))
           )}
         </ul>
+        <p className="border-t border-line px-4 py-2 text-xs text-ink-muted">
+          Panah atas/bawah untuk memilih, Enter untuk membuka, Esc untuk menutup.
+        </p>
       </div>
     </div>
   )

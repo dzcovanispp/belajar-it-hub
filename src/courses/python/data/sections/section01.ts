@@ -130,11 +130,11 @@ const content: Record<string, LessonContent> = {
         role: 'Membuat semua tulisan setelahnya di baris itu jadi komentar.',
       },
       {
-        part: 'print("Halo")  # catatan',
+        part: 'print("Umur: 17")  # catatan di ujung',
         role: 'Perintah di kiri # tetap jalan; komentar di kanannya diabaikan.',
       },
       {
-        part: '# baris komentar',
+        part: '# Program kartu nama',
         role: 'Baris yang isinya cuma komentar tidak menjalankan apa pun.',
       },
     ],

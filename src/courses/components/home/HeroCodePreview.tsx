@@ -4,6 +4,8 @@ import { useMediaQuery } from '../../hooks/useMediaQuery'
 import type { PreviewTab } from '../../preview'
 
 const ROTATE_MS = 2500
+/** Lama sorotan diam setelah satu baris diklik, sebelum jalan sendiri lagi. */
+const LOCK_MS = 9000
 const REDUCE_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 
 /**
@@ -37,6 +39,17 @@ export default function HeroCodePreview() {
     }, ROTATE_MS)
     return () => window.clearInterval(timer)
   }, [reduceMotion, focused, locked, tab])
+
+  /**
+   * Klik baris menahan sorotan supaya catatan bisa dibaca, tapi cuma sementara.
+   * Di layar sentuh tidak ada `mouseleave`, jadi tanpa batas waktu sorotan akan
+   * diam selamanya setelah satu ketukan.
+   */
+  useEffect(() => {
+    if (!locked) return
+    const timer = window.setTimeout(() => setLocked(false), LOCK_MS)
+    return () => window.clearTimeout(timer)
+  }, [locked])
 
   const pickTab = (id: string) => {
     setTabId(id)
@@ -144,7 +157,12 @@ export default function HeroCodePreview() {
       <div
         className="relative overflow-hidden rounded-2xl border border-white/15 bg-code shadow-[0_24px_50px_-24px_rgba(15,23,42,0.85)]"
         onMouseLeave={() => setLocked(false)}
-        onFocus={() => setFocused(true)}
+        onFocus={(event) => {
+          // Klik mouse juga memicu fokus; hanya fokus keyboard yang boleh menjeda.
+          if ((event.target as HTMLElement).matches(':focus-visible')) {
+            setFocused(true)
+          }
+        }}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget as Node | null))
             setFocused(false)
@@ -170,6 +188,28 @@ export default function HeroCodePreview() {
                   type="button"
                   role="tab"
                   aria-selected={selected}
+                  // Hanya tab aktif yang bisa dijangkau Tab; panah kiri/kanan memindah.
+                  tabIndex={selected ? 0 : -1}
+                  onKeyDown={(event) => {
+                    const index = previewTabs.findIndex(
+                      (entry) => entry.id === item.id,
+                    )
+                    const last = previewTabs.length - 1
+                    let next = -1
+                    if (event.key === 'ArrowRight') next = index === last ? 0 : index + 1
+                    if (event.key === 'ArrowLeft') next = index === 0 ? last : index - 1
+                    if (event.key === 'Home') next = 0
+                    if (event.key === 'End') next = last
+                    if (next < 0) return
+                    event.preventDefault()
+                    const target = previewTabs[next]
+                    pickTab(target.id)
+                    const buttons =
+                      event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
+                        '[role="tab"]',
+                      )
+                    buttons?.[next]?.focus()
+                  }}
                   onClick={(event) => {
                     pickTab(item.id)
                     // Klik mouse bikin tombol ini dapat fokus (onFocus kartu -> pause).
@@ -209,13 +249,13 @@ export default function HeroCodePreview() {
                 }}
                 aria-pressed={isActive}
                 className={`flex w-max min-w-full items-baseline gap-2 rounded-lg px-1.5 py-0.5 text-left transition-colors focus-visible:outline-white ${
-                  isActive ? 'bg-hero-to/40' : 'hover:bg-white/[0.06]'
+                  isActive ? 'bg-hero-to/25' : 'hover:bg-white/[0.06]'
                 }`}
               >
                 <span
                   aria-hidden="true"
                   className={`w-3 shrink-0 select-none text-right text-[10px] tabular-nums ${
-                    isActive ? 'text-white' : 'text-white/50'
+                    isActive ? 'text-white' : 'text-white/65'
                   }`}
                 >
                   {index + 1}

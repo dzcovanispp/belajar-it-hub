@@ -16,7 +16,7 @@ const content: Record<string, LessonContent> = {
         role: 'Mengganti isi umur jadi 18; nilai lama langsung tertimpa.',
       },
       {
-        part: 'std::cout << umur',
+        part: '<< umur',
         role: 'Mencetak isi variabel ke layar, bukan namanya.',
       },
     ],
@@ -186,7 +186,7 @@ const content: Record<string, LessonContent> = {
         role: 'Mengunci nilai PI sejak dibuat; tidak bisa diganti lagi.',
       },
       {
-        part: 'Nama huruf besar (BATAS_UMUR)',
+        part: 'const int BATAS_UMUR = 17;',
         role: 'Kebiasaan menulis nilai tetap dengan huruf besar semua supaya mudah dikenali.',
       },
     ],

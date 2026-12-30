@@ -27,18 +27,38 @@ export default function ScrollToHash() {
       window.scrollTo({ top: 0, behavior: 'instant' })
       return
     }
-    const target = findTarget(hash)
-    if (!target) {
-      window.scrollTo({ top: 0, behavior: 'instant' })
-      return
-    }
+
     const reduceMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches
-    target.scrollIntoView({
-      behavior: reduceMotion ? 'instant' : 'smooth',
-      block: 'start',
-    })
+
+    /**
+     * Halaman kursus dimuat terpisah (lazy), jadi saat tautan ber-hash dibuka
+     * langsung dari browser, elemen tujuannya belum ada pada render pertama.
+     * Coba ulang tiap frame selama ±1,5 detik sebelum menyerah.
+     */
+    let frame = 0
+    let raf = 0
+
+    const attempt = () => {
+      const target = findTarget(hash)
+      if (target) {
+        target.scrollIntoView({
+          behavior: reduceMotion ? 'instant' : 'smooth',
+          block: 'start',
+        })
+        return
+      }
+      frame += 1
+      if (frame < 90) {
+        raf = window.requestAnimationFrame(attempt)
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' })
+      }
+    }
+
+    raf = window.requestAnimationFrame(attempt)
+    return () => window.cancelAnimationFrame(raf)
   }, [pathname, hash, key])
 
   return null

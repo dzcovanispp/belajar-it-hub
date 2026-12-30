@@ -11,7 +11,7 @@ const content: Record<string, LessonContent> = {
     keywords: ['string', 'upper', 'split', 'join', 'strip', 'replace', 'teks'],
     parts: [
       {
-        part: 'teks.upper()',
+        part: 'bersih.upper()',
         role: 'Mengubah semua huruf jadi kapital; huruf kecil memakai lower().',
       },
       {
@@ -19,7 +19,7 @@ const content: Record<string, LessonContent> = {
         role: 'Membuang spasi berlebih di awal dan akhir teks.',
       },
       {
-        part: 'teks.split()',
+        part: '"satu dua tiga".split()',
         role: 'Memotong teks jadi list kata; pemotongnya spasi kalau kurungnya kosong.',
       },
       {
@@ -27,7 +27,7 @@ const content: Record<string, LessonContent> = {
         role: 'Menyambung isi list jadi satu teks dengan pemisah "-".',
       },
       {
-        part: 'teks.replace("A", "B")',
+        part: 'bersih.replace("Python", "Dunia")',
         role: 'Mengganti bagian teks A jadi B.',
       },
     ],
@@ -249,7 +249,7 @@ const content: Record<string, LessonContent> = {
         role: 'Memanggil fungsi akar kuadrat dari modul math; hasilnya 4.0.',
       },
       {
-        part: 'from math import sqrt',
+        part: 'from math import ceil',
         role: 'Mengambil satu fungsi saja supaya bisa dipanggil tanpa "math.".',
       },
       {

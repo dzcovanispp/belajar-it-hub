@@ -265,6 +265,52 @@ const content: Record<string, LessonContent> = {
         ],
         output: '4\n8\n12\n24',
       },
+      {
+        title: 'Mengubah isi vector lewat range-for dengan tanda &.',
+        codeLines: [
+          {
+            code: '#include <iostream>',
+            note: 'Ambil alat input-output supaya std::cout bisa dipakai.',
+          },
+          {
+            code: '#include <vector>',
+            note: 'Ambil alat std::vector untuk menyimpan daftar angka.',
+          },
+          {
+            code: 'int main() {',
+            note: 'Pintu masuk program.',
+          },
+          {
+            code: '    std::vector<int> angka = {1, 2, 3};',
+            note: 'Daftar berisi tiga angka.',
+          },
+          {
+            code: '    for (int &x : angka) {',
+            note: 'Tanda & membuat x menunjuk isi aslinya, bukan salinan.',
+          },
+          {
+            code: '        x = x * 2;',
+            note: 'Karena x adalah isi asli, vector ikut berubah jadi 2, 4, 6.',
+          },
+          {
+            code: '    }',
+            note: 'Penutup blok range-for.',
+          },
+          {
+            code: '    for (int x : angka) std::cout << x << "\\n";',
+            note: 'Cetak isi vector yang sudah dikali dua.',
+          },
+          {
+            code: '    return 0;',
+            note: 'Program selesai dengan aman.',
+          },
+          {
+            code: '}',
+            note: 'Penutup blok main.',
+          },
+        ],
+        output: '2\n4\n6',
+      },
     ],
     practice: [
       {

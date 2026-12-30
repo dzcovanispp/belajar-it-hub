@@ -256,7 +256,7 @@ const content: Record<string, LessonContent> = {
         role: 'Membuat komentar panjang; bisa beberapa baris sekaligus.',
       },
       {
-        part: '// di ujung perintah',
+        part: '// komentar di ujung baris',
         role: 'Perintah di kirinya tetap jalan; komentar di kanannya diabaikan.',
       },
     ],

@@ -468,7 +468,8 @@ html[data-theme="python"] {
 /* C++: keluarga biru + putih. */
 html[data-theme="cpp"] .hljs-comment,
 html[data-theme="cpp"] .hljs-quote {
-  color: #8496ad;
+  /* #8496ad hanya 3.85:1 di atas baris aktif, jadi dipakai versi lebih terang. */
+  color: #9aa9bd;
   font-style: italic;
 }
 

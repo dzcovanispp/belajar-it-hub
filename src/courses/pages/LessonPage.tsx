@@ -81,6 +81,11 @@ export default function LessonPage() {
     if (!isWideScreen) setSidebarOpen(false)
   }, [isWideScreen])
 
+  /** Tombol X / latar redup / Esc: tutup panel di lebar layar mana pun. */
+  const dismissSidebar = useCallback(() => {
+    setSidebarOpen(false)
+  }, [])
+
   const { prev: prevLesson, next: nextLesson } = lesson
     ? catalog.lessonNeighbors(lesson.id)
     : {}
@@ -114,6 +119,7 @@ export default function LessonPage() {
         currentLessonId={lesson?.id}
         open={sidebarOpen}
         onClose={closeSidebar}
+        onDismiss={dismissSidebar}
       />
 
       <div className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 xl:px-10">
@@ -164,7 +170,12 @@ export default function LessonPage() {
                 Materi tidak ditemukan
               </h1>
               <p className="mt-2 text-sm text-ink-muted">
-                Coba cari lewat tombol pencarian di atas.
+                Alamatnya mungkin salah atau materinya sudah diganti. Tekan{' '}
+                <kbd className="rounded border border-line bg-page px-1.5 py-0.5 font-mono text-[11px] text-ink">
+                  /
+                </kbd>{' '}
+                untuk mencari lewat kata kunci, atau kembali ke daftar bagian di
+                Beranda.
               </p>
               <Link
                 to={routes.home}

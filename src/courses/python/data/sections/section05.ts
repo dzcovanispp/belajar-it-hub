@@ -11,15 +11,15 @@ const content: Record<string, LessonContent> = {
     keywords: ['def', 'return', 'fungsi', 'function'],
     parts: [
       {
-        part: 'def nama_fungsi():',
+        part: 'def tambah():',
         role: 'Membuat fungsi baru; barisnya diakhiri titik dua.',
       },
       {
-        part: '    return ...',
+        part: '    return a + b',
         role: 'Mengembalikan hasil ke baris yang memanggil fungsi.',
       },
       {
-        part: 'nama_fungsi()',
+        part: 'tambah()',
         role: 'Memanggil fungsi supaya perintah di dalamnya dijalankan.',
       },
       {
@@ -98,7 +98,7 @@ const content: Record<string, LessonContent> = {
         role: 'Budi adalah argumen, yaitu data nyata yang dikirim ke parameter nama.',
       },
       {
-        part: 'def sapa(nama="Teman"):',
+        part: 'def pangkat(angka, p=2):',
         role: 'Nilai default: dipakai kalau pemanggil tidak mengirim argumen.',
       },
     ],
