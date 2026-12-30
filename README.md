@@ -49,9 +49,16 @@ JavaScript.
 
 `robots.txt`, `sitemap.xml`, dan `404.html` **tidak ada di repo**: ketiganya
 dibuat oleh `scripts/seo.mjs` sesudah build dari data kursus. Menambah materi
-otomatis menambah alamat di sitemap. `vercel.json` sengaja tidak memakai rewrite
-catch-all (`/(.*)`), karena rewrite seperti itu membuat semua alamat cocok
-sehingga `404.html` tidak pernah disajikan dan alamat ngawur tetap dibalas 200.
+otomatis menambah alamat di sitemap.
+
+`vercel.json` **dibuat**, bukan ditulis tangan: `npm run vercel:sync` menulis
+satu aturan rewrite per alamat yang sah dari `scripts/pages.mjs`. Pola
+`/(.*)`/`/cpp/(.*)` sengaja tidak dipakai — pola itu membuat alamat apa pun
+cocok, sehingga `404.html` tidak pernah disajikan dan alamat ngawur dibalas 200
+berisi halaman "tidak ditemukan" (soft 404, ikut terindeks mesin pencari).
+Dengan satu aturan per alamat, yang tidak terdaftar jatuh ke `404.html` dengan
+status 404 sungguhan. Menambah materi = jalankan `npm run vercel:sync` lalu
+commit `vercel.json`; `npm run build` dan `npm run verify` gagal kalau lupa.
 
 
 ## Struktur
@@ -59,6 +66,7 @@ sehingga `404.html` tidak pernah disajikan dan alamat ngawur tetap dibalas 200.
 ```
 scripts/
   seo.mjs                buat sitemap.xml, robots.txt, 404.html sesudah build
+  vercel.mjs             buat/periksa vercel.json (satu rewrite per alamat)
   pages.mjs              daftar alamat halaman dari data kursus (dipakai 2 skrip)
   verify.mjs             pemeriksa isi materi + hasil build (npm run verify)
 
@@ -146,10 +154,12 @@ sebelumnya tidak terbawa otomatis: beda origin = beda localStorage.
 
 ## Deploy
 
-Vercel, statis. `vercel.json` menangani SPA fallback **per prefix kursus**
-(`/cpp/(.*)` dan `/python/(.*)` ke `/index.html`) plus header keamanan dan cache
-panjang untuk `/assets/*`, jadi `/cpp/materi/...` tidak 404 saat di-refresh.
-Alamat di luar prefix itu jatuh ke `404.html` dengan status 404.
+Vercel, statis. `vercel.json` berisi satu aturan rewrite SPA per alamat yang
+sah (dibuat `npm run vercel:sync`), plus header keamanan dan cache panjang untuk
+`/assets/*`, jadi `/cpp/materi/...` tidak 404 saat dibuka langsung atau
+di-refresh. Alamat yang tidak terdaftar jatuh ke `404.html` dengan status 404
+sungguhan, dan app menampilkan halaman 404 di dalam kerangka kursus — bukan
+diam-diam mengalihkan ke beranda.
 
 ```bash
 npm run build

@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/seo.mjs dist",
+    "build": "tsc -b && vite build && node scripts/seo.mjs dist && node scripts/vercel.mjs --periksa",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
+    "vercel:sync": "node scripts/vercel.mjs",
     "verify": "node scripts/verify.mjs"
   },
   "dependencies": {

@@ -384,7 +384,7 @@ async function periksaBuild(daftarAlamat) {
   // `404.html` harus benar-benar dipakai server, bukan tertutup rewrite.
   // Di Vercel, rewrite `/(.*)` membuat semua alamat cocok sehingga 404.html
   // tidak pernah disajikan dan alamat ngawur tetap dibalas 200.
-  periksaRewriteVercel()
+  await periksaRewriteVercel()
 
   // Rute yang dipakai komponen harus ada di daftar alamat (tidak ada halaman
   // yang dibuat tapi tidak bisa dibuka, dan sebaliknya).
@@ -402,39 +402,46 @@ async function idKursus() {
   })
 }
 
-/** Pastikan `vercel.json` tidak menelan `404.html` dengan rewrite catch-all. */
-function periksaRewriteVercel() {
+/**
+ * Pastikan `vercel.json` sinkron dengan data kursus dan tidak ada aturan yang
+ * membuat alamat ngawur dibalas 200 (soft 404).
+ *
+ * Sumber aturannya `scripts/vercel.mjs` (dibentuk dari `scripts/pages.mjs`).
+ * Di sini `vercel.json` dihitung ulang lalu dibandingkan dengan yang ada di
+ * repo, jadi menambah materi tanpa menjalankan `npm run vercel:sync` langsung
+ * ketahuan: deep link materi baru akan 404 saat di-refresh.
+ */
+async function periksaRewriteVercel() {
   const path = join(ROOT, 'vercel.json')
   if (!existsSync(path)) {
     lapor('gagal', 'vercel.json tidak ada (rewrite SPA dan header keamanan hilang)')
     return
   }
 
-  let config
-  try {
-    config = JSON.parse(readFileSync(path, 'utf8'))
-  } catch (error) {
-    lapor('gagal', `vercel.json bukan JSON sah: ${String(error).slice(0, 120)}`)
-    return
-  }
+  const { bangunVercel, periksaAturan, teksVercel } = await impor(join(ROOT, 'scripts/vercel.mjs'))
+  const harapan = await bangunVercel()
 
-  const rewrites = config.rewrites ?? []
-  const semua = rewrites.find((aturan) => /^\/?\(\.\*\)$|^\/\(\.\*\)$/.test(aturan.source ?? ''))
-  if (semua) {
+  for (const baris of periksaAturan(harapan)) lapor('gagal', baris)
+
+  if (readFileSync(path, 'utf8') !== (await teksVercel())) {
     lapor(
       'gagal',
-      `vercel.json masih punya rewrite catch-all (${semua.source}); 404.html tidak akan pernah disajikan`,
+      'vercel.json tidak sinkron dengan data kursus — jalankan `npm run vercel:sync` lalu commit',
     )
   }
 
-  // Tiap prefix kursus harus punya rewrite sendiri supaya deep link tetap jalan.
-  for (const id of readdirSync(COURSES)) {
-    if (!existsSync(join(COURSES, id, 'config.ts'))) continue
-    const punya = rewrites.some((aturan) => aturan.source === `/${id}/(.*)`)
-    if (!punya) lapor('gagal', `vercel.json belum punya rewrite untuk /${id}/(.*)`)
+  // Setiap alamat sah harus punya rewrite sendiri, kalau tidak halaman itu 404
+  // saat dibuka langsung / di-refresh.
+  const { sitePages } = await impor(join(ROOT, 'scripts/pages.mjs'))
+  const sumber = new Set(harapan.rewrites.map((aturan) => aturan.source))
+  const kurang = (await sitePages())
+    .map((halaman) => halaman.path)
+    .filter((p) => p !== '/' && !sumber.has(p))
+  if (kurang.length) {
+    lapor('gagal', `vercel.json belum punya rewrite untuk: ${kurang.slice(0, 3).join(', ')}`)
   }
 
-  catatan.push(`vercel.json: ${rewrites.length} rewrite khusus kursus (tanpa catch-all)`)
+  catatan.push(`vercel.json: ${harapan.rewrites.length} alamat, satu aturan per halaman (tanpa pola catch-all)`)
 }
 
 /** Rute di app harus sama dengan daftar alamat yang diumumkan. */

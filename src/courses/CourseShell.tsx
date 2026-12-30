@@ -1,4 +1,5 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
+import NotFoundPage from '../NotFoundPage'
 import ThemeScope from '../theme'
 import Navbar from './components/layout/Navbar'
 import QuickSearch from './components/layout/QuickSearch'
@@ -22,7 +23,12 @@ function CoursePages() {
         <Route index element={<HomePage />} />
         <Route path={routes.patterns.materi} element={<LessonPage />} />
         <Route path={routes.patterns.ringkasan} element={<CheatSheetPage />} />
-        <Route path="*" element={<Navigate to={routes.home} replace />} />
+        {/*
+         * Alamat asing di dalam prefix kursus menampilkan halaman 404, bukan
+         * dialihkan diam-diam ke beranda kursus: server sudah membalas 404 untuk
+         * alamat itu, jadi halaman yang terlihat harus sama dengan statusnya.
+         */}
+        <Route path="*" element={<NotFoundPage embedded />} />
       </Routes>
     </main>
   )

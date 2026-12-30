@@ -1,12 +1,22 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
         {
           "key": "Permissions-Policy",
           "value": "camera=(), microphone=(), geolocation=()"
@@ -24,9 +34,293 @@
     }
   ],
   "rewrites": [
-    { "source": "/cpp", "destination": "/index.html" },
-    { "source": "/cpp/(.*)", "destination": "/index.html" },
-    { "source": "/python", "destination": "/index.html" },
-    { "source": "/python/(.*)", "destination": "/index.html" }
+    {
+      "source": "/cpp",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/ringkasan",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/1-1-apa-itu-cpp",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/1-2-kerangka-program",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/1-3-menampilkan-teks",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/1-4-komentar",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/2-1-variabel",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/2-2-tipe-data",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/2-3-const",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/2-4-input-cin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/2-5-operator-hitung",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/3-1-perbandingan",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/3-2-logika",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/3-3-if-else",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/3-4-switch",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/4-1-for",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/4-2-while-do-while",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/4-3-break-continue",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/4-4-loop-bersarang",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/5-1-fungsi-dasar",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/5-2-parameter-argumen",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/5-3-lokal-global",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/5-4-reference",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/6-1-array",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/6-2-vector",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/6-3-range-for",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/6-4-string",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/7-1-reference",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/7-2-pointer",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/7-3-struct",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/7-4-enum",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/8-1-class-object",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/8-2-data-dan-fungsi-class",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/8-3-public-private",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cpp/materi/8-4-constructor",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/ringkasan",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/1-1-apa-itu-python-dan-interpreter",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/1-2-program-pertama-print",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/1-3-komentar",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/1-4-indentasi-dan-syntaxerror",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/2-1-variabel",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/2-2-tipe-data-dasar",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/2-3-mengubah-tipe-data",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/2-4-menerima-input",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/2-5-hitungan-matematika",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/3-1-membandingkan-nilai",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/3-2-menggabungkan-kondisi",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/3-3-if-elif-else",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/3-4-match-case",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/4-1-for-dan-range",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/4-2-while",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/4-3-break-continue",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/4-4-loop-di-dalam-loop",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/5-1-membuat-dan-memanggil-fungsi",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/5-2-parameter-dan-argumen",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/5-3-argumen-bernama-return",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/5-4-variabel-lokal-global",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/6-1-list-dasar",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/6-2-mengolah-list",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/6-3-tuple-dan-set",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/6-4-dict",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/6-5-list-comprehension",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/7-1-mengolah-teks-str",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/7-2-baca-tulis-file",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/7-3-try-except",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/7-4-modul-dan-import",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/8-1-class-dan-object",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/8-2-init-dan-atribut",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/8-3-method",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/8-4-pewarisan",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/python/materi/8-5-struktur-proyek-python",
+      "destination": "/index.html"
+    }
   ]
 }

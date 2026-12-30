@@ -63,6 +63,22 @@ export async function sitePages() {
   return halaman
 }
 
+/**
+ * Aturan rewrite SPA untuk `vercel.json`, satu aturan per alamat yang sah.
+ *
+ * Sengaja TIDAK memakai pola `/<kursus>/(.*)`: pola itu membuat alamat apa pun
+ * di bawah prefix kursus cocok, sehingga alamat ngawur dibalas 200 berisi
+ * halaman "tidak ditemukan" (soft 404) dan ikut terindeks mesin pencari.
+ * Dengan satu aturan per alamat, yang tidak terdaftar jatuh ke `404.html`
+ * dengan status 404 sesungguhnya.
+ */
+export async function rewriteKursus() {
+  return (await sitePages())
+    .map((halaman) => halaman.path)
+    .filter((path) => path !== '/')
+    .map((path) => ({ source: path, destination: '/index.html' }))
+}
+
 /** Satu baris `<url>` untuk sitemap. */
 export function urlEntry({ path, priority, changefreq }, siteUrl) {
   return `  <url><loc>${siteUrl}${path}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`

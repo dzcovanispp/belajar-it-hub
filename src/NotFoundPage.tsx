@@ -13,9 +13,13 @@ import { usePageMeta } from './seo'
  * Warnanya hanya memakai token yang ada di ketiga tema (page/surface/line/ink/
  * ink-muted), jadi tampilannya tetap benar di portal gelap maupun kursus terang.
  * Halaman ini sengaja tidak masuk indeks mesin pencari (`noindex`).
+ *
+ * `embedded` dipakai saat halaman ini tampil DI DALAM kerangka kursus (yang
+ * sudah punya `<main>` sendiri), supaya tidak ada dua `<main>` bersarang.
  */
-export default function NotFoundPage() {
+export default function NotFoundPage({ embedded = false }: { embedded?: boolean } = {}) {
   const { pathname } = useLocation()
+  const Wrapper = embedded ? 'div' : 'main'
 
   usePageMeta({
     title: 'Halaman tidak ditemukan — Belajar IT',
@@ -26,7 +30,13 @@ export default function NotFoundPage() {
   })
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-page px-4 py-16">
+    <Wrapper
+      className={
+        embedded
+          ? 'flex min-h-[70vh] items-center justify-center px-4 py-16'
+          : 'flex min-h-screen items-center justify-center bg-page px-4 py-16'
+      }
+    >
       <div className="w-full max-w-lg rounded-2xl border border-line bg-surface p-6 text-center sm:p-8">
         <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-line">
           <Compass className="h-6 w-6 text-ink-muted" aria-hidden="true" />
@@ -70,6 +80,6 @@ export default function NotFoundPage() {
           Daftar semua materi ada di halaman portal.
         </p>
       </div>
-    </main>
+    </Wrapper>
   )
 }
