@@ -9,19 +9,75 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: '#include <iostream>',
-        role: 'Mengambil alat input-output supaya program bisa menampilkan teks ke layar.',
+        role: 'Menyuruh compiler menyiapkan alat input-output bawaan C++ (iostream), supaya program bisa mencetak teks ke layar.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Ada di baris paling atas, dan hampir semua program C++ yang punya tampilan teks memakainya.',
+          },
+          {
+            label: 'Perhatikan',
+            text: 'Tidak diakhiri titik koma, karena ini instruksi untuk compiler, bukan perintah yang dijalankan.',
+          },
+          {
+            label: 'Kalau lupa',
+            text: 'Compiler berhenti di baris std::cout dengan pesan "std::cout was not declared", karena perintah itu belum dikenal.',
+          },
+        ],
       },
       {
         part: 'int main()',
-        role: 'Pintu masuk program; komputer mulai membaca perintah dari sini.',
+        role: 'Fungsi yang pertama kali dicari komputer saat program dijalankan. Perintah di dalam kurung kurawalnya yang benar-benar dikerjakan, dari atas ke bawah.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Hanya ada satu main dalam satu program.',
+          },
+          {
+            label: 'Perhatikan',
+            text: 'int di depan artinya fungsi ini menyerahkan bilangan bulat saat selesai; kurung () adalah tempat bahan masukan kalau nanti ada.',
+          },
+          {
+            label: 'Kalau salah',
+            text: 'Dua main dalam satu program bikin compiler bingung harus mulai dari mana, lalu program ditolak.',
+          },
+        ],
       },
       {
         part: 'std::cout << "..."',
-        role: 'Perintah untuk mencetak tulisan ke layar.',
+        role: 'Perintah mencetak: apa pun di kanan tanda << dikirim ke layar.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Teks yang dicetak diapit tanda kutip ganda dan diakhiri titik koma.',
+          },
+          {
+            label: 'Perhatikan',
+            text: 'Isi kutip dianggap tulisan biasa, sedangkan di luar kutip dianggap kode. Tanda \\n di ujung teks berarti pindah baris.',
+          },
+          {
+            label: 'Kalau lupa titik koma',
+            text: 'Compiler menunjuk baris itu lalu berhenti; tidak ada program yang dihasilkan.',
+          },
+        ],
       },
       {
         part: 'return 0;',
-        role: 'Tanda program selesai dengan aman tanpa error.',
+        role: 'Menutup main sambil melaporkan hasil ke sistem operasi: 0 berarti program selesai normal.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Ditulis paling akhir, sebelum kurung kurawal penutup.',
+          },
+          {
+            label: 'Coba lihat',
+            text: 'Setelah program jalan, ketik echo $? (Linux/Mac) atau echo %ERRORLEVEL% (Windows) untuk melihat angka yang dilaporkan.',
+          },
+          {
+            label: 'Kalau lupa',
+            text: 'Compiler modern tetap menganggapnya 0, tapi menulisnya membuat maksud kode lebih jelas.',
+          },
+        ],
       },
     ],
     examples: [
@@ -56,36 +112,6 @@ const content: Record<string, LessonContent> = {
         output: 'Halo!',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'Komputer tidak mengerti kata Halo, kurung kurawal, atau titik koma. Isi file .cpp itu hanya teks biasa, sama seperti catatan di Notepad. Supaya bisa dijalankan, teks itu harus diterjemahkan dulu menjadi deretan instruksi mesin. Penerjemahnya bernama compiler, dan di kursus ini compiler-nya adalah g++.',
-        'Compiler bekerja sekali jalan untuk seluruh file: ia membaca halo.cpp dari baris pertama sampai baris terakhir, memeriksa apakah semuanya masuk akal, lalu menghasilkan satu file program yang benar-benar bisa dijalankan komputer. Kalau ada satu saja kesalahan, misalnya titik koma tertinggal di baris 5, compiler berhenti dan melaporkan nomor barisnya. Program tidak jadi dibuat setengah-setengah.',
-        'Karena diterjemahkan penuh lebih dulu, program C++ berjalan cepat saat dipakai. Konsekuensinya, setiap kali kamu mengubah kode, ada dua langkah yang harus diulang: compile dengan g++, lalu jalankan hasilnya. Menekan tombol Save saja tidak mengubah apa pun pada program yang sudah jadi.',
-        'Hasil terjemahan itu file terpisah dari kode sumbernya. Di Linux dan Mac namanya bebas (di contoh ini halo), di Windows berakhiran .exe. File halo.cpp tetap tinggal sebagai teks yang bisa kamu buka dan edit; file halo adalah versi jadi yang dibaca komputer.',
-      ],
-      trace: [
-        {
-          line: 'g++ halo.cpp -o halo',
-          detail:
-            'Compiler membaca seluruh halo.cpp. Kalau bersih, ia menulis file baru bernama halo di folder yang sama. Opsi -o artinya "namai hasilnya begini".',
-        },
-        {
-          line: 'halo.cpp masih utuh, halo baru muncul',
-          detail:
-            'Sekarang ada dua file: sumber yang bisa diedit, dan program jadi yang bisa dijalankan. Keduanya tidak saling memperbarui sendiri.',
-        },
-        {
-          line: './halo',
-          detail:
-            'Yang dijalankan adalah file halo, bukan halo.cpp. Di layar muncul Halo! lalu program selesai. Tidak ada penerjemahan lagi di tahap ini.',
-        },
-        {
-          line: 'ubah teks jadi "Halo, Budi!", lalu ./halo lagi',
-          detail:
-            'Yang tercetak masih Halo! karena file halo belum dibuat ulang. Jalankan g++ sekali lagi, baru perubahanmu ikut masuk ke program.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Compile dan jalankan program pertama',
@@ -164,41 +190,6 @@ const content: Record<string, LessonContent> = {
         output: 'Halo, dunia!',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'Komputer selalu mulai menjalankan program dari fungsi bernama main. Kalau file tidak punya main, compiler tidak tahu harus mulai dari mana, jadi program ditolak. Nama itu tidak boleh diganti jadi Main atau utama.',
-        'Baris #include <iostream> bukan perintah yang dijalankan, tapi pesan untuk compiler: "alat tampilan layar dipakai di file ini, sediakan di sini". Tanpa baris itu, std::cout tidak dikenal dan muncul error.',
-        'Kurung kurawal { } menandai batas blok. Semua perintah di antara keduanya adalah isi main. Kurung kurawal harus berpasangan: setiap { butuh satu } penutup, sama seperti tanda buka-tutup kurung.',
-        'Titik koma bukan penutup baris, tapi pemisah perintah. C++ tidak peduli baris baru; yang penting setiap perintah berakhir dengan ;. Karena itu satu baris panjang berisi dua perintah tanpa titik koma di tengah akan gagal di-compile.',
-      ],
-      trace: [
-        {
-          line: '#include <iostream>',
-          detail:
-            'Compiler menyiapkan definisi std::cout. Baris ini tidak menjadi perintah saat program berjalan.',
-        },
-        {
-          line: 'int main() {',
-          detail:
-            'Titik mulai eksekusi. int berarti main mengembalikan bilangan bulat ke sistem, sedangkan () berarti main tidak menerima data dari luar.',
-        },
-        {
-          line: 'std::cout << "Halo, dunia!" << "\\n";',
-          detail:
-            'Tiga bagian: tujuan (std::cout), tanda kirim (<<), lalu teks dalam kutip. \\n memindahkan kursor ke baris berikutnya, titik koma menutup perintah.',
-        },
-        {
-          line: 'return 0;',
-          detail:
-            'Program berhenti dan melaporkan kode 0 ke sistem operasi. Kode 0 artinya selesai tanpa masalah.',
-        },
-        {
-          line: '}',
-          detail:
-            'Kurung kurawal penutup main. Setelah ini tidak ada perintah lain yang dijalankan.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Tulis kerangka dari nol',
@@ -282,31 +273,6 @@ const content: Record<string, LessonContent> = {
         output: 'Halo, kamu!\nSekarang di baris kedua\nPakai endl',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'std::cout adalah jalur keluaran standar: tempat program menulis karakter yang nanti muncul di terminal. Kamu tidak perlu membuka jendela apa pun; terminal yang menjalankan program itulah yang menampilkan tulisannya.',
-        'Tanda << bisa dipakai berkali-kali dalam satu perintah. Semua potongan ditulis berurutan dari kiri ke kanan, tanpa spasi tambahan yang disisipkan sendiri. Karena itu "Halo, " lalu "kamu!" menghasilkan Halo, kamu! dengan satu spasi, karena spasinya memang kamu tulis di dalam teks.',
-        'Teks di dalam kutip ganda dicetak apa adanya. Yang di luar kutip dianggap perintah, bukan teks. Sedangkan "\\n" bukan dua huruf, melainkan satu karakter khusus yang artinya pindah ke baris berikutnya.',
-        'std::endl juga memindahkan baris, sekaligus memaksa isi layar langsung dikirim keluar. Untuk belajar, cukup pakai "\\n" karena hasil tampilannya sama dan lebih pendek ditulis.',
-      ],
-      trace: [
-        {
-          line: 'std::cout << "Halo, " << "kamu!" << "\\n";',
-          detail:
-            'Tiga potongan ditulis berurutan menjadi Halo, kamu!, lalu \\n memindahkan kursor ke baris berikutnya.',
-        },
-        {
-          line: 'std::cout << "Sekarang di baris kedua\\n";',
-          detail:
-            'Karena perintah sebelumnya sudah pindah baris, kalimat ini mulai di baris kedua, lalu pindah lagi.',
-        },
-        {
-          line: 'std::cout << "Pakai endl" << std::endl;',
-          detail:
-            'Baris ketiga tercetak, lalu std::endl memindahkan kursor ke baris keempat yang kosong.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Cetak kartu nama tiga baris',
@@ -386,40 +352,6 @@ const content: Record<string, LessonContent> = {
         output: 'Halo',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'Komentar adalah teks yang sengaja diabaikan compiler. Isinya untuk manusia: menjelaskan kenapa sebuah baris ada, bukan mengulang apa yang sudah terbaca dari kodenya.',
-        'Dua garis miring // membuat sisa baris itu jadi komentar. Kalau ditaruh di ujung perintah, perintah di kirinya tetap dijalankan dan hanya bagian kanannya yang dibuang.',
-        'Komentar /* */ bisa lebih dari satu baris. Begitu /* dibuka, semua teks sampai */ penutup diabaikan, termasuk baris baru di dalamnya. Kalau penutupnya lupa ditulis, semua kode di bawahnya ikut dianggap komentar dan compiler mengeluh karena main tidak lengkap.',
-        'Compiler membuang komentar saat menerjemahkan, jadi komentar tidak memperlambat program dan tidak mengubah hasil. Program yang sama dengan atau tanpa komentar menghasilkan keluaran yang persis sama.',
-      ],
-      trace: [
-        {
-          line: '// Komentar satu baris: tidak dijalankan',
-          detail:
-            'Seluruh baris ini dibuang sebelum proses terjemahan; tidak ada jejaknya di program jadi.',
-        },
-        {
-          line: 'std::cout << "Halo\\n"; // komentar di ujung',
-          detail:
-            'Yang diterjemahkan hanya perintah cout; tulisan setelah // diabaikan, jadi layar tetap menampilkan Halo.',
-        },
-        {
-          line: '/* Komentar',
-          detail:
-            'Pembuka komentar panjang. Sejak titik ini compiler berhenti membaca kode dan hanya menunggu penutup.',
-        },
-        {
-          line: '   lebih dari satu baris */',
-          detail:
-            'Penutup mengembalikan compiler ke mode kode, jadi baris berikutnya dijalankan seperti biasa.',
-        },
-        {
-          line: 'return 0;',
-          detail: 'Tidak berada di dalam komentar, jadi tetap ikut dijalankan.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Beri catatan pada program sendiri',

@@ -69,40 +69,6 @@ const content: Record<string, LessonContent> = {
           'Halo Python\nHALO PYTHON\n[\'satu\', \'dua\', \'tiga\']\nsatu-dua-tiga\nHalo Dunia',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'Teks di Python punya banyak perintah siap pakai, dan semuanya dipanggil dengan tanda titik setelah nama variabelnya: bersih.upper(), kata.split(), dan seterusnya.',
-        'Semua perintah itu menghasilkan teks baru, bukan mengubah teks aslinya. teks tetap berisi "  Halo Python  " walaupun kamu sudah memanggil strip(); hasil bersihnya harus disimpan ke variabel atau langsung dicetak.',
-        'strip() membuang spasi di awal dan akhir, upper() membuat semua huruf kapital, split() memotong teks jadi list kata, join() menyambung list jadi satu teks, dan replace() mengganti bagian teks tertentu.',
-        'join() dipanggil dari teks pemisahnya, bukan dari list: "-".join(kata). Kalau dibalik jadi kata.join("-"), muncul AttributeError karena list tidak punya perintah join.',
-      ],
-      trace: [
-        {
-          line: 'teks = "  Halo Python  "',
-          detail: 'Spasi di awal dan akhir ikut tersimpan di dalam teks.',
-        },
-        {
-          line: 'bersih = teks.strip()',
-          detail:
-            'Spasi di kedua ujung dibuang, hasilnya "Halo Python", disimpan ke variabel baru.',
-        },
-        {
-          line: 'bersih.upper()',
-          detail:
-            'Semua huruf jadi kapital → HALO PYTHON. bersih sendiri tetap huruf biasa.',
-        },
-        {
-          line: '"satu dua tiga".split()',
-          detail:
-            'Dipenggal per spasi menjadi list tiga kata (tanda kutipnya tidak ikut).',
-        },
-        {
-          line: '"-".join(kata)',
-          detail:
-            'List disambung kembali dengan pemisah tanda minus → satu-dua-tiga.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Bersihkan dan potong kalimat',
@@ -174,35 +140,6 @@ const content: Record<string, LessonContent> = {
         output: 'Belajar Python',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'open() membuka file dari program, dan mode menentukan apa yang boleh dilakukan: "w" untuk menulis, "r" untuk membaca, "a" untuk menambah di belakang.',
-        'Mode "w" berpengaruh besar: isi lama file langsung dikosongkan saat file dibuka. Kalau kamu hanya ingin menambah baris baru, pakai "a" supaya isi lama tetap ada.',
-        'with memastikan file ditutup otomatis setelah bloknya selesai, termasuk kalau terjadi error di tengah. Tanpa with, kamu harus memanggil close() sendiri, dan kalau lupa, isi file bisa belum tertulis lengkap.',
-        'Isi file selalu berupa teks. f.read() mengambil seluruhnya sekaligus, termasuk karakter pindah baris di ujung tiap baris, jadi print(isi.strip()) dipakai supaya tidak muncul baris kosong tambahan di layar.',
-      ],
-      trace: [
-        {
-          line: 'open("catatan.txt", "w")',
-          detail:
-            'File dibuka untuk ditulis; kalau belum ada, dibuat. Kalau sudah ada, isinya dikosongkan.',
-        },
-        {
-          line: 'f.write("Belajar Python\\n")',
-          detail: 'Teks ditulis ke file, dan \\n menutup barisnya.',
-        },
-        {
-          line: 'blok with selesai',
-          detail:
-            'File ditutup otomatis; setelah titik ini isi file sudah aman tersimpan.',
-        },
-        {
-          line: 'open("catatan.txt", "r")',
-          detail:
-            'File yang sama dibuka untuk dibaca, lalu f.read() mengambil seluruh isinya.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Tulis lalu baca daftar tugas',
@@ -274,32 +211,6 @@ const content: Record<string, LessonContent> = {
         output: 'Itu bukan angka\nSelesai',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'try dan except membuat program tetap berjalan saat ada masalah. Blok try dicoba lebih dulu; kalau muncul error jenis yang disebut di except, blok itu yang dijalankan sebagai gantinya.',
-        'Tanpa try, satu ValueError langsung menghentikan seluruh program dan baris-baris setelahnya tidak pernah jalan. Dengan try, error tertangani lalu program lanjut seperti biasa.',
-        'finally selalu dijalankan di akhir, entah terjadi error atau tidak. Biasanya dipakai untuk pekerjaan yang harus selalu selesai, seperti menutup file atau menampilkan pesan penutup.',
-        'Sebutkan jenis errornya, misalnya except ValueError. Menulis except: tanpa jenis akan menelan semua kesalahan, termasuk salah tulis di kodemu sendiri, sehingga masalahnya tersembunyi.',
-      ],
-      trace: [
-        { line: 'try:', detail: 'Program masuk ke blok percobaan.' },
-        {
-          line: 'angka = int("sepuluh")',
-          detail:
-            'Teks "sepuluh" bukan angka, jadi muncul ValueError di baris ini.',
-        },
-        {
-          line: 'except ValueError:',
-          detail:
-            'Error itu tertangkap, jadi program tidak berhenti; blok except dijalankan dan mencetak Itu bukan angka.',
-        },
-        {
-          line: 'finally:',
-          detail:
-            'Selalu dijalankan setelah try/except selesai, jadi Selesai muncul paling akhir.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Tanya angka dengan try',
@@ -371,32 +282,6 @@ const content: Record<string, LessonContent> = {
         output: '4.0\n3\n4',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'Modul adalah kumpulan fungsi yang sudah ditulis sebelumnya dan bisa dipakai di programmu dengan satu perintah import. Python sudah membawa banyak modul bawaan, dua di antaranya math dan random.',
-        'import math membuat semua isi math bisa dipakai dengan awalan math. Misalnya math.sqrt(16) menghitung akar kuadrat dan hasilnya 4.0. Awalan itu menunjukkan asal fungsinya, jadi kode tetap jelas.',
-        'from math import ceil mengambil satu fungsi saja, sehingga bisa dipanggil tanpa awalan: ceil(3.2) menghasilkan 4 (dibulatkan ke atas).',
-        'Untuk modul yang tidak ikut bawaan Python, pemasangannya lewat terminal dengan pip install nama_modul. Perintah itu ditulis di terminal, bukan di dalam file .py; menaruhnya di file akan menghasilkan SyntaxError.',
-      ],
-      trace: [
-        {
-          line: 'import math',
-          detail:
-            'Modul math dimuat; setelah baris ini semua fungsinya bisa dipakai.',
-        },
-        {
-          line: 'math.sqrt(16)',
-          detail:
-            'Akar kuadrat 16 = 4.0. Hasilnya desimal karena akar selalu mengembalikan float.',
-        },
-        { line: 'math.floor(3.7)', detail: 'Dibulatkan ke bawah → 3.' },
-        {
-          line: 'from math import ceil',
-          detail: 'Hanya ceil yang diambil, jadi bisa dipanggil tanpa math.',
-        },
-        { line: 'ceil(3.2)', detail: 'Dibulatkan ke atas → 4.' },
-      ],
-    },
     practice: [
       {
         title: 'Hitung dengan modul math',

@@ -8,13 +8,12 @@ import {
   List,
   Menu,
   PenLine,
-  Puzzle,
   Terminal,
 } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import CodeBlock from '../components/lesson/CodeBlock'
+import CodePartsSection from '../components/lesson/CodePartsSection'
 import PracticeCard from '../components/lesson/PracticeCard'
-import WalkthroughSection from '../components/lesson/WalkthroughSection'
 import LessonSidebar, { SIDEBAR_ID } from '../components/layout/LessonSidebar'
 import type { CatalogLesson } from '../catalog'
 import { useCourse, useCoursePageMeta, useProgress } from '../course'
@@ -110,10 +109,7 @@ export default function LessonPage() {
   const parts = lesson?.parts ?? []
   const practice = lesson?.practice ?? []
   const hasContent = Boolean(
-    lesson?.summary ||
-      examples.length > 0 ||
-      parts.length > 0 ||
-      lesson?.walkthrough,
+    lesson?.summary || examples.length > 0 || parts.length > 0,
   )
 
   const finishAndNext = () => {
@@ -234,29 +230,7 @@ export default function LessonPage() {
                 </div>
               )}
 
-              {parts.length > 0 && (
-                <section aria-label="Bedah kode" className="mt-6">
-                  <h2 className="flex items-center gap-2 text-base font-semibold text-ink">
-                    <Puzzle className="h-4 w-4 text-soft-ink" aria-hidden="true" />
-                    Ini untuk apa?
-                  </h2>
-                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                    {parts.map((part) => (
-                      <div
-                        key={part.part}
-                        className="min-w-0 rounded-2xl border border-line bg-surface p-4"
-                      >
-                        <code className="block overflow-x-auto whitespace-pre font-mono text-[13px] font-semibold text-soft-ink scroll-soft">
-                          {part.part}
-                        </code>
-                        <p className="mt-2 text-sm leading-relaxed text-ink">
-                          {part.role}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              )}
+              {parts.length > 0 && <CodePartsSection parts={parts} />}
 
               {examples.length > 0 && (
                 <section aria-label="Contoh kode" className="mt-6">
@@ -281,10 +255,6 @@ export default function LessonPage() {
                     ))}
                   </div>
                 </section>
-              )}
-
-              {lesson.walkthrough && (
-                <WalkthroughSection data={lesson.walkthrough} />
               )}
 
               {lesson.cautions && lesson.cautions.length > 0 && (

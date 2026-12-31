@@ -76,34 +76,6 @@ const content: Record<string, LessonContent> = {
         output: '70\n90\n70\n100\n90',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'Array menyimpan banyak nilai bertipe sama dengan satu nama. Bedanya dengan beberapa variabel terpisah: ukurannya dikunci saat dibuat, jadi int nilai[3] memesan tepat tiga slot dan tidak bisa berubah menjadi empat.',
-        'Setiap slot diakses dengan nomornya, dan nomor itu dimulai dari 0. Pada contoh, index 0 berisi 70, index 1 berisi 85, dan index 2 berisi 90. Tidak ada index 3.',
-        'Mengubah satu isi cukup dengan menyebut index-nya: nilai[1] = 100 menimpa slot kedua saja, slot lain tidak tersentuh. Karena itu urutan isi array setelah perubahan adalah 70, 100, 90.',
-        'C++ tidak memeriksa batas array. Mengambil nilai[3] tetap di-compile, tapi yang dibaca adalah memori di luar array, hasilnya angka acak atau program crash. Kesalahan ini tidak muncul saat compile, hanya saat program berjalan.',
-      ],
-      trace: [
-        {
-          line: 'int nilai[3] = {70, 85, 90};',
-          detail:
-            'Tiga slot dipesan: index 0 = 70, index 1 = 85, index 2 = 90.',
-        },
-        {
-          line: 'nilai[0] dan nilai[2]',
-          detail: 'Membaca slot pertama (70) dan slot terakhir (90).',
-        },
-        {
-          line: 'nilai[1] = 100;',
-          detail: 'Slot kedua ditimpa: isi array sekarang 70, 100, 90.',
-        },
-        {
-          line: 'for (int i = 0; i < 3; i++)',
-          detail:
-            'i berjalan 0, 1, 2 sehingga ketiga slot tercetak: 70, 100, 90.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Rata-rata tiga nilai',
@@ -199,33 +171,6 @@ const content: Record<string, LessonContent> = {
         output: '3\n3\n2',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'std::vector adalah daftar yang ukurannya bisa bertambah atau menyusut saat program berjalan. Ini yang membuatnya lebih praktis daripada array ketika kamu tidak tahu berapa banyak data yang akan masuk.',
-        'Tiga perintah utamanya: push_back menambah isi di belakang, pop_back membuang isi terakhir, dan size memberi tahu jumlah isi saat ini. vector juga butuh #include <vector>.',
-        'Pada contoh, vector dimulai dengan dua isi {3, 5}. Setelah push_back(7) isinya menjadi 3, 5, 7 dan size() melaporkan 3. Setelah pop_back(), isi terakhir dibuang sehingga size() menjadi 2.',
-        'Isi vector tetap diakses dengan index seperti array: angka[0] adalah isi pertama. Bedanya, index terakhir selalu size() - 1, jadi pakai angka.size() - 1 kalau ingin isi paling belakang tanpa menghitung manual.',
-      ],
-      trace: [
-        {
-          line: 'std::vector<int> angka = {3, 5};',
-          detail: 'Vector berisi dua angka; ukurannya sekarang 2.',
-        },
-        {
-          line: 'angka.push_back(7);',
-          detail:
-            'Isi baru masuk di belakang → 3, 5, 7. Ukuran bertambah jadi 3 tanpa kamu atur sendiri.',
-        },
-        {
-          line: 'angka[0] dan angka.size()',
-          detail: 'Isi pertama tetap 3, dan jumlah isi sekarang 3.',
-        },
-        {
-          line: 'angka.pop_back();',
-          detail: 'Isi terakhir (7) dibuang → 3, 5. Ukuran turun jadi 2.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Daftar belanja dinamis',
@@ -367,34 +312,6 @@ const content: Record<string, LessonContent> = {
         output: '2\n4\n6',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'Range-based for menulis loop tanpa penghitung: for (int x : angka) berarti "ambil satu isi angka per putaran, simpan salinannya di x". Bentuk ini lebih pendek daripada for dengan index saat semua isi hanya perlu dibaca.',
-        'Karena x hanya salinan, mengubah x tidak mengubah vector. Menulis x = x * 2 di dalam loop hanya mengubah salinan sementara yang hilang setelah putaran selesai.',
-        'Kalau memang ingin mengubah isi aslinya, tambahkan tanda & menjadi for (int &x : angka). Dengan begitu x adalah isi vector itu sendiri, sehingga x = x * 2 mengubah 1, 2, 3 menjadi 2, 4, 6.',
-        'Isi dibaca berurutan dari awal sampai akhir, dan loop berhenti sendiri saat isinya habis. Kalau kamu butuh nomor index-nya, tetap pakai for biasa dengan i.',
-      ],
-      trace: [
-        {
-          line: 'for (int x : angka)',
-          detail:
-            'x diisi salinan tiap isi: 4, lalu 8, lalu 12, dan tiap nilai dicetak.',
-        },
-        {
-          line: 'int total = 0;',
-          detail: 'Penampung jumlah, dimulai dari 0 sebelum loop.',
-        },
-        {
-          line: 'for (int x : angka) total = total + x;',
-          detail: 'total menjadi 0+4 = 4, lalu 12, lalu 24.',
-        },
-        {
-          line: 'for (int &x : angka) x = x * 2;',
-          detail:
-            'Kali ini x adalah isi aslinya, jadi vector berubah menjadi 2, 4, 6.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Cari nilai terbesar',
@@ -490,27 +407,6 @@ const content: Record<string, LessonContent> = {
         output: '4\nB\nHalo Budi\nBu',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'std::string menyimpan teks, dan butuh #include <string>. Isinya bisa diolah dengan beberapa perintah siap pakai: dicek panjangnya, digabung, atau dipotong.',
-        'Huruf di dalam teks juga punya index mulai 0, sama seperti array. Pada nama = "Budi", nama[0] adalah B, dan length() memberi 4 karena ada empat huruf.',
-        'Tanda + menyambung dua teks menjadi satu: "Halo " + nama menghasilkan "Halo Budi". substr(mulai, jumlah) mengambil potongan teks, jadi substr(0, 2) mengambil dua huruf mulai index 0 sehingga hasilnya Bu.',
-        'Teks dan angka tidak bisa dijumlahkan langsung dengan +. Kalau angkanya ingin ikut dalam teks, ubah dulu memakai std::to_string(angka); ini sering terlupa saat menampilkan hasil hitungan dalam satu kalimat.',
-      ],
-      trace: [
-        {
-          line: 'std::string nama = "Budi";',
-          detail: 'Empat huruf tersimpan: B, u, d, i di index 0 sampai 3.',
-        },
-        { line: 'nama.length()', detail: 'Menghitung jumlah huruf → 4.' },
-        { line: 'nama[0]', detail: 'Huruf pertama → B.' },
-        { line: '"Halo " + nama', detail: 'Dua teks disambung → Halo Budi.' },
-        {
-          line: 'nama.substr(0, 2)',
-          detail: 'Ambil 2 huruf mulai index 0 → Bu.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Inisial nama',

@@ -60,40 +60,6 @@ const content: Record<string, LessonContent> = {
         output: '8\n8',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'def membuat fungsi baru. Semua baris yang digeser 4 spasi di bawahnya adalah isi fungsi, dan baris yang kembali rata kiri menandakan fungsi itu sudah selesai.',
-        'Isi fungsi tidak dijalankan saat ditulis. Kode di dalamnya baru berjalan ketika fungsi dipanggil dengan menulis namanya diikuti kurung, misalnya tambah().',
-        'return mengirim nilai kembali ke baris pemanggil dan langsung mengakhiri fungsi. Tanpa return, hasil pemanggilan adalah None, dan ini sumber kebingungan yang paling sering: print di dalam fungsi hanya menampilkan, tidak mengembalikan apa pun.',
-        'Karena hasilnya dikembalikan, nilainya bisa disimpan dulu (hasil = tambah()) atau langsung dicetak (print(tambah())). Keduanya memakai hasil yang sama, yaitu 8.',
-      ],
-      trace: [
-        {
-          line: 'def tambah():',
-          detail:
-            'Fungsi dibuat, tapi isinya belum dijalankan. Python hanya mencatat namanya.',
-        },
-        {
-          line: 'a = 5 ; b = 3',
-          detail:
-            'Dijalankan saat fungsi dipanggil; kedua variabel hanya ada di dalam fungsi ini.',
-        },
-        {
-          line: 'return a + b',
-          detail:
-            'Menghitung 5 + 3 = 8 lalu mengirim 8 ke pemanggil; fungsi selesai di baris ini.',
-        },
-        {
-          line: 'hasil = tambah()',
-          detail: 'Nilai 8 yang dikembalikan disimpan ke variabel hasil.',
-        },
-        {
-          line: 'print(tambah())',
-          detail:
-            'Panggilan kedua membuat ulang a dan b dari awal, hasilnya tetap 8.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Fungsi hitung luas persegi',
@@ -173,31 +139,6 @@ const content: Record<string, LessonContent> = {
         output: 'Halo, Budi\nHalo, Ani\n25\n8',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'Parameter adalah nama kotak yang ditulis di dalam kurung def. Argumen adalah nilai nyata yang dikirim saat fungsi dipanggil, dan nilainya masuk ke parameter sesuai posisinya.',
-        'Fungsi sapa(nama) dipanggil dengan sapa("Budi") membuat parameter nama berisi Budi selama fungsi itu berjalan. Panggilan berikutnya dengan data lain mengisi ulang parameter, bukan menambah.',
-        'Nilai default membuat parameter boleh tidak dikirim. Pada def pangkat(angka, p=2), memanggil pangkat(5) memakai p = 2, sedangkan pangkat(2, 3) memakai p = 3 karena argumennya dikirim.',
-        'Parameter dengan nilai default harus diletakkan paling kanan. Menulis def pangkat(p=2, angka) ditolak dengan SyntaxError, karena Python tidak bisa menebak argumen mana yang harus mengisi angka.',
-      ],
-      trace: [
-        { line: 'sapa("Budi")', detail: 'nama = Budi → tercetak Halo, Budi.' },
-        {
-          line: 'sapa("Ani")',
-          detail:
-            'nama diisi ulang dengan Ani → Halo, Ani. Isi panggilan sebelumnya tidak tersisa.',
-        },
-        {
-          line: 'pangkat(5)',
-          detail:
-            'Hanya satu argumen dikirim, jadi p memakai default 2 → 5 ** 2 = 25.',
-        },
-        {
-          line: 'pangkat(2, 3)',
-          detail: 'Dua argumen dikirim: angka = 2, p = 3 → 2 ** 3 = 8.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Fungsi sapa dengan nama',
@@ -281,31 +222,6 @@ const content: Record<string, LessonContent> = {
         output: 'Budi berumur 17\n4 3',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'Argumen bisa dikirim dengan menyebut nama parameternya, misalnya perkenalan(umur=17, nama="Budi"). Urutannya jadi bebas, dan pembaca kode langsung tahu angka mana untuk apa.',
-        'return juga bisa mengembalikan beberapa nilai sekaligus dengan memisahnya koma, seperti return lebar, tinggi. Yang sebenarnya terjadi: Python mengemas keduanya menjadi satu paket (tuple).',
-        'Paket itu bisa dibongkar lagi saat diterima, dengan l, t = ukuran(). Nilai pertama masuk ke l, nilai kedua masuk ke t. Kalau tidak dibongkar, hasilnya tetap satu paket.',
-        'Untuk membuktikan bentuk paketnya, cetak hasil pemanggilannya tanpa dibongkar. Yang muncul adalah (4, 3) dengan tanda kurung, bukan dua angka terpisah.',
-      ],
-      trace: [
-        {
-          line: 'perkenalan(umur=17, nama="Budi")',
-          detail:
-            'Nama parameter menyebutkan tujuan, jadi urutan argumen tidak berpengaruh: hasilnya Budi berumur 17.',
-        },
-        {
-          line: 'return lebar, tinggi',
-          detail:
-            'Dua nilai dikemas jadi satu paket (4, 3) lalu dikirim ke pemanggil.',
-        },
-        {
-          line: 'l, t = ukuran()',
-          detail: 'Paket dibongkar: l berisi 4, t berisi 3.',
-        },
-        { line: 'print(l, t)', detail: 'Tercetak 4 3.' },
-      ],
-    },
     practice: [
       {
         title: 'Fungsi potong dan sisa',
@@ -381,34 +297,6 @@ const content: Record<string, LessonContent> = {
         output: 'di dalam\ndi luar',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'Variabel yang dibuat di dalam fungsi bersifat lokal: ia hanya ada selama fungsi itu berjalan. Setelah fungsi selesai, variabelnya hilang dan tidak bisa dipakai di luar.',
-        'Variabel yang ditulis di luar semua fungsi bersifat global dan bisa dibaca dari dalam fungsi. Tapi menulis pesan = "di dalam" di dalam fungsi membuat variabel lokal baru, bukan mengubah yang global.',
-        'Karena itu dua variabel dengan nama sama tetap dua hal berbeda. Di dalam cek() yang terbaca versi lokal, sedangkan di luar fungsi yang terbaca versi global: di luar.',
-        'Agar tidak bingung saat membaca kode, hindari memakai nama variabel yang sama di dalam dan di luar fungsi. Kalau butuh data masuk, kirim lewat parameter dan kembalikan hasilnya dengan return.',
-      ],
-      trace: [
-        {
-          line: 'pesan = "di luar"',
-          detail: 'Variabel global dibuat sebelum fungsi dijalankan.',
-        },
-        {
-          line: 'cek() dipanggil',
-          detail:
-            'Di dalam fungsi dibuat variabel lokal pesan = "di dalam"; versi global tidak tersentuh.',
-        },
-        {
-          line: 'print(pesan) di dalam fungsi',
-          detail: 'Yang dibaca versi lokal → di dalam.',
-        },
-        {
-          line: 'print(pesan) di luar fungsi',
-          detail:
-            'Setelah fungsi selesai, versi lokal hilang; yang tersisa global → di luar.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Uji lokal dan global',

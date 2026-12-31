@@ -56,39 +56,6 @@ const content: Record<string, LessonContent> = {
         output: "<class '__main__.Mobil'>\nFalse",
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'class adalah cetakan untuk membuat data beserta perilakunya; object adalah hasil jadinya. Di Python, class paling sederhana pun harus punya isi, dan kalau belum ada isinya ditulis pass supaya tidak memunculkan SyntaxError.',
-        'Object dibuat dengan memanggil class seperti memanggil fungsi: Mobil(). Tiap panggilan menghasilkan object baru, bukan mengembalikan object yang sama seperti panggilan sebelumnya.',
-        'type(mobil_a) menampilkan <class \'__main__.Mobil\'>. Bagian __main__ berarti class itu didefinisikan di file yang sedang dijalankan, bukan dari modul lain.',
-        'Dua object dari cetakan yang sama tetap dianggap berbeda: mobil_a == mobil_b bernilai False, karena keduanya dua wujud terpisah di memori. Isi keduanya baru dibahas di materi berikutnya.',
-      ],
-      trace: [
-        {
-          line: 'class Mobil:',
-          detail:
-            'Cetakan dibuat. Belum ada object, hanya bentuknya yang dicatat Python.',
-        },
-        {
-          line: '    pass',
-          detail:
-            'Isi sementara; tanpa pass, class kosong ditolak dengan IndentationError/SyntaxError.',
-        },
-        {
-          line: 'mobil_a = Mobil()',
-          detail:
-            'Object pertama lahir. Tanda kurung wajib; tanpa kurung, mobil_a hanya menunjuk ke class-nya.',
-        },
-        {
-          line: 'mobil_b = Mobil()',
-          detail: 'Object kedua lahir, terpisah dari yang pertama.',
-        },
-        {
-          line: 'print(mobil_a == mobil_b)',
-          detail: 'Dua object berbeda → False.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Cetakan pertama: class Buku',
@@ -168,38 +135,6 @@ const content: Record<string, LessonContent> = {
         output: 'Python Dasar\nBelajar IoT',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        '__init__ adalah method yang dijalankan otomatis tepat saat object baru dibuat. Karena itu ia tempat paling tepat untuk mengisi atribut, yaitu data milik object.',
-        'self adalah object itu sendiri. Baris self.judul = judul berarti "atribut judul milik object ini diisi nilai parameter judul". Nama di kiri titik milik object, nama di kanan titik milik parameter.',
-        'Saat Buku("Python Dasar") dipanggil, Python membuat object kosong dulu, lalu memanggil __init__ dengan self menunjuk object itu dan judul berisi "Python Dasar". Kamu tidak menulis self saat memanggilnya; Python yang mengisi.',
-        'Atribut dibaca dengan tanda titik: buku_a.judul. Setiap object menyimpan atributnya sendiri, jadi mengubah buku_a tidak menyentuh buku_b.',
-      ],
-      trace: [
-        {
-          line: 'def __init__(self, judul):',
-          detail: 'Method ini otomatis dipanggil setiap kali Buku(...) dibuat.',
-        },
-        {
-          line: 'self.judul = judul',
-          detail:
-            'Nilai dari parameter disimpan sebagai atribut milik object tersebut.',
-        },
-        {
-          line: 'buku_a = Buku("Python Dasar")',
-          detail: 'Object pertama: self = buku_a, judul = "Python Dasar".',
-        },
-        {
-          line: 'buku_b = Buku("Belajar IoT")',
-          detail:
-            'Object kedua punya atribut sendiri; isi buku_a tidak berubah.',
-        },
-        {
-          line: 'print(buku_a.judul)',
-          detail: 'Mengambil atribut milik buku_a → Python Dasar.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'class Mahasiswa dengan atribut nama',
@@ -291,33 +226,6 @@ const content: Record<string, LessonContent> = {
         output: 'Beras sisa 8',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'Method adalah fungsi yang ditulis di dalam class, dan parameter pertamanya selalu self. Saat barang.info() dipanggil, Python otomatis mengisi self dengan object barang; itulah sebabnya kamu tidak menulis self di pemanggilan.',
-        'Di dalam method, atribut diakses lewat self: self.nama, self.stok. Kalau ditulis tanpa self, Python menganggapnya variabel lokal biasa dan gagal dengan NameError karena tidak pernah dibuat.',
-        'Method boleh mengubah data object. tambah_stok menjalankan self.stok = self.stok + jumlah, sehingga stok barang yang sama naik dari 5 menjadi 8, lalu info() menampilkan hasil terbarunya.',
-        'Pemanggilan selalu lewat object: barang.info(). Menulis info() saja gagal karena fungsi itu tidak ada di luar class sebagai nama bebas.',
-      ],
-      trace: [
-        {
-          line: 'barang = Barang("Beras", 5)',
-          detail:
-            '__init__ mengisi atribut nama = Beras dan stok = 5 pada object ini.',
-        },
-        {
-          line: 'barang.tambah_stok(3)',
-          detail: 'self = barang, jumlah = 3, jadi self.stok = 5 + 3 = 8.',
-        },
-        {
-          line: 'barang.info()',
-          detail: 'Method info membaca self.nama dan self.stok milik barang.',
-        },
-        {
-          line: 'print(self.nama, "sisa", self.stok)',
-          detail: 'Hasilnya Beras sisa 8.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'class Barang dengan method info',
@@ -451,40 +359,6 @@ const content: Record<string, LessonContent> = {
         output: 'Mimi kucing',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'class Kucing(Hewan) berarti Kucing mewarisi seluruh atribut dan method Hewan. Kucing hanya perlu menulis bagian yang berbeda, bukan menyalin semuanya dari awal.',
-        'Kalau Kucing tidak membuat __init__ sendiri, ia memakai __init__ milik Hewan. Itu sebabnya Kucing("Mimi") tetap mengisi nama, walaupun class Kucing tidak punya __init__.',
-        'Method yang namanya sama akan menimpa versi induknya. Kucing.suara menggantikan Hewan.suara, sehingga kucing.suara() mencetak Mimi mengeong, bukan Suara hewan.',
-        'Kalau turunan menulis __init__ sendiri, panggil super().__init__(...) di dalamnya. super() menunjuk class induk, sehingga atribut warisan tetap terisi; kalau langkah ini terlupa, nama tidak pernah diisi dan pembacaan berikutnya gagal dengan AttributeError.',
-      ],
-      trace: [
-        {
-          line: 'class Kucing(Hewan):',
-          detail: 'Kucing mendapat semua isi Hewan tanpa menulis ulang.',
-        },
-        {
-          line: 'kucing = Kucing("Mimi")',
-          detail:
-            'Tidak ada __init__ di Kucing, jadi __init__ Hewan yang dipakai; nama = Mimi.',
-        },
-        {
-          line: 'kucing.suara()',
-          detail:
-            'Python mencari suara di Kucing dulu, menemukannya, lalu menjalankannya (versi Hewan tidak dipakai).',
-        },
-        {
-          line: 'super().__init__(nama)',
-          detail:
-            'Pada contoh kedua: bagian induk dijalankan dulu supaya nama terisi, lalu Kucing menambah jenis.',
-        },
-        {
-          line: 'print(kucing.nama, kucing.jenis)',
-          detail:
-            'Atribut warisan dan atribut baru sama-sama terbaca → Mimi kucing.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Hewan dan Anjing',
@@ -556,35 +430,6 @@ const content: Record<string, LessonContent> = {
         output: 'Halo, Budi',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'Saat sebuah file Python dijalankan langsung, variabel khusus __name__ berisi "__main__". Saat file itu diimpor dari file lain, __name__ berisi nama filenya. Penjaga if __name__ == "__main__": memanfaatkan perbedaan itu.',
-        'Dengan penjaga itu, satu file bisa dipakai dua cara tanpa efek samping: dijalankan langsung (baris di dalam penjaga ikut jalan) atau diimpor (baris di penjaga dilewati, hanya fungsi yang tersedia).',
-        'Untuk proyek yang memakai modul tambahan, buat virtualenv dengan python3 -m venv .venv lalu aktifkan sebelum pip install. Virtualenv adalah wadah terpisah supaya modul proyek ini tidak mencampuri Python global di komputermu.',
-        'Daftar modul disimpan ke requirements.txt lewat pip freeze > requirements.txt, sehingga orang lain bisa memasang versi yang sama dengan pip install -r requirements.txt. Ini yang membuat proyek bisa dijalankan ulang di komputer lain.',
-      ],
-      trace: [
-        {
-          line: 'python3 utama.py',
-          detail:
-            'File dijalankan langsung, jadi __name__ berisi "__main__" dan penjaga ikut dijalankan.',
-        },
-        {
-          line: 'if __name__ == "__main__":',
-          detail: 'Benar, jadi baris di dalamnya dieksekusi: sapa("Budi").',
-        },
-        {
-          line: 'import utama (dari file lain)',
-          detail:
-            'Kali ini __name__ berisi "utama", jadi penjaga salah dan tidak ada yang dicetak; fungsi sapa tetap bisa dipakai.',
-        },
-        {
-          line: 'pip freeze > requirements.txt',
-          detail:
-            'Daftar modul yang terpasang disalin ke file supaya versi proyek tercatat.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'File utama dengan penjaga main',

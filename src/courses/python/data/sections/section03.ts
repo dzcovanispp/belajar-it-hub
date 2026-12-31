@@ -48,24 +48,6 @@ const content: Record<string, LessonContent> = {
         output: 'True\nFalse\nTrue\nTrue',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'Perbandingan adalah pertanyaan yang jawabannya hanya dua: True atau False. Python mencetak jawaban itu apa adanya dengan huruf awal besar, jadi di layar kamu melihat True, bukan 1 seperti di C++.',
-        'Tanda = untuk mengisi, sedangkan == untuk membandingkan. Menulis umur = 20 tidak mengecek apa pun, hanya memasang nilai baru ke umur. Untuk memeriksa kesamaan, selalu tulis dua tanda sama dengan.',
-        'Perbandingan juga membedakan huruf besar-kecil. "Budi" == "budi" hasilnya False karena B dan b dianggap dua karakter berbeda. Ini sering mengejutkan saat membandingkan ketikan pengguna.',
-        'Hasil perbandingan bisa disimpan ke variabel seperti nilai lain, misalnya lulus = nilai >= 60. Variabel itu bertipe bool dan bisa dipakai lagi di if tanpa menulis ulang perbandingannya.',
-      ],
-      trace: [
-        { line: 'umur = 20', detail: 'umur berisi 20.' },
-        { line: 'umur == 20', detail: '20 sama dengan 20 → True.' },
-        { line: 'umur != 20', detail: '20 tidak sama dengan 20 → False.' },
-        { line: 'umur > 18', detail: '20 lebih besar dari 18 → True.' },
-        {
-          line: 'umur <= 20',
-          detail: '20 kurang dari atau sama dengan 20 → True.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Uji bilangan genap',
@@ -133,30 +115,6 @@ const content: Record<string, LessonContent> = {
         output: 'True\nTrue\nFalse',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'Kalau satu kondisi belum cukup, dua kondisi bisa digabung dengan kata and (DAN) dan or (ATAU). Hasilnya tetap True atau False.',
-        'and hanya True kalau kedua sisinya True. or cukup salah satu True. Kata not di depan sebuah kondisi membalik hasilnya: True jadi False, False jadi True.',
-        'Python memeriksa dari kiri ke kanan dan berhenti kalau jawabannya sudah pasti. Pada A and B, kalau A False, B tidak diperiksa. Pada A or B, kalau A True, B dilewati. Ini disebut short-circuit dan berguna untuk mencegah error di sisi kanan.',
-        'Tanda && dan || dari C++ atau JavaScript tidak berlaku di Python; yang dipakai adalah kata and, or, dan not. Kalau ditulis dengan simbol, muncul SyntaxError.',
-      ],
-      trace: [
-        {
-          line: 'umur = 20 ; punya_tiket = True',
-          detail: 'Dua data yang akan diuji.',
-        },
-        {
-          line: 'umur >= 18 and punya_tiket',
-          detail: 'Kiri True, kanan True → hasilnya True.',
-        },
-        {
-          line: 'umur < 18 or punya_tiket',
-          detail:
-            'Kiri False, tapi kanan True → karena or cukup satu, hasilnya True.',
-        },
-        { line: 'not punya_tiket', detail: 'True dibalik jadi False.' },
-      ],
-    },
     practice: [
       {
         title: 'Syarat masuk klub',
@@ -232,29 +190,6 @@ const content: Record<string, LessonContent> = {
         output: 'Lulus',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'if membuat program bisa memilih. Blok di dalamnya hanya dijalankan kalau kondisinya True; kalau False, seluruh blok dilewati.',
-        'Untuk banyak kemungkinan, gunakan rantai elif. Program memeriksa dari atas ke bawah dan berhenti di cabang pertama yang True. else di ujung menangkap semua kemungkinan yang tidak cocok dengan syarat mana pun, jadi tidak perlu menulis syarat lagi.',
-        'Karena berhenti di yang pertama True, urutan syarat menentukan hasil. Kalau nilai >= 60 ditaruh sebelum nilai >= 80, nilai 90 akan langsung masuk ke cabang 60 dan mencetak Lulus, padahal seharusnya Bagus.',
-        'Bentuk penulisannya khas Python: baris if diakhiri titik dua, dan semua baris di dalamnya digeser 4 spasi. Kalau spasinya hilang atau berlebih, muncul IndentationError sebelum program berjalan.',
-      ],
-      trace: [
-        { line: 'nilai = 75', detail: 'Nilai yang diuji adalah 75.' },
-        {
-          line: 'if nilai >= 80:',
-          detail: '75 >= 80 False, jadi blok Bagus dilewati.',
-        },
-        {
-          line: 'elif nilai >= 60:',
-          detail: '75 >= 60 True, jadi blok ini dijalankan: Lulus tercetak.',
-        },
-        {
-          line: 'else:',
-          detail: 'Sudah ada cabang yang cocok, jadi else tidak diperiksa.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Tentukan keterangan nilai',
@@ -334,30 +269,6 @@ const content: Record<string, LessonContent> = {
         output: 'Hari kerja',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'match-case memilih satu cabang berdasarkan nilai yang dicocokkan. Bentuknya lebih rapi daripada rantai elif panjang saat pilihannya berupa daftar pasti, seperti nama hari atau nomor menu.',
-        'Setiap case berisi nilai pembanding, dan blok di bawahnya dijalankan kalau nilainya cocok. case _ adalah cadangan: ia cocok dengan apa saja, jadi taruh paling bawah supaya tidak menelan pilihan lain.',
-        'Berbeda dari switch di C++, match-case tidak perlu break. Setelah satu case cocok dan bloknya selesai, pemeriksaan langsung berhenti; tidak ada fallthrough ke case berikutnya.',
-        'match-case baru ada sejak Python 3.10. Kalau dijalankan di versi lebih lama, muncul SyntaxError. Cek versimu dengan python3 --version kalau tiba-tiba fitur ini tidak dikenali.',
-      ],
-      trace: [
-        {
-          line: 'hari = "Senin"',
-          detail: 'Nilai yang akan dicocokkan adalah teks Senin.',
-        },
-        {
-          line: 'case "Sabtu":',
-          detail: 'Senin tidak sama dengan Sabtu, jadi blok ini dilewati.',
-        },
-        { line: 'case "Minggu":', detail: 'Juga tidak cocok, dilewati.' },
-        {
-          line: 'case _:',
-          detail:
-            'Cocok dengan nilai apa pun yang belum tertangkap, jadi Hari kerja dicetak dan pencocokan selesai.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Menu minuman sederhana',

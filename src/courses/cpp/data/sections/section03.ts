@@ -64,33 +64,6 @@ const content: Record<string, LessonContent> = {
         output: '1\n0\n1\n1',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'Perbandingan adalah pertanyaan yang jawabannya hanya dua: benar atau salah. C++ menyimpan jawaban itu sebagai tipe bool, dan saat dicetak dengan std::cout tampil sebagai 1 (benar) atau 0 (salah).',
-        'Operator = untuk mengisi, sedangkan == untuk membandingkan. Karena keduanya mirip, salah tulis sering lolos dari mata: umur = 20 akan mengisi 20, bukan memeriksa. Compiler biasanya memberi peringatan, tapi program tetap bisa jalan dengan hasil yang salah.',
-        'Tanda kurung di sekitar perbandingan bukan wajib, tapi sangat membantu. std::cout << umur > 18 dibaca compiler sebagai (std::cout << umur) > 18, sehingga yang tercetak angkanya lalu dibandingkan, bukan hasil perbandingannya.',
-        'Hasil perbandingan bisa disimpan di variabel bool lalu dipakai belakangan. Ini berguna kalau syarat yang sama dipakai di beberapa tempat, supaya tidak menulis ulang perbandingannya.',
-      ],
-      trace: [
-        { line: 'int umur = 20;', detail: 'umur berisi 20.' },
-        {
-          line: 'umur == 20',
-          detail: '20 sama dengan 20 → benar → tercetak 1.',
-        },
-        {
-          line: 'umur != 20',
-          detail: '20 tidak sama dengan 20 → salah → tercetak 0.',
-        },
-        {
-          line: 'umur > 18',
-          detail: '20 lebih besar dari 18 → benar → tercetak 1.',
-        },
-        {
-          line: 'umur <= 20',
-          detail: '20 kurang dari atau sama dengan 20 → benar → tercetak 1.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Uji bilangan genap',
@@ -174,33 +147,6 @@ const content: Record<string, LessonContent> = {
         output: '1\n1\n0',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'Satu kondisi saja sering tidak cukup. "Boleh masuk kalau umur minimal 18 dan punya tiket" butuh dua syarat sekaligus. Untuk itu ada && (DAN), || (ATAU), dan ! (BUKAN).',
-        '&& hanya benar kalau kedua sisinya benar. Kalau satu saja salah, hasilnya salah. || cukup salah satu benar untuk menghasilkan benar. ! hanya membalik satu nilai: benar jadi salah, salah jadi benar.',
-        'Urutan pemeriksaannya dari kiri ke kanan dan berhenti lebih awal. Pada a && b, kalau a salah, b tidak perlu diperiksa karena hasilnya sudah pasti salah. Pada a || b, kalau a benar, b dilewati. Ini disebut short-circuit, dan berguna untuk mencegah error seperti pembagian nol di sisi kanan.',
-        'Jangan tertukar dengan & dan | tunggal. Keduanya operator lain (operasi bit), bukan penggabung kondisi, dan hasilnya tidak seperti yang kamu harapkan untuk true/false.',
-      ],
-      trace: [
-        {
-          line: 'umur = 20 ; punya_tiket = true',
-          detail: 'Dua data yang akan diuji.',
-        },
-        {
-          line: 'umur >= 18 && punya_tiket',
-          detail: 'Kiri benar (20 >= 18), kanan benar → hasilnya 1.',
-        },
-        {
-          line: 'umur < 18 || punya_tiket',
-          detail:
-            'Kiri salah, kanan benar → karena || cukup satu benar, hasilnya 1.',
-        },
-        {
-          line: '!punya_tiket',
-          detail: 'true dibalik jadi false → tercetak 0.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Syarat masuk klub',
@@ -296,30 +242,6 @@ const content: Record<string, LessonContent> = {
         output: 'Lulus',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'if membuat program bisa memilih. Blok di dalam if hanya dijalankan kalau syaratnya benar; kalau salah, seluruh blok dilewati dan program lanjut ke baris setelahnya.',
-        'Rantai else if dipakai untuk banyak kemungkinan yang saling meniadakan. Program memeriksa dari atas ke bawah dan berhenti di cabang pertama yang benar; sisanya tidak diperiksa lagi. else di ujung menangkap semua kemungkinan yang tidak cocok dengan syarat mana pun.',
-        'Karena berhenti di yang pertama benar, urutan syarat menentukan hasil. Kalau nilai >= 60 ditaruh sebelum nilai >= 80, nilai 90 akan langsung masuk ke cabang 60 dan mencetak Lulus, padahal seharusnya Bagus.',
-        'Jangan menaruh titik koma setelah if (syarat). Titik koma itu menutup pernyataan if dengan blok kosong, sehingga blok kurawal di bawahnya selalu dijalankan tanpa syarat.',
-      ],
-      trace: [
-        { line: 'int nilai = 75;', detail: 'Nilai yang diuji adalah 75.' },
-        {
-          line: 'if (nilai >= 80)',
-          detail: '75 >= 80 salah, jadi blok Bagus dilewati seluruhnya.',
-        },
-        {
-          line: 'else if (nilai >= 60)',
-          detail: '75 >= 60 benar, jadi blok ini dijalankan: Lulus tercetak.',
-        },
-        {
-          line: 'else',
-          detail:
-            'Karena sudah ada cabang yang cocok, else tidak diperiksa sama sekali.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Penentu harga tiket',
@@ -411,30 +333,6 @@ const content: Record<string, LessonContent> = {
         output: 'Hapus',
       },
     ],
-    walkthrough: {
-      paragraphs: [
-        'switch dipakai kalau yang dibandingkan adalah satu nilai dengan banyak kemungkinan pasti, misalnya nomor menu 1 sampai 4. Bentuknya lebih rapi daripada rantai else if yang panjang.',
-        'Program mencocokkan nilai di dalam switch dengan tiap case dari atas ke bawah. Begitu ada yang cocok, semua perintah dari titik itu sampai break dijalankan, lalu switch selesai.',
-        'break itu penting. Tanpa break, program tidak berhenti dan ikut menjalankan case berikutnya, lalu berikutnya lagi. Perilaku ini disebut fallthrough, dan biasanya jadi bug karena dua keluaran muncul sekaligus.',
-        'default adalah cadangan untuk nilai yang tidak cocok dengan case mana pun. switch hanya bisa membandingkan nilai pasti (angka atau huruf), tidak bisa memakai rentang seperti nilai >= 60; untuk itu tetap pakai if.',
-      ],
-      trace: [
-        { line: 'int pilihan = 2;', detail: 'Nilai yang akan dicocokkan.' },
-        {
-          line: 'switch (pilihan)',
-          detail: 'Program mulai mencocokkan pilihan dengan case di bawahnya.',
-        },
-        {
-          line: 'case 1: ...',
-          detail: '2 tidak sama dengan 1, jadi blok ini dilewati.',
-        },
-        {
-          line: 'case 2: std::cout << "Hapus\\n"; break;',
-          detail:
-            'Cocok, jadi Hapus dicetak. break menghentikan switch, jadi default tidak ikut dijalankan.',
-        },
-      ],
-    },
     practice: [
       {
         title: 'Nama hari dari nomor',

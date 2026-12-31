@@ -4,12 +4,22 @@ export interface CodeLine {
   note: string
 }
 
+/** One short labelled note under a code part, e.g. "Biasanya" / "Kalau lupa". */
+export interface CodePartNote {
+  /** Short label shown before the text, one or two words. */
+  label: string
+  /** One to two sentences of plain Indonesian. */
+  text: string
+}
+
 /** One code fragment and its job, e.g. `print(...)` or `if`. */
 export interface CodePart {
   /** Code fragment, function name, or construct being discussed. */
   part: string
-  /** What it does, one short sentence. */
+  /** What it does, one sentence a beginner can follow. */
   role: string
+  /** Optional labelled notes, one short point each. */
+  notes?: CodePartNote[]
 }
 
 /** Complete code example, ready to copy into an editor. */
@@ -20,22 +30,6 @@ export interface CodeExample {
   codeLines: CodeLine[]
   /** Text shown on screen when the program runs. */
   output?: string
-}
-
-/** One step of a number-by-number trace of the example code. */
-export interface TraceStep {
-  /** Line or moment being followed, e.g. `baris 5: total = total + x`. */
-  line: string
-  /** What changes at that step, naming the real values. */
-  detail: string
-}
-
-/** Long-form explanation: paragraphs a beginner can read top to bottom. */
-export interface Walkthrough {
-  /** 3–5 paragraphs of plain Indonesian; the first one restates the idea slowly. */
-  paragraphs: string[]
-  /** Optional worked trace with concrete values, one row per step. */
-  trace?: TraceStep[]
 }
 
 /** Hands-on task, done in the learner's own editor. */
@@ -61,8 +55,6 @@ export interface LessonContent {
   parts?: CodePart[]
   /** Complete code examples (at least one). */
   examples?: CodeExample[]
-  /** Long-form explanation with a worked trace, 3–5 paragraphs. */
-  walkthrough?: Walkthrough
   practice?: PracticeTask[]
   /** Common pitfalls, max 3 bullets. */
   cautions?: string[]
