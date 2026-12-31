@@ -68,6 +68,35 @@ const content: Record<string, LessonContent> = {
         output: '20\n0x7ffd...',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'Memori komputer itu seperti deretan kotak bernomor, dan nomor kotak itu disebut alamat. Setiap variabel menempati satu atau beberapa kotak. Alamatnya bisa dilihat dengan menaruh tanda & di depan nama variabel.',
+        'Variabel int biasanya memakai 4 byte, dan alamat yang tercetak adalah alamat byte pertamanya. Angkanya panjang dan berbeda tiap kali program dijalankan, di Linux tampil seperti 0x7ffd..., karena sistem memberi tempat yang tidak selalu sama.',
+        'Reference adalah nama lain untuk variabel yang sudah ada. int &alias = umur tidak membuat kotak baru; alias dan umur menunjuk alamat yang sama, jadi mengubah alias sama dengan mengubah umur.',
+        'Reference harus langsung diisi saat dibuat, karena ia hanya nama kedua, bukan wadah baru. Kalau ditulis tanpa = umur, compiler menolak: nama itu mau menunjuk ke kotak yang mana?',
+      ],
+      trace: [
+        {
+          line: 'int umur = 17;',
+          detail:
+            'Beberapa byte dipesan dan nilainya diisi 17. Alamat byte pertama bisa dibaca dengan &umur.',
+        },
+        {
+          line: 'int &alias = umur;',
+          detail:
+            'Tidak ada memori baru; alias hanya nama kedua untuk kotak yang sama.',
+        },
+        {
+          line: 'alias = 20;',
+          detail: '20 ditulis ke kotak itu, jadi umur juga terbaca 20.',
+        },
+        {
+          line: 'std::cout << &umur',
+          detail:
+            'Yang tercetak alamat memorinya, misalnya 0x7ffd... Angka ini berubah tiap program dijalankan.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Dua nama untuk satu angka',
@@ -155,6 +184,38 @@ const content: Record<string, LessonContent> = {
         output: '17\n20',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'Pointer adalah variabel yang isinya alamat. Bedanya dengan reference: pointer punya kotak sendiri di memori, dan isinya boleh diganti untuk menunjuk variabel lain kapan saja.',
+        'Dua tanda yang dipakai: & untuk mengambil alamat, dan * untuk membuka isi di alamat itu. int *ptr = &umur membuat ptr menyimpan alamat umur, sedangkan *ptr memberi nilai yang ada di alamat tersebut, yaitu 17.',
+        'Menulis *ptr = 20 berarti "tulis 20 ke alamat yang kutunjuk". Karena alamat itu milik umur, umur ikut menjadi 20. Inilah cara kerja "ubah lewat alamat".',
+        'Bahayanya: pointer yang belum diisi alamat tidak menunjuk ke tempat yang sah. Membukanya dengan * bisa menulis ke memori milik program lain dan membuat program crash, tanpa pesan error yang jelas.',
+      ],
+      trace: [
+        {
+          line: 'int umur = 17;',
+          detail: 'Satu kotak berisi 17; alamatnya bisa diambil dengan &umur.',
+        },
+        {
+          line: 'int *ptr = &umur;',
+          detail: 'Kotak kedua (ptr) berisi alamat kotak umur, bukan angka 17.',
+        },
+        {
+          line: 'std::cout << *ptr',
+          detail: 'Tanda * membuka alamat itu → isinya 17.',
+        },
+        {
+          line: '*ptr = 20;',
+          detail:
+            'Angka 20 ditulis ke alamat yang ditunjuk, jadi umur ikut berubah menjadi 20.',
+        },
+        {
+          line: 'std::cout << umur',
+          detail:
+            'Yang tampil 20, bukti bahwa perubahan lewat pointer sampai ke variabel aslinya.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Pointer menggandakan angka',
@@ -254,6 +315,34 @@ const content: Record<string, LessonContent> = {
         output: 'Budi 18',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'struct membungkus beberapa data yang berbeda tipe menjadi satu paket dengan satu nama. Pada contoh, satu Siswa berisi nama (teks) dan umur (angka) sekaligus, sehingga tidak perlu dua variabel terpisah.',
+        'struct itu cetakan, bukan data. Baris struct Siswa { ... }; hanya mendefinisikan bentuknya. Paket nyata baru dibuat oleh Siswa s = {"Budi", 17}, dan isi kurung kurawal harus mengikuti urutan bagian struct: teks dulu, lalu angka.',
+        'Isi bagiannya diakses dengan tanda titik: s.nama dan s.umur. Mengubah s.umur = 18 hanya menyentuh bagian umur, sedangkan nama tetap Budi.',
+        'Penutup struct wajib diakhiri titik koma, jadi ditulis }; bukan }. Titik koma ini sering terlupa karena kurung kurawal biasa (seperti pada if) tidak memakainya, dan pesan errornya jadi membingungkan.',
+      ],
+      trace: [
+        {
+          line: 'struct Siswa { ... };',
+          detail:
+            'Bentuk paket didefinisikan. Belum ada data yang dibuat, hanya cetakannya.',
+        },
+        {
+          line: 'Siswa s = {"Budi", 17};',
+          detail:
+            'Satu paket nyata dibuat: nama = Budi, umur = 17, sesuai urutan bagiannya.',
+        },
+        {
+          line: 's.umur = 18;',
+          detail: 'Hanya bagian umur yang diubah; nama tetap Budi.',
+        },
+        {
+          line: 'std::cout << s.nama << " " << s.umur',
+          detail: 'Hasilnya Budi 18.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Paket data buku',
@@ -345,6 +434,35 @@ const content: Record<string, LessonContent> = {
         output: 'Jalan!\n0',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'enum memberi nama untuk daftar pilihan yang tetap. Daripada menulis angka 0, 1, 2 dan menghafal artinya di kepala, kode memakai nama seperti MERAH, KUNING, HIJAU yang langsung terbaca.',
+        'Setiap nama tetap punya nomor mulai 0 sesuai urutan penulisannya. MERAH = 0, KUNING = 1, HIJAU = 2. Ini alasannya std::cout << MERAH mencetak 0: enum dicetak sebagai nomornya, bukan sebagai namanya.',
+        'Variabel bertipe enum hanya menerima nama dari daftar itu. Ini yang membuat kode lebih aman daripada memakai int biasa, karena salah pilih nilai langsung ditolak compiler.',
+        'Perbandingannya memakai == seperti angka biasa. Menulis w == HIJAU lebih jelas maksudnya daripada if (w == 2) yang mengharuskan pembaca mengingat arti angka 2.',
+      ],
+      trace: [
+        {
+          line: 'enum Warna { MERAH, KUNING, HIJAU };',
+          detail:
+            'Nomor otomatis: MERAH 0, KUNING 1, HIJAU 2, mengikuti urutan penulisan.',
+        },
+        {
+          line: 'Warna w = HIJAU;',
+          detail:
+            'w menyimpan 2, tapi kode tetap menulis namanya supaya mudah dibaca.',
+        },
+        {
+          line: 'if (w == HIJAU)',
+          detail: '2 == 2 benar, jadi Jalan! tercetak.',
+        },
+        {
+          line: 'std::cout << MERAH',
+          detail:
+            'Yang tercetak 0, karena cout mencetak nilai enum sebagai angka.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Status lampu',

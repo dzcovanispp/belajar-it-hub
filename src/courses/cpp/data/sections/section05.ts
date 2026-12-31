@@ -72,6 +72,35 @@ const content: Record<string, LessonContent> = {
         output: 'Halo\n5',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'Fungsi adalah blok kode bernama yang baru dijalankan saat dipanggil. Kodenya ditulis sekali di luar main, tapi boleh dipanggil berkali-kali dari mana saja. Tujuannya menghindari menyalin perintah yang sama.',
+        'Ada dua jenis. void berarti fungsi itu hanya melakukan sesuatu (misalnya mencetak) dan tidak memberi nilai. Tipe lain seperti int berarti fungsi wajib mengembalikan nilai lewat return; nilai itulah yang bisa dicetak atau disimpan.',
+        'Saat tambah(2, 3) dipanggil, program melompat ke dalam fungsi, menjalankan isinya dengan a = 2 dan b = 3, lalu kembali ke baris pemanggilnya sambil membawa hasil 5. Setelah itu baris berikutnya di main diproses.',
+        'Fungsi ditulis di luar main, biasanya di atasnya, supaya sudah dikenal saat dipanggil. Perhatikan juga: fungsi bertipe int yang lupa menulis return akan memberi hasil tidak pasti dan biasanya ditolak compiler.',
+      ],
+      trace: [
+        {
+          line: 'sapa();',
+          detail:
+            'Program melompat ke fungsi sapa, menjalankan cout di dalamnya, lalu kembali ke baris setelah pemanggilan.',
+        },
+        {
+          line: 'tambah(2, 3)',
+          detail:
+            'Argumen 2 dan 3 disalin ke parameter a dan b. Isi fungsi mengembalikan 2 + 3 = 5.',
+        },
+        {
+          line: 'std::cout << tambah(2, 3) << "\\n";',
+          detail: 'Nilai 5 yang dikembalikan itulah yang dicetak.',
+        },
+        {
+          line: 'return 0;',
+          detail:
+            'main selesai; program berhenti dan memberi kode 0 ke sistem.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Fungsi luas dan keliling persegi',
@@ -159,6 +188,34 @@ const content: Record<string, LessonContent> = {
         output: 'Halo Budi, 17\nHalo Sari, 20',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'Parameter adalah nama kotak di definisi fungsi; argumen adalah nilai yang dikirim saat memanggilnya. Nama parameter boleh berbeda dari nama variabel di pemanggil karena isinya disalin, bukan dibagi.',
+        'Penyalinan mengikuti urutan. salam("Budi", 17) berarti parameter nama diisi Budi dan umur diisi 17. Panggilan kedua salam("Sari", 20) mengisi ulang keduanya; panggilan pertama tidak terpengaruh sama sekali.',
+        'Karena tipenya ditentukan di parameter, urutan dan jenis argumen harus cocok. Menukar posisi teks dan angka membuat compiler menolak, karena int tidak bisa menampung teks.',
+        'Fungsi yang sama bisa dipanggil dengan data berbeda berapa kali pun. Inilah keuntungan utamanya: satu rumus ditulis sekali, lalu dipakai untuk seratus data tanpa mengubah isi fungsinya.',
+      ],
+      trace: [
+        {
+          line: 'salam("Budi", 17);',
+          detail: 'nama = Budi, umur = 17 → tercetak Halo Budi, 17.',
+        },
+        {
+          line: 'isi fungsi selesai',
+          detail:
+            'Parameter hilang setelah fungsi selesai; tidak ada nilainya yang tertinggal di main.',
+        },
+        {
+          line: 'salam("Sari", 20);',
+          detail: 'Parameter diisi ulang dengan data kedua → Halo Sari, 20.',
+        },
+        {
+          line: 'jumlah argumen',
+          detail:
+            'Dua parameter butuh dua argumen. Kurang satu atau lebih satu sama-sama ditolak compiler.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Fungsi harga total',
@@ -250,6 +307,32 @@ const content: Record<string, LessonContent> = {
         output: '15',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'Variabel lokal dibuat di dalam fungsi dan hanya hidup di situ. Begitu fungsinya selesai, isinya hilang dan tidak bisa dipakai di tempat lain. Pada contoh, bonus hanya ada selama tambahSkor dijalankan.',
+        'Variabel global ditulis di luar semua fungsi, jadi bisa dibaca dan diubah dari fungsi mana pun. skor = 10 yang ditulis di atas main bisa diubah oleh tambahSkor dan hasilnya ikut terlihat di main.',
+        'Kemudahan itu juga bahayanya: kalau banyak fungsi mengubah satu variabel global, sumber perubahan nilainya susah dilacak saat kode membesar. Untuk belajar cukup tahu, tapi biasakan memakai variabel lokal dan parameter.',
+        'Karena lokal otomatis hilang, perubahan di dalam fungsi tidak bocor ke luar. Ini yang membuat fungsi bisa dipakai berkali-kali dengan aman: tiap pemanggilan mulai dari keadaan bersih.',
+      ],
+      trace: [
+        {
+          line: 'int skor = 10; di luar fungsi',
+          detail:
+            'Dibuat sebelum main berjalan dan bisa diakses semua fungsi di file itu.',
+        },
+        {
+          line: 'tambahSkor() dipanggil',
+          detail:
+            'Di dalamnya bonus lokal dibuat bernilai 5, lalu skor = 10 + 5 = 15.',
+        },
+        {
+          line: 'fungsi selesai',
+          detail:
+            'bonus hilang; main tidak bisa memakainya lagi, tapi skor tetap 15 karena disimpan di variabel global.',
+        },
+        { line: 'std::cout << skor', detail: 'Yang tampil 15.' },
+      ],
+    },
     practice: [
       {
         title: 'Penghitung sederhana',
@@ -341,6 +424,32 @@ const content: Record<string, LessonContent> = {
         output: '1\n99',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'Secara bawaan C++ mengirim salinan: nilai variabel disalin ke parameter, dan fungsi bekerja dengan salinan itu. Mengubah salinan tidak menyentuh variabel asli di pemanggil.',
+        'Tanda & pada parameter mengubah aturan itu. Parameter bukan lagi salinan, melainkan nama lain dari variabel asli, sehingga mengubah parameter sama dengan mengubah variabel pemanggilnya.',
+        'Contohnya jelas: ubahSalinan(a) mengubah salinan x menjadi 99, tapi a tetap 1. ubahAsli(a) membuat x menunjuk a sehingga a ikut menjadi 99.',
+        'Kegunaannya dua: fungsi bisa benar-benar mengubah data pemanggil (misalnya tukar dua nilai), dan data besar tidak perlu disalin ulang (misalnya teks panjang) sehingga lebih hemat. Ingat saja: & berarti memakai variabel aslinya.',
+      ],
+      trace: [
+        { line: 'int a = 1;', detail: 'Variabel asli di main berisi 1.' },
+        {
+          line: 'ubahSalinan(a)',
+          detail:
+            'Nilai 1 disalin ke x. Fungsi mengubah x jadi 99, tapi a tetap 1.',
+        },
+        {
+          line: 'std::cout << a',
+          detail: 'Yang tampil 1, bukti bahwa salinan tidak mengubah aslinya.',
+        },
+        {
+          line: 'ubahAsli(a)',
+          detail:
+            'Kali ini x adalah nama lain dari a, jadi x = 99 langsung mengubah a.',
+        },
+        { line: 'std::cout << a', detail: 'Yang tampil 99.' },
+      ],
+    },
     practice: [
       {
         title: 'Fungsi tukar dua angka',

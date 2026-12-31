@@ -14,6 +14,7 @@ import {
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import CodeBlock from '../components/lesson/CodeBlock'
 import PracticeCard from '../components/lesson/PracticeCard'
+import WalkthroughSection from '../components/lesson/WalkthroughSection'
 import LessonSidebar, { SIDEBAR_ID } from '../components/layout/LessonSidebar'
 import type { CatalogLesson } from '../catalog'
 import { useCourse, useCoursePageMeta, useProgress } from '../course'
@@ -109,7 +110,10 @@ export default function LessonPage() {
   const parts = lesson?.parts ?? []
   const practice = lesson?.practice ?? []
   const hasContent = Boolean(
-    lesson?.summary || examples.length > 0 || parts.length > 0,
+    lesson?.summary ||
+      examples.length > 0 ||
+      parts.length > 0 ||
+      lesson?.walkthrough,
   )
 
   const finishAndNext = () => {
@@ -277,6 +281,10 @@ export default function LessonPage() {
                     ))}
                   </div>
                 </section>
+              )}
+
+              {lesson.walkthrough && (
+                <WalkthroughSection data={lesson.walkthrough} />
               )}
 
               {lesson.cautions && lesson.cautions.length > 0 && (

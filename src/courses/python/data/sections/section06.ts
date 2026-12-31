@@ -52,6 +52,31 @@ const content: Record<string, LessonContent> = {
         output: 'apel\njeruk\nmangga\n3',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'list adalah daftar berurutan, ditulis dengan kurung siku dan isinya dipisah koma. Satu nama variabel bisa memegang banyak nilai sekaligus, dan urutannya dipertahankan persis seperti saat ditulis.',
+        'Setiap isi punya nomor urut yang disebut index, dan index selalu dimulai dari 0. Pada buah = ["apel", "jeruk", "mangga"], apel ada di index 0, jeruk di 1, mangga di 2.',
+        'Index negatif dihitung dari belakang: -1 adalah isi terakhir, -2 kedua dari belakang. Ini berguna saat kamu ingin isi terakhir tapi tidak mau menghitung panjang listnya dulu.',
+        'len() memberi jumlah isi, yaitu 3 pada contoh. Mengambil nomor yang tidak ada, misalnya buah[3], membuat program berhenti dengan IndexError karena index yang sah hanya 0 sampai 2.',
+      ],
+      trace: [
+        {
+          line: 'buah = ["apel", "jeruk", "mangga"]',
+          detail: 'Satu list berisi tiga teks, urutannya tetap.',
+        },
+        { line: 'buah[0]', detail: 'Index 0 adalah isi pertama → apel.' },
+        {
+          line: 'buah[-1]',
+          detail:
+            'Index negatif mengambil dari belakang → mangga, isi terakhir.',
+        },
+        {
+          line: 'len(buah)',
+          detail:
+            'Menghitung jumlah isi → 3. Karena itu index terakhir adalah 3 - 1 = 2.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Daftar tiga minuman',
@@ -136,6 +161,37 @@ const content: Record<string, LessonContent> = {
           "['jeruk', 'apel', 'mangga']\n['apel', 'jeruk', 'mangga']\n['apel', 'jeruk']\n['apel', 'mangga']",
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'Isi list bisa berubah setelah dibuat, tidak seperti tuple. Tiga operasi dasar yang paling sering dipakai: append untuk menambah di belakang, remove untuk menghapus isi tertentu, dan sort untuk mengurutkan.',
+        'append("mangga") menaruh isi baru di posisi paling akhir dan menambah jumlah isi jadi 3. sort() mengurutkan list yang sama di tempat; list aslinya berubah, bukan menghasilkan list baru.',
+        'Potongan [awal:akhir] mengambil beberapa isi sekaligus tanpa mengubah list asal. Angka akhir tidak ikut diambil: [0:2] berarti index 0 dan 1 saja.',
+        'remove memakai nilai, bukan nomor: remove("jeruk") mencari isi yang teksnya jeruk lalu menghapus yang pertama ditemukan. Kalau tidak ada yang cocok, muncul ValueError.',
+      ],
+      trace: [
+        {
+          line: 'buah = ["jeruk", "apel"]',
+          detail: 'Dua isi awal. jeruk di index 0, apel di index 1.',
+        },
+        {
+          line: 'buah.append("mangga")',
+          detail: 'Isi baru masuk di belakang → [jeruk, apel, mangga].',
+        },
+        {
+          line: 'buah.sort()',
+          detail:
+            'Diurutkan A ke Z → [apel, jeruk, mangga]. List yang sama, isinya bergeser urutan.',
+        },
+        {
+          line: 'buah[0:2]',
+          detail: 'Ambil index 0 sampai sebelum 2 → [apel, jeruk].',
+        },
+        {
+          line: 'buah.remove("jeruk")',
+          detail: 'jeruk dihapus berdasarkan nilainya, sisa [apel, mangga].',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Kelola daftar belanja',
@@ -207,6 +263,33 @@ const content: Record<string, LessonContent> = {
         output: '4\n{1, 2, 3}\n3',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'tuple ditulis dengan kurung biasa dan setelah dibuat isinya tidak bisa diganti. Cocok untuk data yang memang tetap, seperti koordinat atau pasangan nama-nilai yang tidak boleh berubah.',
+        'set ditulis dengan kurung kurawal dan hanya menyimpan nilai unik. Kalau kamu menulis {1, 2, 2, 3}, angka 2 yang dobel disimpan sekali saja, sehingga jumlahnya 3.',
+        'Karena set tidak menjaga urutan, isinya tidak bisa diambil dengan index dan urutan cetaknya bisa berbeda dari yang kamu tulis. Yang bisa diandalkan hanya keunikan isinya, misalnya lewat len().',
+        'Mencoba mengisi ulang tuple seperti koordinat[0] = 9 langsung ditolak dengan TypeError. Untuk set, mengubah isi bukan dengan index, tapi dengan menambah (add) atau membuang (remove) nilai.',
+      ],
+      trace: [
+        {
+          line: 'koordinat = (4, 5)',
+          detail: 'Tuple dua angka. Isinya tetap sepanjang program berjalan.',
+        },
+        {
+          line: 'koordinat[0]',
+          detail: 'Mengambil isi pertama → 4. Membaca boleh; mengubah tidak.',
+        },
+        {
+          line: 'unik = {1, 2, 2, 3}',
+          detail:
+            'Angka 2 dobel, tapi set menyimpannya sekali → isi uniknya 1, 2, 3.',
+        },
+        {
+          line: 'len(unik)',
+          detail: 'Jumlah isi unik → 3, bukan 4, karena duplikat dibuang.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Hitungan unik dari data dobel',
@@ -278,6 +361,31 @@ const content: Record<string, LessonContent> = {
         output: "80\n{'Budi': 80, 'Ani': 90, 'Cici': 75}\n0",
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'dict menyimpan pasangan kunci dan nilai. Bedanya dengan list: isi tidak diambil dengan nomor urut, tapi dengan kuncinya. Pada siswa = {"Budi": 80, "Ani": 90}, "Budi" adalah kunci dan 80 adalah nilainya.',
+        'Kurung kurawal berisi pasangan yang dipisah titik dua dan koma. Membaca siswa["Budi"] mengambil nilai 80 tanpa peduli urutan penulisannya.',
+        'Menulis siswa["Cici"] = 75 menambah pasangan baru. Kalau kuncinya sudah ada, nilai lamanya langsung tertimpa; dict tidak pernah menyimpan dua kunci yang sama.',
+        'Mengambil kunci yang tidak ada dengan siswa["Dodi"] membuat program berhenti dengan KeyError. Kalau kuncinya belum tentu ada, pakai .get("Dodi", 0): kalau tidak ditemukan, yang dipakai nilai cadangan 0.',
+      ],
+      trace: [
+        {
+          line: 'siswa = {"Budi": 80, "Ani": 90}',
+          detail:
+            'Dua pasangan: kunci Budi bernilai 80, kunci Ani bernilai 90.',
+        },
+        { line: 'siswa["Budi"]', detail: 'Cari kunci Budi → nilainya 80.' },
+        {
+          line: 'siswa["Cici"] = 75',
+          detail: 'Kunci Cici belum ada, jadi pasangan baru ditambahkan.',
+        },
+        {
+          line: 'siswa.get("Dodi", 0)',
+          detail:
+            'Dodi tidak ada, jadi .get mengembalikan nilai cadangan 0 tanpa error.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Buku nilai mini',
@@ -349,6 +457,31 @@ const content: Record<string, LessonContent> = {
         output: '[0, 1, 4, 9, 16]\n[0, 2, 4]\n[8, 9]',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'List comprehension membuat list baru dalam satu baris, dengan menulis for di dalam kurung siku. Bentuknya [rumus for x in sumber]: ambil tiap x dari sumber, ubah dengan rumus, kumpulkan hasilnya.',
+        'Pada [x * x for x in range(5)], x bernilai 0, 1, 2, 3, 4, dan tiap nilai dikalikan dirinya sendiri. Hasilnya list baru [0, 1, 4, 9, 16].',
+        'Saringan ditulis dengan if di bagian belakang: [x for x in range(6) if x % 2 == 0] hanya memasukkan x yang genap, jadi hasilnya [0, 2, 4].',
+        'Hasilnya selalu list baru; list sumber tidak berubah. Kalau rumusnya mulai berbelit (banyak if atau nested), tulis dengan for biasa supaya lebih mudah dibaca.',
+      ],
+      trace: [
+        { line: 'for x in range(5)', detail: 'x bergerak 0, 1, 2, 3, 4.' },
+        {
+          line: 'x * x',
+          detail:
+            'Rumus diterapkan per nilai → 0, 1, 4, 9, 16, dikumpulkan jadi satu list.',
+        },
+        {
+          line: 'for x in range(6) if x % 2 == 0',
+          detail: 'Hanya x genap yang lolos saringan → 0, 2, 4.',
+        },
+        {
+          line: '[x for x in [3, 8, 1, 9] if x > 5]',
+          detail:
+            'Dari list yang sudah ada, hanya yang lebih dari 5 yang diambil → [8, 9].',
+        },
+      ],
+    },
     practice: [
       {
         title: 'List angka tiga kali lipat',

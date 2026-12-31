@@ -80,6 +80,31 @@ const content: Record<string, LessonContent> = {
         output: '12',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'class adalah cetakan, dan object adalah hasil jadinya. Cetakan hanya menjelaskan bentuk datanya; object adalah barang nyata yang benar-benar dipakai program dan punya isi sendiri.',
+        'Pada contoh, Kotak punya panjang dan lebar. Saat baris Kotak k; dijalankan, satu object nyata dibuat dan kedua data itu ikut dibuat dengan nilai awalnya, panjang 4 dan lebar 3.',
+        'Satu class boleh membuat banyak object. Setiap object menyimpan datanya sendiri, jadi mengubah k1.panjang tidak menyentuh k2.panjang sama sekali.',
+        'Isi object diakses dengan tanda titik, seperti k.panjang. Bagian yang boleh dipakai dari luar ditandai public: dan penutup class wajib ditulis }; — tanpa public:, semua isinya dianggap private.',
+      ],
+      trace: [
+        {
+          line: 'class Kotak { ... };',
+          detail:
+            'Cetakan dibuat: bentuknya panjang dan lebar. Belum ada data nyata.',
+        },
+        {
+          line: 'Kotak k;',
+          detail:
+            'Satu object k dibuat. Datanya langsung terisi nilai awal 4 dan 3.',
+        },
+        {
+          line: 'k.panjang * k.lebar',
+          detail: 'Mengambil kedua data dari object yang sama → 4 × 3 = 12.',
+        },
+        { line: 'std::cout << ... << "\\n";', detail: 'Yang tercetak 12.' },
+      ],
+    },
     practice: [
       {
         title: 'Dua object dari satu class',
@@ -171,6 +196,31 @@ const content: Record<string, LessonContent> = {
         output: '80',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'Fungsi yang ditulis di dalam class disebut method. Bedanya dengan fungsi biasa: method otomatis tahu object mana yang sedang dipakai, sehingga bisa langsung membaca datanya tanpa dikirimi parameter.',
+        'Itu sebabnya cetak() cukup menulis std::cout << nilai, bukan menerima nilai lewat parameter. Saat s.cetak() dipanggil, method itu membaca nilai milik s.',
+        'Karena method berada di dalam class, ia harus ditulis di antara kurung kurawal class. Pemanggilannya tetap di main, dengan tanda titik: s.cetak().',
+        'Pola ini yang membuat class berguna: data dan cara mengolahnya disimpan di satu tempat. Kalau aturan pengolahan berubah, kamu hanya mengubah method-nya, bukan setiap tempat yang memakainya.',
+      ],
+      trace: [
+        {
+          line: 'class Siswa { ... };',
+          detail: 'Class berisi data nilai dan method cetak.',
+        },
+        { line: 'Siswa s;', detail: 'Satu object s dibuat; nilai awalnya 80.' },
+        {
+          line: 's.cetak();',
+          detail:
+            'Program masuk ke method cetak milik s, membaca nilai = 80, lalu mencetaknya.',
+        },
+        {
+          line: 'method selesai',
+          detail:
+            'Kendali kembali ke main; tidak ada lagi perintah, jadi program selesai.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Class Nilai dengan method naik',
@@ -274,6 +324,40 @@ const content: Record<string, LessonContent> = {
         output: '150',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'Di dalam class, akses data diatur dengan public dan private. Tanpa ditulis, isi class di C++ otomatis private, artinya hanya bisa dipakai dari dalam class itu sendiri.',
+        'Tujuannya melindungi data dari perubahan sembarangan. saldo = 100 ditulis sebelum public:, jadi main tidak boleh mengubahnya langsung; satu-satunya jalan adalah lewat method tambah() dan lihat().',
+        'Kalau kamu mencoba t.saldo = 999 dari main, compiler menolak dan menyebut bahwa saldo tidak bisa diakses karena private. Penolakan ini memang disengaja, bukan kerusakan.',
+        'Ini yang disebut enkapsulasi: data dikunci, aksesnya lewat pintu resmi. Pintu itu nanti bisa diberi aturan, misalnya menolak penambahan yang membuat saldo minus.',
+      ],
+      trace: [
+        {
+          line: 'int saldo = 100; (sebelum public)',
+          detail:
+            'Karena ditulis sebelum public:, sifatnya private: hanya class Tabungan yang boleh menyentuhnya.',
+        },
+        {
+          line: 'public:',
+          detail:
+            'Semua yang ditulis setelah baris ini boleh dipakai dari main.',
+        },
+        {
+          line: 't.tambah(50);',
+          detail:
+            'Method public dijalankan, dan dari dalam class ia sah mengubah saldo: 100 + 50 = 150.',
+        },
+        {
+          line: 't.lihat()',
+          detail: 'Method public mengembalikan isi saldo → 150 tercetak.',
+        },
+        {
+          line: 't.saldo = 999; (kalau dicoba)',
+          detail:
+            'Ditolak compiler karena saldo private; program tidak jadi dibuat.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Class Kotak dengan sisi private',
@@ -369,6 +453,36 @@ const content: Record<string, LessonContent> = {
         output: 'Budi',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'Constructor adalah fungsi khusus yang otomatis dijalankan sekali saat object dibuat. Namanya harus sama persis dengan nama class, dan ia tidak punya tipe kembalian.',
+        'Gunanya memastikan object tidak pernah lahir dalam keadaan kosong. Pada contoh, nama langsung terisi saat object dibuat, jadi tidak ada saat di mana Siswa ada tanpa nama.',
+        'Menulis Siswa s("Budi") membuat object sekaligus mengirim Budi ke constructor. Constructor menyalin nilai itu ke data nama milik object tersebut.',
+        'Constructor bukan void. Menulis void Siswa(...) membuatnya dianggap fungsi biasa, sehingga Siswa s("Budi"); tidak lagi memanggilnya dan program gagal atau nama tetap kosong.',
+      ],
+      trace: [
+        {
+          line: 'Siswa(std::string n) { nama = n; }',
+          detail:
+            'Constructor didefinisikan di dalam class, nama sama dengan class.',
+        },
+        {
+          line: 'Siswa s("Budi");',
+          detail:
+            'Object dibuat, lalu constructor langsung dijalankan dengan n = "Budi".',
+        },
+        {
+          line: 'nama = n;',
+          detail:
+            'Data nama milik object s terisi Budi sebelum baris berikutnya dijalankan.',
+        },
+        {
+          line: 'std::cout << s.nama',
+          detail:
+            'Yang tercetak Budi, bukti constructor sudah mengisi datanya.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Class Buku dengan constructor',

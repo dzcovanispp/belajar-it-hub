@@ -123,6 +123,26 @@ function checkShape(course, lesson) {
   for (const part of lesson.parts ?? []) {
     if (!part.role) report('fail', `${prefix} part "${part.part}" has no explanation`)
   }
+
+  const walkthrough = lesson.walkthrough
+  if (walkthrough) {
+    if (walkthrough.paragraphs.length < 3)
+      report(
+        'fail',
+        `${prefix} walkthrough has ${walkthrough.paragraphs.length} paragraphs (needs 3-5)`,
+      )
+    if (walkthrough.paragraphs.length > 5)
+      report('fail', `${prefix} walkthrough has more than 5 paragraphs`)
+    for (const sentence of walkthrough.paragraphs) {
+      const words = tidy(sentence).split(/\s+/).length
+      if (words > 110)
+        report('fail', `${prefix} walkthrough paragraph is ${words} words (>110)`)
+    }
+    for (const step of walkthrough.trace ?? []) {
+      if (!step.line.trim()) report('fail', `${prefix} walkthrough trace step has no line`)
+      if (!step.detail.trim()) report('fail', `${prefix} walkthrough trace step "${step.line}" has no detail`)
+    }
+  }
 }
 
 /** The code examples of one course, ready to run. */

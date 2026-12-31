@@ -68,6 +68,36 @@ const content: Record<string, LessonContent> = {
         output: '0\n1\n2\nHalo 1\nHalo 2\nHalo 3\n0 2 4 6 8 3 2 1',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'for mengulang blok untuk setiap nilai yang dihasilkan range(). range(3) menghasilkan 0, 1, 2: hitungannya mulai dari 0 dan berhenti sebelum 3, jadi jumlahnya tetap tiga angka.',
+        'range bisa diberi dua angka: range(1, 4) mulai dari 1 dan berhenti sebelum 4, hasilnya 1, 2, 3. Angka ketiga adalah langkah, jadi range(0, 10, 2) menghasilkan 0, 2, 4, 6, 8.',
+        'Langkah negatif membuat hitungan mundur. range(3, 0, -1) menghasilkan 3, 2, 1 karena setiap putaran nilainya turun satu. Tanpa angka ketiga, langkahnya selalu +1 sehingga hitungan mundur tidak akan jalan.',
+        'Baris yang digeser 4 spasi ikut diulang; baris yang rata kiri hanya dijalankan sekali. Di contoh, end=" " dipakai supaya angka tercetak menyambung dalam satu baris, bukan tiap angka di baris baru.',
+      ],
+      trace: [
+        {
+          line: 'for i in range(3):',
+          detail:
+            'i bernilai 0, lalu 1, lalu 2. Setiap nilai dicetak satu baris: 0, 1, 2.',
+        },
+        {
+          line: 'for i in range(1, 4):',
+          detail:
+            'Mulai 1, berhenti sebelum 4 → 1, 2, 3. Masing-masing mencetak Halo diikuti angkanya.',
+        },
+        {
+          line: 'for i in range(0, 10, 2):',
+          detail:
+            'Langkah 2: 0, 2, 4, 6, 8. Semua tercetak menyambung karena end=" ".',
+        },
+        {
+          line: 'for i in range(3, 0, -1):',
+          detail:
+            'Langkah -1 menurunkan nilai: 3, 2, 1, lalu berhenti sebelum 0.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Hitung mundur lalu mulai',
@@ -135,6 +165,34 @@ const content: Record<string, LessonContent> = {
         output: '3\n2\n1\nSelesai',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'while mengulang blok selama syaratnya masih True. Syaratnya dicek sebelum blok dijalankan, jadi kalau sejak awal sudah False, bloknya tidak pernah jalan sama sekali.',
+        'Supaya loop berhenti, harus ada perintah di dalam blok yang membuat syarat akhirnya False. Kalau lupa, program berputar terus tanpa henti dan harus dihentikan dengan Ctrl+C di terminal.',
+        'Pola yang selalu dipakai: siapkan nilai awal sebelum while, tulis syaratnya, lalu ubah nilai itu di dalam blok. Pada contoh, angka mulai dari 3 lalu dikurangi 1 tiap putaran, sehingga urutannya 3, 2, 1, dan akhirnya 0.',
+        'Saat angka menjadi 0, syarat angka > 0 bernilai False dan loop selesai. print("Selesai") yang rata kiri baru dijalankan setelah itu, jadi hanya muncul sekali di paling bawah.',
+      ],
+      trace: [
+        {
+          line: 'angka = 3',
+          detail: 'Nilai awal disiapkan sebelum loop dimulai.',
+        },
+        {
+          line: 'angka > 0 → True',
+          detail: '3 dicetak, lalu angka = angka - 1 membuatnya jadi 2.',
+        },
+        {
+          line: '2 → 1',
+          detail:
+            'Dua putaran lagi dengan pola sama; 2 dan 1 masing-masing tercetak.',
+        },
+        {
+          line: 'angka = 0 → False',
+          detail:
+            'Syarat tidak lagi terpenuhi, blok while dilewati, lanjut ke baris setelah loop: Selesai.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Naik dari 1 sampai 5',
@@ -236,6 +294,39 @@ const content: Record<string, LessonContent> = {
         output: '2\n4\n6\nSelesai, semua sudah dicek',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'break menghentikan loop saat itu juga, sedangkan continue melewati sisa perintah di putaran ini lalu lanjut ke putaran berikutnya. Keduanya dipakai untuk melewati data yang tidak perlu diproses.',
+        'Python punya tambahan yang tidak ada di C++: else pada loop. Blok else ini jalan hanya kalau loop selesai penuh tanpa pernah kena break. Fungsinya seperti "kalau tidak ada yang ketemu".',
+        'Pada contoh pertama, loop mencari angka 3. Begitu 3 ditemukan, break menghentikan loop, sehingga else dilewati dan Tidak ketemu tidak tercetak.',
+        'Pada contoh kedua, continue melewati angka ganjil sehingga hanya 2, 4, 6 yang tercetak. Loop-nya selesai penuh tanpa break, jadi else jalan dan pesan penutupnya muncul.',
+      ],
+      trace: [
+        {
+          line: 'angka = 1, 2',
+          detail: 'Bukan 3, jadi blok if dilewati; tidak ada yang dicetak.',
+        },
+        {
+          line: 'angka = 3',
+          detail: 'Cocok: Ketemu: 3 tercetak, lalu break menghentikan loop.',
+        },
+        {
+          line: 'else milik for',
+          detail:
+            'Karena loop dihentikan break, else tidak dijalankan. Di layar hanya ada satu baris.',
+        },
+        {
+          line: 'contoh continue: 1 → 3 → 5',
+          detail:
+            'Angka ganjil kena continue, jadi sisa blok dilewati dan angka itu tidak dicetak.',
+        },
+        {
+          line: 'angka = 2, 4, 6',
+          detail:
+            'Angka genap tidak kena continue sehingga tercetak; setelah loop habis, else mencetak pesan penutup.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Tampilkan angka genap saja',
@@ -303,6 +394,34 @@ const content: Record<string, LessonContent> = {
         output: '***\n***\n***',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'Loop boleh ditaruh di dalam loop. Untuk setiap satu putaran loop luar, loop dalam dijalankan penuh dari awal sampai akhir. Di contoh ini 3 putaran luar dikali 3 putaran dalam menghasilkan 9 kali pencetakan bintang.',
+        'end="" menahan baris baru, sehingga bintang-bintang menempel dalam satu baris. Setelah loop dalam selesai, print() tanpa isi memindahkan kursor ke baris berikutnya.',
+        'Indentasi menentukan milik siapa. print("*") yang digeser 8 spasi milik loop dalam dan ikut diulang; print() yang digeser 4 spasi milik loop luar dan hanya dijalankan sekali di akhir tiap baris.',
+        'Loop bersarang menggandakan pekerjaan, bukan menambah. Loop 100 putaran di dalam loop 100 putaran berarti 10.000 kali kerja, dan inilah yang biasanya membuat program jadi lambat.',
+      ],
+      trace: [
+        {
+          line: 'baris = 0',
+          detail: 'Loop luar mulai. Satu putaran berarti satu baris baru.',
+        },
+        {
+          line: 'kolom = 0, 1, 2',
+          detail: 'Loop dalam mencetak tiga bintang tanpa pindah baris: ***.',
+        },
+        {
+          line: 'print()',
+          detail:
+            'Dipanggil setelah loop dalam selesai, memindahkan kursor ke baris kedua.',
+        },
+        {
+          line: 'baris = 1, lalu 2',
+          detail:
+            'Langkah yang sama diulang, totalnya tiga baris berisi tiga bintang.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Segitiga bintang',

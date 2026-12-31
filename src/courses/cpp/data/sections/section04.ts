@@ -68,6 +68,37 @@ const content: Record<string, LessonContent> = {
         output: '1\n2\n3\n4\n5\nHalo\nHalo\nHalo',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'for dipakai kalau jumlah pengulangannya sudah diketahui, misalnya "cetak angka 1 sampai 5". Semua yang dibutuhkan ada dalam satu baris: nilai awal, syarat lanjut, dan perubahan tiap putaran.',
+        'Urutan jalannya selalu sama. Pertama int i = 1 dijalankan sekali. Lalu syarat i <= 5 dicek: kalau benar, isi blok dijalankan, lalu i++ menaikkan i, lalu syarat dicek lagi. Begitu syaratnya salah, loop berhenti dan program lanjut ke baris setelah kurung tutup.',
+        'Karena itu perhatikan tanda pembandingnya. i <= 5 berhenti setelah i = 5 dicetak (lima putaran), sedangkan i < 5 berhenti sebelum 5 (empat putaran). Beda satu karakter, beda satu baris keluaran.',
+        'Loop kedua pada contoh mulai dari 0 karena kebiasaan penting di C++: indeks array dan penghitung biasanya mulai dari 0. Dengan i < 3, nilainya 0, 1, 2 sehingga Halo tercetak tiga kali.',
+      ],
+      trace: [
+        {
+          line: 'int i = 1',
+          detail: 'Dijalankan sekali di awal; sekarang i berisi 1.',
+        },
+        {
+          line: 'i <= 5 → benar',
+          detail: 'Isi blok jalan: 1 tercetak, lalu i++ membuat i = 2.',
+        },
+        {
+          line: 'i = 3 → 4 → 5',
+          detail: 'Pola yang sama berulang; 3, 4, 5 tercetak satu per baris.',
+        },
+        {
+          line: 'i = 6, syarat salah',
+          detail:
+            '6 <= 5 salah, jadi blok dilewati dan loop selesai. Total 5 baris angka.',
+        },
+        {
+          line: 'for (int i = 0; i < 3; i++)',
+          detail: 'Nilai i: 0, 1, 2. Tiga putaran, jadi Halo tampil 3 baris.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Hitung mundur lalu meledak',
@@ -163,6 +194,35 @@ const content: Record<string, LessonContent> = {
         output: '1\n2\n3\nSekali',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'while dipakai kalau jumlah pengulangannya belum pasti, dan bergantung pada kondisi yang berubah. Bedanya dengan for: tidak ada nilai awal dan kenaikan yang otomatis; kamu menyiapkannya sendiri di sekitar blok.',
+        'Syarat dicek sebelum blok dijalankan. Kalau syaratnya sudah salah sejak awal, blok while tidak pernah jalan sama sekali, sehingga hitung di dalamnya tidak pernah naik dan loop tidak berhenti.',
+        'do-while membalik urutannya: blok dijalankan dulu, syarat dicek di akhir. Artinya isi blok pasti jalan minimal satu kali, walaupun syaratnya sudah salah. Cocok untuk menu yang harus tampil dulu sebelum pengguna memilih keluar.',
+        'Penulisan do-while wajib diakhiri titik koma setelah while (syarat);. Titik koma ini sering terlupa karena bentuk while biasa tidak memakainya, dan akibatnya compiler mengeluh dengan pesan yang membingungkan.',
+      ],
+      trace: [
+        {
+          line: 'hitung = 1',
+          detail:
+            'Nilai awal disiapkan sebelum while, karena while tidak membuatnya sendiri.',
+        },
+        {
+          line: 'while (hitung <= 3)',
+          detail: '1 <= 3 benar → cetak 1, lalu hitung++ jadi 2.',
+        },
+        {
+          line: 'hitung = 4',
+          detail:
+            '4 <= 3 salah, jadi blok while berhenti. hitung tetap 4 saat keluar dari loop.',
+        },
+        {
+          line: 'do { ... } while (hitung < 3);',
+          detail:
+            'Blok dijalankan dulu, jadi Sekali tercetak meskipun 4 < 3 salah.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Tebak angka dengan while',
@@ -254,6 +314,32 @@ const content: Record<string, LessonContent> = {
         output: '1\n2\n1\n2\n4\n5',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'Kadang pengulangan tidak perlu diselesaikan penuh. break menghentikan loop saat itu juga, sedangkan continue melompati sisa blok pada putaran ini lalu lanjut ke putaran berikutnya.',
+        'Perbedaan itu terlihat jelas kalau dibandingkan. Dengan break, angka setelah titik berhenti tidak akan pernah tercetak. Dengan continue, hanya angka itu yang dilewati; angka sesudahnya tetap diproses.',
+        'Di dalam for, continue langsung menuju i++. Di dalam while, continue melompat ke pengecekan syarat tanpa menaikkan penghitung, sehingga kalau tidak hati-hati loop bisa berputar selamanya.',
+        'break hanya menghentikan loop terdekat. Kalau ada loop di dalam loop, break di loop dalam tidak menyentuh loop luar, jadi loop luar tetap berjalan seperti biasa.',
+      ],
+      trace: [
+        { line: 'i = 1 → if (i == 3) tidak cocok', detail: '1 dicetak.' },
+        { line: 'i = 2 → dicetak', detail: 'Putaran kedua selesai normal.' },
+        {
+          line: 'i = 3 → break',
+          detail:
+            'break menghentikan seluruh loop, jadi 3, 4, dan 5 tidak pernah dicetak.',
+        },
+        {
+          line: 'loop kedua: i = 3 → continue',
+          detail:
+            'Sisa blok (cout) dilewati, jadi 3 tidak tercetak; i++ tetap jalan sehingga loop lanjut ke 4.',
+        },
+        {
+          line: 'i = 4, 5',
+          detail: 'Dua angka terakhir dicetak, sehingga hasilnya 1 2 4 5.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Cetak angka ganjil saja',
@@ -341,6 +427,35 @@ const content: Record<string, LessonContent> = {
         output: '****\n****\n****',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'Loop bersarang berarti loop di dalam loop. Yang di luar mengatur baris, yang di dalam mengatur isi tiap baris. Untuk setiap satu putaran loop luar, loop dalam dijalankan penuh dari awal sampai akhir.',
+        'Hitungannya berlipat, bukan bertambah: 3 putaran luar dikali 4 putaran dalam menghasilkan 12 kali pencetakan bintang. Ini alasan loop bersarang cepat membebani komputer kalau jumlahnya besar.',
+        'Pindah baris (std::cout << "\\n";) harus ditaruh setelah loop dalam selesai, tapi masih di dalam loop luar. Kalau ditaruh di dalam loop dalam, setiap bintang akan berada di barisnya sendiri.',
+        'Pakai nama variabel berbeda untuk tiap loop, misalnya baris dan kolom. Memakai i di keduanya membuat loop dalam mengubah penghitung loop luar dan hasilnya jadi tidak sesuai harapan.',
+      ],
+      trace: [
+        {
+          line: 'baris = 1',
+          detail:
+            'Loop luar mulai. i baris bernilai 1, artinya kita mengerjakan baris pertama.',
+        },
+        {
+          line: 'kolom = 1..4',
+          detail: 'Loop dalam mencetak empat bintang tanpa pindah baris: ****.',
+        },
+        {
+          line: 'std::cout << "\\n";',
+          detail:
+            'Setelah loop dalam selesai, kursor pindah ke baris berikutnya.',
+        },
+        {
+          line: 'baris = 2, lalu 3',
+          detail:
+            'Langkah yang sama diulang, menghasilkan tiga baris berisi empat bintang.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Segitiga bintang',

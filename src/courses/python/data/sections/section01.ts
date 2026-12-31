@@ -36,6 +36,31 @@ const content: Record<string, LessonContent> = {
         output: 'Halo dari Python',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'Python adalah bahasa yang ditulis dengan kata-kata pendek dan mudah dibaca. Bedanya dengan C++: tidak ada langkah compile terpisah. File .py langsung dibaca dan dijalankan oleh program bernama interpreter, yang dijalankan lewat perintah python3.',
+        'Interpreter bekerja baris demi baris dari atas ke bawah. Baris pertama dijalankan, hasilnya muncul, lalu baris kedua, dan seterusnya. Kalau baris kelima bermasalah, baris satu sampai empat sudah sempat berjalan sebelum program berhenti.',
+        'Karena tidak diterjemahkan lebih dulu, beberapa jenis kesalahan baru ketahuan saat baris itu dieksekusi, bukan sebelum program dimulai. Membagi angka dengan nol adalah contohnya: program berjalan normal sampai baris pembagian itu.',
+        'Siklus belajarnya jadi pendek: simpan file, jalankan python3 nama_file.py, lihat hasilnya. Konsekuensi lainnya, Python umumnya lebih lambat daripada C++ karena setiap baris ditafsirkan saat itu juga, bukan sudah jadi instruksi mesin.',
+      ],
+      trace: [
+        {
+          line: 'python3 halo.py',
+          detail:
+            'Interpreter membuka halo.py lalu mulai membaca dari baris paling atas.',
+        },
+        {
+          line: '# file: halo.py',
+          detail:
+            'Baris berawalan # adalah komentar, jadi dilewati tanpa dijalankan.',
+        },
+        {
+          line: 'print("Halo dari Python")',
+          detail:
+            'Baris ini dieksekusi: teks dalam kurung dikirim ke layar. Karena tidak ada baris lagi di bawahnya, program selesai.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Jalankan file Python pertamamu',
@@ -95,6 +120,31 @@ const content: Record<string, LessonContent> = {
         output: 'Selamat datang\nSaya sedang belajar Python\nKutip tunggal juga bisa',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'print() adalah perintah untuk menulis ke layar. Apa pun yang ada di dalam kurung dicetak, lalu Python menambahkan pindah baris di ujungnya secara otomatis, tanpa kamu menulis apa pun.',
+        'Teks harus dibungkus tanda kutip, dan kutip ganda maupun kutip tunggal sama-sama sah. Isi kurung tanpa kutip dianggap nama variabel, bukan teks; kalau nama itu belum pernah dibuat, muncul NameError.',
+        'Karena setiap print() sudah menambahkan pindah baris sendiri, tiga print() berturut-turut menghasilkan tiga baris. Untuk menyambung potongan teks dalam satu baris, tulis semuanya dalam satu print() dengan pemisah koma.',
+        'print() juga bisa mencetak angka, misalnya print(80) menampilkan 80 tanpa tanda kutip. Bedanya, teks dicetak apa adanya, sedangkan angka dicetak sebagai angka supaya bisa dihitung di tempat lain.',
+      ],
+      trace: [
+        {
+          line: 'print("Selamat datang")',
+          detail:
+            'Teks di dalam kurung dicetak, lalu kursor pindah ke baris berikutnya.',
+        },
+        {
+          line: 'print("Saya sedang belajar Python")',
+          detail:
+            'Karena sudah di baris baru, kalimat kedua muncul di bawah kalimat pertama, bukan menyambung.',
+        },
+        {
+          line: 'print(\'Kutip tunggal juga bisa\')',
+          detail:
+            'Kutip tunggal diperlakukan sama seperti kutip ganda; tanda kutipnya tidak ikut tercetak.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Kartu nama tiga baris',
@@ -154,6 +204,31 @@ const content: Record<string, LessonContent> = {
         output: 'Halo\nUmur: 17',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'Tanda # membuat sisa baris menjadi komentar. Interpreter membacanya lalu melewatinya tanpa menjalankan apa pun, jadi komentar tidak pernah menghasilkan keluaran.',
+        'Komentar bisa berdiri sendiri satu baris penuh, atau ditaruh di ujung baris perintah. Kalau di ujung, perintah di kirinya tetap jalan dan hanya bagian setelah # yang diabaikan.',
+        'Python tidak punya komentar blok seperti /* */ di C++. Untuk banyak baris, tulis # di setiap barisnya. Ini alasan file Python sering terlihat penuh baris berawalan # di bagian atas.',
+        'Komentar tidak memperlambat program dan tidak mengubah hasil. Gunanya untuk menjelaskan alasan, misalnya kenapa angka 0.10 dipakai sebagai diskon, bukan mengulang kalimat yang sudah jelas dari kodenya.',
+      ],
+      trace: [
+        {
+          line: '# Program kartu nama',
+          detail:
+            'Satu baris penuh berstatus komentar; tidak ada yang dicetak ke layar.',
+        },
+        {
+          line: 'print("Halo")',
+          detail:
+            'Baris perintah dijalankan seperti biasa, jadi Halo muncul di layar.',
+        },
+        {
+          line: 'print("Umur: 17")  # catatan di ujung',
+          detail:
+            'Bagian print("Umur: 17") tetap jalan; hanya tulisan setelah # yang dibuang.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Beri catatan pada program sendiri',
@@ -224,6 +299,36 @@ const content: Record<string, LessonContent> = {
         output: 'Lulus\nSelesai',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'Python memakai spasi di awal baris untuk tahu baris mana yang masuk ke blok perintah. Spasi di sini bukan hiasan: ia bagian dari aturan bahasa, dan jumlahnya harus konsisten.',
+        'Baris pembuka seperti if 80 >= 70: selalu diakhiri titik dua. Semua baris yang digeser 4 spasi setelahnya dianggap isi blok itu. Baris yang kembali rata kiri menandakan bloknya sudah selesai, jadi baris itu dijalankan setelah blok, bukan bagian darinya.',
+        'Kalau spasinya tidak sesuai, Python berhenti sebelum menjalankan apa pun dan menampilkan IndentationError dengan nomor barisnya. Kalau aturan tulis yang lain dilanggar, misalnya titik dua di akhir if hilang, namanya SyntaxError.',
+        'Pesan error bukan hukuman, tapi petunjuk. Baris terakhir pesan berisi nama error dan nomor baris yang harus kamu lihat, jadi bacanya dari bawah ke atas, bukan dari atas.',
+      ],
+      trace: [
+        {
+          line: 'if 80 >= 70:',
+          detail:
+            'Python mengecek 80 >= 70. Hasilnya benar, jadi blok di bawahnya akan dijalankan.',
+        },
+        {
+          line: '    print("Lulus")',
+          detail:
+            'Empat spasi di depan menandakan baris ini isi blok if. Karena kondisinya benar, Lulus tercetak.',
+        },
+        {
+          line: 'print("Selesai")',
+          detail:
+            'Kembali rata kiri, jadi baris ini di luar blok: selalu dijalankan setelah blok selesai.',
+        },
+        {
+          line: 'hapus 4 spasi di baris print("Lulus")',
+          detail:
+            'Python mendapati spasi yang tidak sesuai aturan lalu berhenti dengan IndentationError sebelum sempat mencetak apa pun.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Rusak lalu perbaiki indentasi',

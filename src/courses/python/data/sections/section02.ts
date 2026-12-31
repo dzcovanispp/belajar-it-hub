@@ -56,6 +56,34 @@ const content: Record<string, LessonContent> = {
         output: 'Budi\n18\nUmur: 18',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'Variabel adalah nama yang dipasangkan ke sebuah nilai. Saat kamu menulis nama = "Budi", Python menyimpan teks Budi dan mengingatnya dengan nama nama. Setiap kali nama dipakai lagi, Python mengambil isi yang tersimpan tadi.',
+        'Tanda = berarti "pasangkan nama ini dengan nilai di sebelah kanan", dihitung dari kanan ke kiri. Nama boleh dipakai ulang tanpa deklarasi seperti di C++: cukup tulis umur = 17, Python langsung tahu itu angka karena bentuk nilainya.',
+        'Kalau nama yang sama dipasangkan lagi, nilai lama ditinggalkan dan diganti nilai baru. Baris umur = 18 membuat nama umur menunjuk ke 18; angka 17 tidak lagi bisa diambil lewat nama itu.',
+        'Python menganjurkan nama variabel ditulis huruf kecil dengan garis bawah antar kata (snake_case), misalnya nama_lengkap, bukan namaLengkap. Nama juga tidak boleh berisi spasi atau diawali angka, dan huruf besar-kecil dibedakan.',
+      ],
+      trace: [
+        {
+          line: 'nama = "Budi"',
+          detail: 'Nama nama dipasangkan dengan teks Budi.',
+        },
+        {
+          line: 'umur = 17',
+          detail:
+            'Nama baru umur dipasangkan dengan angka 17. Python mengenali tipenya sebagai int dari bentuk nilainya.',
+        },
+        {
+          line: 'umur = 18',
+          detail:
+            'Nama umur dipindah ke nilai 18; angka 17 tidak lagi punya nama yang menunjuk ke sana.',
+        },
+        {
+          line: 'print(nama) lalu print(umur)',
+          detail: 'Yang dicetak isinya, bukan namanya: Budi lalu 18.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Kartu data diri',
@@ -135,6 +163,36 @@ const content: Record<string, LessonContent> = {
         output: '17 165.5 Budi True None',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'Setiap nilai di Python punya tipe, dan tipenya ditentukan oleh bentuk nilai itu, bukan oleh tulisan nama variabelnya. Angka tanpa titik bertipe int, angka bertitik float, teks berkutip str, sedangkan True dan False bertipe bool.',
+        'Tipe menentukan operasi apa yang boleh dilakukan. Angka bisa ditambah, teks bisa disambung, tapi mencampur keduanya dengan + langsung menghasilkan TypeError. Karena itu penting tahu tipe data sejak awal.',
+        'True dan False harus diawali huruf besar. Menulis true dengan huruf kecil membuat Python mengira itu nama variabel yang belum pernah dibuat, lalu muncul NameError.',
+        'None adalah nilai khusus yang artinya "belum ada isi". Ini berbeda dari 0 dan dari teks kosong "": None menandakan data memang belum diisi, dan saat dicetak muncul sebagai kata None.',
+      ],
+      trace: [
+        { line: 'umur = 17', detail: 'Tanpa titik, jadi int.' },
+        {
+          line: 'tinggi = 165.5',
+          detail:
+            'Ada titik desimal, jadi float. Titik adalah pemisah desimal, bukan koma.',
+        },
+        {
+          line: 'nama = "Budi"',
+          detail:
+            'Dibungkus tanda kutip, jadi str meskipun isinya bisa saja berupa angka.',
+        },
+        {
+          line: 'lulus = True',
+          detail: 'bool dengan huruf awal besar; hanya boleh True atau False.',
+        },
+        {
+          line: 'print(umur, tinggi, nama, lulus, catatan)',
+          detail:
+            'Semua dicetak dalam satu baris dipisah spasi: 17 165.5 Budi True None.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Profil satu benda',
@@ -210,6 +268,35 @@ const content: Record<string, LessonContent> = {
         output: "18\nUmur saya 17\n<class 'int'>\n2.5",
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'Python tidak mengubah tipe data sendiri saat kamu membutuhkannya. Kalau isinya teks "17" lalu mau dihitung, teks itu harus diubah dulu menjadi angka dengan int().',
+        'int() membaca teks lalu mengembalikan angka bulat, float() untuk angka desimal, dan str() untuk arah sebaliknya: angka menjadi teks supaya bisa disambung ke kalimat dengan +.',
+        'Fungsinya mengembalikan nilai baru, bukan mengubah variabel aslinya. Baris umur = int(umur_teks) menyimpan hasilnya ke nama umur; umur_teks tetap berisi teks "17" seperti sebelumnya.',
+        'Kalau isinya bukan angka yang sah, misalnya int("lima"), Python berhenti dengan ValueError. Untuk memastikan tipe sebuah nilai sebelum diolah, pakai type(); hasilnya menampilkan keterangan seperti <class \'int\'>.',
+      ],
+      trace: [
+        {
+          line: 'umur_teks = "17"',
+          detail:
+            'Masih teks karena ada tanda kutipnya. Menambah 1 ke nilai ini akan menghasilkan TypeError.',
+        },
+        {
+          line: 'umur = int(umur_teks)',
+          detail:
+            'int() membaca isi teks lalu mengembalikan angka 17 yang bertipe int.',
+        },
+        {
+          line: 'print(umur + 1)',
+          detail: 'Sekarang bisa dihitung: 17 + 1 = 18.',
+        },
+        {
+          line: 'print("Umur saya " + str(umur))',
+          detail:
+            'str() mengubah angka 17 menjadi teks supaya bisa disambung ke kalimat; hasilnya Umur saya 17.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Ubah teks jadi angka lalu hitung',
@@ -278,6 +365,34 @@ const content: Record<string, LessonContent> = {
           'Nama kamu: Budi\nUmur kamu: 17\nHalo, Budi!\nUmur kamu tahun depan: 18',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'input() menampilkan pertanyaan ke layar lalu menunggu pengguna mengetik dan menekan Enter. Ketikan itu dikembalikan sebagai hasil, dan biasanya langsung disimpan ke variabel.',
+        'Yang penting: input() selalu mengembalikan teks, walaupun yang diketik hanya angka. Ketikan 17 menjadi teks "17", sehingga penjumlahan seperti umur + 1 gagal dengan TypeError.',
+        'Karena itu untuk data angka dipakai int(input(...)) atau float(input(...)). Yang terjadi: input() mengambil ketikan sebagai teks, lalu int() mengubahnya menjadi angka sebelum disimpan.',
+        'Kalau pengguna mengetik sesuatu yang bukan angka pada int(input(...)), muncul ValueError dan program berhenti. Untuk latihan ini itu wajar; nanti di bagian penanganan error kamu belajar cara membuatnya tidak berhenti.',
+      ],
+      trace: [
+        {
+          line: 'nama = input("Nama kamu: ")',
+          detail:
+            'Pertanyaan tampil, kursor menunggu. Setelah pengguna mengetik Budi lalu Enter, nama berisi teks Budi.',
+        },
+        {
+          line: 'umur = int(input("Umur kamu: "))',
+          detail:
+            'Ketikan 17 masuk sebagai teks, lalu int() mengubahnya jadi angka sebelum disimpan ke umur.',
+        },
+        {
+          line: 'umur_besok = umur + 1',
+          detail: 'Karena umur sudah angka, penjumlahan berjalan: hasilnya 18.',
+        },
+        {
+          line: 'print("Halo, " + nama + "!")',
+          detail: 'Teks disambung dengan teks; hasilnya Halo, Budi!',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Tanya nama lalu sapa',
@@ -358,6 +473,33 @@ const content: Record<string, LessonContent> = {
           'Tambah: 9\nBagi: 3.5\nBagi bulat: 3\nSisa: 1\nPangkat: 49',
       },
     ],
+    walkthrough: {
+      paragraphs: [
+        'Python punya empat operator hitung dasar seperti kalkulator, ditambah dua yang jarang ada di kalkulator: // untuk pembagian bulat dan % untuk sisa bagi, serta ** untuk pangkat.',
+        'Pembagian dengan / selalu menghasilkan angka desimal, meskipun kedua angkanya bulat. 7 / 2 hasilnya 3.5, bukan 3. Kalau yang diinginkan hasil bulat, pakai // yang membuang bagian desimalnya menjadi 3.',
+        'Sisa bagi % menjawab pertanyaan "berapa sisanya setelah dibagi". 7 % 2 = 1 karena 7 berisi tiga kali 2 (6) dan sisa 1. Ini dipakai untuk hal seperti membagi uang ke pecahan atau mengecek bilangan ganjil-genap.',
+        'Dua jebakan yang sering muncul: membagi dengan nol membuat program berhenti dengan ZeroDivisionError, dan lupa bahwa / di Python tidak membuang koma seperti di C++. Kalau hasilnya harus bulat, tulis //.',
+      ],
+      trace: [
+        { line: 'a = 7 ; b = 2', detail: 'Dua angka bulat siap dihitung.' },
+        {
+          line: 'a / b  →  7 / 2',
+          detail: 'Bagi biasa selalu desimal: hasilnya 3.5.',
+        },
+        {
+          line: 'a // b  →  7 // 2',
+          detail: 'Bagi bulat membuang bagian desimal: hasilnya 3.',
+        },
+        {
+          line: 'a % b  →  7 % 2',
+          detail: 'Sisa pembagian: 7 = 3 × 2 + 1, jadi hasilnya 1.',
+        },
+        {
+          line: 'a ** b  →  7 ** 2',
+          detail: 'Pangkat: 7 dikali dirinya sendiri 2 kali, hasilnya 49.',
+        },
+      ],
+    },
     practice: [
       {
         title: 'Hitung uang kembalian',

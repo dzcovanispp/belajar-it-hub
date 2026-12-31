@@ -22,6 +22,22 @@ export interface CodeExample {
   output?: string
 }
 
+/** One step of a number-by-number trace of the example code. */
+export interface TraceStep {
+  /** Line or moment being followed, e.g. `baris 5: total = total + x`. */
+  line: string
+  /** What changes at that step, naming the real values. */
+  detail: string
+}
+
+/** Long-form explanation: paragraphs a beginner can read top to bottom. */
+export interface Walkthrough {
+  /** 3–5 paragraphs of plain Indonesian; the first one restates the idea slowly. */
+  paragraphs: string[]
+  /** Optional worked trace with concrete values, one row per step. */
+  trace?: TraceStep[]
+}
+
 /** Hands-on task, done in the learner's own editor. */
 export interface PracticeTask {
   title: string
@@ -45,6 +61,8 @@ export interface LessonContent {
   parts?: CodePart[]
   /** Complete code examples (at least one). */
   examples?: CodeExample[]
+  /** Long-form explanation with a worked trace, 3–5 paragraphs. */
+  walkthrough?: Walkthrough
   practice?: PracticeTask[]
   /** Common pitfalls, max 3 bullets. */
   cautions?: string[]

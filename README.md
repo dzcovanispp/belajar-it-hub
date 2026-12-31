@@ -63,6 +63,29 @@ rule per address, anything unlisted falls through to `404.html` with a real 404
 status. Adding a lesson means running `npm run vercel:sync` and committing
 `vercel.json`; `npm run build` and `npm run verify` fail if you forget.
 
+## Lesson pages
+
+Every lesson renders the same six blocks, in this order: `Intinya Apa?` (a
+two-sentence summary), `Ini untuk apa?` (what each piece of the example does),
+`Contoh Kode` (click a line to see its note), `Cara Kerjanya` (the long
+explanation: 3–5 paragraphs plus a step-by-step trace with real values),
+`Hati-hati!` (common mistakes) and `Tugas Praktik` (work done in the reader's own
+editor).
+
+`Cara Kerjanya` is what a beginner reads when the summary is not enough, so the
+lesson data has a `walkthrough` field next to `summary`/`parts`/`examples`:
+
+```ts
+walkthrough: {
+  paragraphs: ['...', '...', '...'],        // 3-5 plain-Indonesian paragraphs
+  trace: [{ line: 'a / b  →  7 / 2', detail: 'hasilnya 3, koma dibuang' }],
+}
+```
+
+`npm run verify` fails when a lesson has fewer than 3 or more than 5
+paragraphs, or a trace row without `line`/`detail`, so the depth cannot quietly
+shrink back to a couple of sentences.
+
 ## Project layout
 
 ```

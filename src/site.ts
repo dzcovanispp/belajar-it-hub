@@ -7,7 +7,7 @@ export const SITE_URL = 'https://belajar-hub.vercel.app'
 export const PORTAL_META = {
   title: 'Belajar IT — Portal belajar teknologi dari nol',
   description:
-    'Portal belajar IT dari nol: materi C++ dan Python yang ringkas, contoh kode siap salin, dan tugas praktik untuk dikerjakan sendiri.',
+    'Portal belajar IT dari nol: penjelasan bertahap C++ dan Python, contoh kode siap salin, dan tugas praktik untuk dikerjakan sendiri.',
   path: '/',
 } as const
 

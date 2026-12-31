@@ -26,7 +26,7 @@ export default function HeroSection({
             className="fade-up mt-3 text-[15px] text-muted sm:text-base"
             style={{ animationDelay: '70ms' }}
           >
-            Pilih materi, baca singkat, langsung latihan.
+            Pilih materi, baca penjelasannya, lalu langsung latihan.
           </p>
 
           <div
