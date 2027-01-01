@@ -4,24 +4,30 @@ import type { LessonContent, SectionModule } from '../../../types'
 const content: Record<string, LessonContent> = {
   '2.1': {
     summary:
-      'Variabel adalah nama untuk menyimpan data di dalam program. Isinya bisa dibaca dan diganti kapan saja.',
+      'Variabel adalah kotak berlabel untuk menyimpan data di dalam program. Isinya bisa dibaca dan diganti kapan saja.',
     keywords: ['variabel', 'variable', 'snake_case', 'assignment'],
     parts: [
       {
         part: 'nama = "Budi"',
-        role: 'Membuat variabel bernama nama lalu mengisinya teks Budi.',
+        role: 'Membuat variabel bernama nama lalu mengisinya teks Budi. Seperti menyiapkan kotak berlabel dan langsung mengisinya.',
       },
       {
         part: 'umur = 17',
-        role: 'Variabel tidak perlu ditulis tipenya; Python tahu isinya angka.',
+        role: 'Variabel tidak perlu ditulis tipenya karena Python menebak dari isinya. Kotaknya menyesuaikan sendiri dengan isi yang masuk.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Nama variabel ditulis huruf kecil dengan garis bawah, bukan spasi.',
+          },
+        ],
       },
       {
         part: 'umur = 18',
-        role: 'Mengganti isi variabel; isi lama langsung tertimpa.',
+        role: 'Mengganti isi variabel, isi lama langsung tertimpa. Isi lama tidak tersimpan lagi.',
       },
       {
         part: 'snake_case',
-        role: 'Kebiasaan penulisan nama variabel: huruf kecil semua, kata dipisah garis bawah, misal nama_lengkap.',
+        role: 'Kebiasaan penulisan nama variabel: huruf kecil semua dan kata dipisah garis bawah, misalnya nama_lengkap. Tujuannya supaya nama mudah dibaca.',
       },
     ],
     examples: [
@@ -79,28 +85,40 @@ const content: Record<string, LessonContent> = {
 
   '2.2': {
     summary:
-      'Setiap isi variabel punya tipe data, yaitu jenis datanya. Python membedakan angka bulat, angka desimal, teks, benar/salah, dan nilai kosong.',
+      'Setiap isi variabel punya tipe data, yaitu jenis datanya. Python punya angka bulat, angka desimal, teks, benar/salah, dan nilai kosong.',
     keywords: ['tipe data', 'int', 'float', 'str', 'bool', 'none'],
     parts: [
       {
         part: 'int',
-        role: 'Angka bulat, misal 17 atau -5; ditulis tanpa titik.',
+        role: 'Angka bulat seperti 17 atau -5, ditulis tanpa titik. Jenis kotak untuk bilangan utuh.',
       },
       {
         part: 'float',
-        role: 'Angka desimal, misal 165.5; pakai titik, bukan koma.',
+        role: 'Angka desimal seperti 165.5, memakai titik bukan koma. Seperti kotak untuk angka pecahan.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Pakai titik (1.5), bukan koma (1,5).',
+          },
+        ],
       },
       {
         part: 'str',
-        role: 'Teks; isinya ditulis di antara tanda kutip.',
+        role: 'Teks, isinya ditulis di antara tanda kutip. Seperti kotak untuk tulisan.',
       },
       {
         part: 'bool',
-        role: 'Hanya dua nilai: True (benar) atau False (salah); huruf awalnya besar.',
+        role: 'Hanya dua nilai: True atau False, huruf awalnya besar. Mirip saklar lampu, nyala atau mati.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'True dan False huruf awalnya besar, true bikin NameError.',
+          },
+        ],
       },
       {
         part: 'None',
-        role: 'Penanda belum ada isi; dipakai kalau nilainya belum diketahui.',
+        role: 'Penanda belum ada isi, dipakai kalau nilainya belum diketahui. Seperti kotak kosong yang sudah disiapkan.',
       },
     ],
     examples: [
@@ -158,24 +176,36 @@ const content: Record<string, LessonContent> = {
 
   '2.3': {
     summary:
-      'Data bisa diubah dari satu tipe ke tipe lain. Untuk itu ada int(), float(), dan str(), sedangkan type() dipakai untuk melihat tipe sebuah data.',
+      'Data bisa diubah dari satu tipe ke tipe lain memakai int(), float(), atau str(). Tipe hasilnya bisa dicek dengan type().',
     keywords: ['int()', 'float()', 'str()', 'type()', 'konversi', 'ubah tipe'],
     parts: [
       {
         part: 'int("17")',
-        role: 'Mengubah teks angka jadi angka bulat supaya bisa dihitung.',
+        role: 'Mengubah teks angka jadi angka bulat supaya bisa dihitung. Seperti mengubah tulisan harga di label jadi angka yang bisa dijumlah.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Isinya harus angka, karena int("lima") bikin ValueError.',
+          },
+        ],
       },
       {
         part: 'float("2.5")',
-        role: 'Mengubah teks angka desimal jadi float.',
+        role: 'Mengubah teks angka desimal jadi float. Hasilnya angka pecahan yang siap dihitung.',
       },
       {
         part: 'str(17)',
-        role: 'Mengubah angka jadi teks supaya bisa disambung dengan kalimat.',
+        role: 'Mengubah angka jadi teks supaya bisa disambung dengan kalimat. Seperti menempel angka ke kalimat sebagai tulisan.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Wajib dipakai sebelum menyambung angka dengan teks memakai +.',
+          },
+        ],
       },
       {
         part: 'type(umur)',
-        role: 'Menampilkan tipe sebuah data, misal <class \'int\'>.',
+        role: 'Menampilkan tipe sebuah data, misalnya <class \'int\'>. Berguna saat hasil hitungan terasa aneh.',
       },
     ],
     examples: [
@@ -233,20 +263,26 @@ const content: Record<string, LessonContent> = {
 
   '2.4': {
     summary:
-      'Perintah input() menunggu pengguna mengetik lalu mengambil ketikannya sebagai teks. Ketikan itu disimpan dulu ke variabel supaya bisa dipakai.',
+      'Perintah input() menunggu pengguna mengetik lalu mengambil ketikannya sebagai teks. Simpan hasilnya ke variabel supaya bisa dipakai lagi.',
     keywords: ['input()', 'input', 'keyboard', 'menerima input'],
     parts: [
       {
         part: 'input("Nama kamu: ")',
-        role: 'Menampilkan pertanyaan lalu menunggu ketikan pengguna.',
+        role: 'Menampilkan pertanyaan lalu menunggu ketikan pengguna. Seperti komputer membuka formulir kecil dan menunggu kamu mengisinya.',
       },
       {
         part: 'nama = input(...)',
-        role: 'Hasil ketikan disimpan ke variabel nama.',
+        role: 'Hasil ketikan disimpan ke variabel nama. Tanpa variabel, ketikannya langsung hilang.',
       },
       {
         part: 'int(input("Umur kamu: "))',
-        role: 'Ketikan selalu berupa teks, jadi dibungkus int() kalau mau dipakai berhitung.',
+        role: 'Ketikan selalu berupa teks, jadi dibungkus int() kalau mau dipakai berhitung. Seperti mengubah tulisan di formulir jadi angka.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Tanpa int(), ketikan angka tetap dianggap teks.',
+          },
+        ],
       },
     ],
     examples: [
@@ -306,19 +342,31 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: '+  -  *  /',
-        role: 'Tambah, kurang, kali, dan bagi biasa; hasil / selalu desimal.',
+        role: 'Tambah, kurang, kali, dan bagi biasa, hasil / selalu desimal. Seperti kalkulator, bedanya pembagian selalu menghasilkan angka pecahan.',
       },
       {
         part: '//',
-        role: 'Bagi bulat: 7 // 2 = 3, koma desimalnya dibuang.',
+        role: 'Bagi bulat: 7 // 2 = 3, koma desimalnya dibuang. Seperti membagi permen utuh, sisanya tidak dihitung.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: '7 / 2 hasilnya 3.5, pakai // kalau mau 3.',
+          },
+        ],
       },
       {
         part: '%',
-        role: 'Sisa bagi: 7 % 2 = 1, sisanya setelah dibagi.',
+        role: 'Sisa bagi: 7 % 2 = 1. Berguna untuk tahu apakah sebuah angka habis dibagi.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Dipakai untuk cek bilangan ganjil atau genap.',
+          },
+        ],
       },
       {
         part: '**',
-        role: 'Pangkat: 7 ** 2 = 49, artinya 7 dikali dirinya 2 kali.',
+        role: 'Pangkat: 7 ** 2 = 49, artinya 7 dikali dirinya 2 kali. Seperti menumpuk 7 sebanyak 2 lapis lalu dikalikan.',
       },
     ],
     examples: [

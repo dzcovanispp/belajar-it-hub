@@ -9,23 +9,29 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'class Kotak { ... };',
-        role: 'Membuat cetakan bernama Kotak; penutupnya wajib pakai titik koma.',
+        role: 'Membuat cetakan bernama Kotak dan penutupnya wajib pakai titik koma. Seperti cetakan kue yang bisa dipakai berkali-kali.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Titik koma setelah } sering terlupa.',
+          },
+        ],
       },
       {
         part: 'public:',
-        role: 'Menandai bagian yang boleh dipakai dari luar class.',
+        role: 'Menandai bagian yang boleh dipakai dari luar class. Seperti pintu depan yang terbuka untuk umum.',
       },
       {
         part: 'int panjang = 4;',
-        role: 'Data milik object; nilainya awal 4 saat object dibuat.',
+        role: 'Data milik object dengan nilai awal 4 saat object dibuat. Seperti isian bawaan pada sebuah formulir.',
       },
       {
         part: 'Kotak k;',
-        role: 'Membuat satu object nyata dari cetakan Kotak.',
+        role: 'Membuat satu object nyata dari cetakan Kotak. Seperti mencetak satu kue dari cetakannya.',
       },
       {
         part: 'k.panjang',
-        role: 'Mengakses data milik object memakai tanda titik.',
+        role: 'Mengakses data milik object memakai tanda titik. Seperti memeriksa satu bagian pada kue yang sudah jadi.',
       },
     ],
     examples: [
@@ -108,15 +114,21 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'int nilai = 80;',
-        role: 'Data milik object; bisa langsung dipakai method di dalam class.',
+        role: 'Data milik object yang bisa langsung dipakai method di dalam class. Seperti isi lemari yang hanya bisa dibuka dari dalam ruangan.',
       },
       {
         part: 'void cetak() { ... }',
-        role: 'Method: fungsi di dalam class yang bisa membaca data miliknya sendiri.',
+        role: 'Method, yaitu fungsi di dalam class yang bisa membaca data miliknya sendiri. Seperti kemampuan yang menempel pada object.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Method ditulis di dalam class, bukan di dalam main.',
+          },
+        ],
       },
       {
         part: 's.cetak();',
-        role: 'Memanggil method milik object s memakai tanda titik.',
+        role: 'Memanggil method milik object s memakai tanda titik. Seperti meminta object melakukan kemampuannya.',
       },
     ],
     examples: [
@@ -199,19 +211,25 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'int saldo = 100; (sebelum public)',
-        role: 'Tanpa penanda, isi class otomatis private; hanya bisa dipakai di dalam class.',
+        role: 'Tanpa penanda, isi class otomatis private dan hanya bisa dipakai di dalam class. Seperti laci pribadi yang tidak bisa dibuka tamu.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Bagian setelah public: tetap public sampai ada penanda lain.',
+          },
+        ],
       },
       {
         part: 'public:',
-        role: 'Bagian di bawahnya boleh dipakai dari luar class, misal di main.',
+        role: 'Bagian di bawahnya boleh dipakai dari luar class, misalnya di main. Seperti pintu depan yang sengaja dibuka.',
       },
       {
         part: 'void tambah(int x)',
-        role: 'Method public; cara resmi mengubah data private dari luar.',
+        role: 'Method public yang jadi cara resmi mengubah data private dari luar. Seperti petugas yang menerima titipan lewat loket.',
       },
       {
         part: 'int lihat()',
-        role: 'Method public; cara resmi membaca data private dari luar.',
+        role: 'Method public yang jadi cara resmi membaca data private dari luar. Seperti melihat isi laci lewat petugas, bukan membukanya sendiri.',
       },
     ],
     examples: [
@@ -302,15 +320,21 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'Siswa(std::string n)',
-        role: 'Constructor: nama sama dengan class, tidak punya tipe kembalian.',
+        role: 'Constructor yang namanya sama dengan class dan tidak punya tipe kembalian. Seperti penyiapan awal saat barang baru keluar dari cetakan.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Jangan menulis tipe kembalian di depan constructor.',
+          },
+        ],
       },
       {
         part: '{ nama = n; }',
-        role: 'Mengisi data milik object dengan nilai yang dikirim saat object dibuat.',
+        role: 'Mengisi data milik object dengan nilai yang dikirim saat object dibuat. Seperti mengisi formulir tepat setelah barang jadi.',
       },
       {
         part: 'Siswa s("Budi");',
-        role: 'Membuat object sekaligus mengirim nilai ke constructor.',
+        role: 'Membuat object sekaligus mengirim nilai ke constructor. Seperti memesan kue dengan tulisan nama langsung saat dipesan.',
       },
     ],
     examples: [

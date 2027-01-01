@@ -9,19 +9,31 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'int umur = 17;',
-        role: 'Variabel biasa; isinya disimpan di satu tempat di memori.',
+        role: 'Variabel biasa yang isinya disimpan di satu tempat di memori. Seperti barang yang ditaruh di satu kotak dengan alamat tetap.',
       },
       {
         part: 'int &alias = umur;',
-        role: 'Nama lain untuk umur; bukan variabel baru, alamatnya sama persis.',
+        role: 'Nama lain untuk umur, bukan variabel baru, dan alamatnya sama persis. Seperti memberi nama panggilan untuk orang yang sama.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Alias harus langsung diisi saat dibuat.',
+          },
+        ],
       },
       {
         part: 'alias = 20;',
-        role: 'Mengubah lewat alias sama dengan mengubah umur; isinya jadi 20.',
+        role: 'Mengubah lewat alias sama dengan mengubah umur, jadi isinya jadi 20. Seperti memanggil orang dengan nama panggilannya, orangnya tetap sama.',
       },
       {
         part: '&umur',
-        role: 'Membaca alamat memori variabel; angkanya beda tiap komputer dan tiap program.',
+        role: 'Membaca alamat memori variabel, dan angkanya beda tiap komputer dan tiap program. Seperti melihat nomor rumah dari sebuah alamat.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Alamatnya tidak perlu dihafal, cukup dipakai lewat &.',
+          },
+        ],
       },
     ],
     examples: [
@@ -96,19 +108,25 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'int *ptr',
-        role: 'Variabel pointer; isinya alamat dari sebuah angka int.',
+        role: 'Variabel pointer yang isinya alamat dari sebuah angka int. Seperti kertas kecil yang bertuliskan alamat rumah.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Pointer harus diisi alamat yang valid sebelum dipakai.',
+          },
+        ],
       },
       {
         part: '&umur',
-        role: 'Mengambil alamat memori umur untuk disimpan ke pointer.',
+        role: 'Mengambil alamat memori umur untuk disimpan ke pointer. Seperti mencatat alamat rumah di kertas tadi.',
       },
       {
         part: '*ptr',
-        role: 'Membuka isi di alamat itu; hasilnya nilai umur sendiri.',
+        role: 'Membuka isi di alamat itu, hasilnya nilai umur sendiri. Seperti mendatangi rumah di alamat itu dan melihat isinya.',
       },
       {
         part: '*ptr = 20;',
-        role: 'Mengubah isi di alamat itu; umur ikut berubah.',
+        role: 'Mengubah isi di alamat itu sehingga umur ikut berubah. Seperti mengganti isi rumah yang alamatnya tercatat.',
       },
     ],
     examples: [
@@ -183,19 +201,25 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'struct Siswa { ... };',
-        role: 'Membuat cetakan paket data; penutupnya wajib pakai titik koma.',
+        role: 'Membuat cetakan paket data dan penutupnya wajib pakai titik koma. Seperti menyiapkan formulir dengan beberapa kolom.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Titik koma setelah } sering terlupa.',
+          },
+        ],
       },
       {
         part: 'std::string nama; int umur;',
-        role: 'Dua bagian di dalam paket; masing-masing punya tipe sendiri.',
+        role: 'Dua bagian di dalam paket dan masing-masing punya tipe sendiri. Seperti kolom nama dan kolom umur di formulir.',
       },
       {
         part: 'Siswa s = {"Budi", 17};',
-        role: 'Membuat satu paket nyata; isinya diisi urut sesuai bagian struct.',
+        role: 'Membuat satu paket nyata yang isinya diisi urut sesuai bagian struct. Seperti mengisi formulir sesuai urutan kolom.',
       },
       {
         part: 's.umur = 18;',
-        role: 'Mengubah satu bagian saja lewat tanda titik.',
+        role: 'Mengubah satu bagian saja lewat tanda titik. Seperti memperbaiki satu kolom di formulir tanpa menulis ulang semuanya.',
       },
     ],
     examples: [
@@ -282,19 +306,25 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'enum Warna { MERAH, KUNING, HIJAU };',
-        role: 'Membuat daftar pilihan tetap; penutupnya juga pakai titik koma.',
+        role: 'Membuat daftar pilihan tetap dan penutupnya juga pakai titik koma. Seperti palet warna yang isinya sudah ditentukan.',
       },
       {
         part: 'Warna w = HIJAU;',
-        role: 'Variabel w hanya boleh diisi salah satu nama dari enum.',
+        role: 'Variabel w hanya boleh diisi salah satu nama dari enum. Seperti memilih satu warna dari palet yang tersedia.',
       },
       {
         part: 'w == HIJAU',
-        role: 'Membandingkan pilihan pakai ==, sama seperti angka biasa.',
+        role: 'Membandingkan pilihan pakai ==, sama seperti angka biasa. Seperti mengecek apakah warna yang dipilih memang hijau.',
       },
       {
         part: 'nomor enum',
-        role: 'Tiap nama punya nomor mulai 0; MERAH = 0, KUNING = 1, HIJAU = 2.',
+        role: 'Tiap nama punya nomor mulai 0, jadi MERAH = 0, KUNING = 1, HIJAU = 2. Seperti nomor urut pada daftar pilihan.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Pakai nama enumnya langsung, jangan bergantung pada nomornya.',
+          },
+        ],
       },
     ],
     examples: [

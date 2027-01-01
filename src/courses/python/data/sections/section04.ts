@@ -4,28 +4,40 @@ import type { LessonContent, SectionModule } from '../../../types'
 const content: Record<string, LessonContent> = {
   '4.1': {
     summary:
-      'for mengulang satu blok perintah untuk setiap nilai yang dihasilkan range(). range(3) memberi angka 0, 1, 2.',
+      'for mengulang satu blok perintah untuk setiap nilai dari range(). Contohnya range(3) memberi angka 0, 1, 2.',
     keywords: ['for', 'range', 'loop', 'perulangan'],
     parts: [
       {
         part: 'for i in range(3):',
-        role: 'Ulangi blok di bawahnya; i berisi angka putaran sekarang.',
+        role: 'Mengulang blok di bawahnya, dan i berisi angka putaran sekarang. Seperti menomori langkah saat menaiki tangga.',
       },
       {
         part: 'range(3)',
-        role: 'Menghasilkan 0, 1, 2; hitungan mulai dari 0 dan berhenti sebelum 3.',
+        role: 'Menghasilkan 0, 1, 2 karena hitungan mulai dari 0 dan berhenti sebelum 3. Seperti deretan loker yang nomornya mulai dari 0.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Angka akhir tidak ikut, jadi range(3) berhenti di 2.',
+          },
+        ],
       },
       {
         part: 'range(1, 4)',
-        role: 'Menghasilkan 1, 2, 3: mulai dari angka pertama, berhenti sebelum angka kedua.',
+        role: 'Menghasilkan 1, 2, 3, mulai dari angka pertama dan berhenti sebelum angka kedua. Seperti membaca halaman 1 sampai 3 saja.',
       },
       {
         part: 'range(0, 10, 2)',
-        role: 'Angka ketiga adalah langkah; ini menghasilkan 0, 2, 4, 6, 8.',
+        role: 'Angka ketiga adalah langkah, jadi yang keluar 0, 2, 4, 6, 8. Seperti melompati dua anak tangga sekali jalan.',
       },
       {
         part: 'range(3, 0, -1)',
-        role: 'Langkah negatif membuat hitungan mundur: 3, 2, 1.',
+        role: 'Langkah negatif membuat hitungan mundur 3, 2, 1. Seperti menghitung mundur sebelum lomba dimulai.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Langkah ditulis -1 kalau mau turun satu per satu.',
+          },
+        ],
       },
     ],
     examples: [
@@ -96,15 +108,21 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'while angka > 0:',
-        role: 'Cek syarat setiap putaran; blok jalan selama hasilnya True.',
+        role: 'Syarat dicek setiap putaran, dan blok jalan selama hasilnya benar. Seperti terus berjalan selama lampu lalu lintas masih hijau.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Pastikan ada baris yang mengubah nilai syarat.',
+          },
+        ],
       },
       {
         part: 'angka = angka - 1',
-        role: 'Mengubah nilai supaya syarat cepat jadi False dan loop berhenti.',
+        role: 'Mengubah nilai supaya syarat cepat jadi salah dan loop berhenti. Seperti menghabiskan stok satu per satu sampai habis.',
       },
       {
         part: 'print("Selesai")',
-        role: 'Tanpa spasi di depan, jadi jalan sekali setelah loop selesai.',
+        role: 'Tanpa spasi di depan, jadi jalan sekali setelah loop selesai. Seperti menutup buku setelah semua halaman dibaca.',
       },
     ],
     examples: [
@@ -163,15 +181,27 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'break',
-        role: 'Menghentikan loop sekarang juga; sisa putaran tidak dijalankan.',
+        role: 'Menghentikan loop sekarang juga, sisa putaran tidak dijalankan. Seperti menekan tombol stop saat lagu masih berputar.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Setelah break, program lanjut ke baris setelah loop.',
+          },
+        ],
       },
       {
         part: 'continue',
-        role: 'Melompati sisa perintah putaran ini, lalu lanjut ke putaran berikutnya.',
+        role: 'Melompati sisa perintah putaran ini lalu lanjut ke putaran berikutnya. Seperti melewati satu soal lalu lanjut ke soal berikutnya.',
       },
       {
         part: 'else (di loop)',
-        role: 'Jalan hanya kalau loop selesai tanpa pernah kena break.',
+        role: 'Jalan hanya kalau loop selesai tanpa pernah kena break. Seperti bonus yang baru keluar kalau semua level tamat.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'else di sini milik loop, bukan milik if.',
+          },
+        ],
       },
     ],
     examples: [
@@ -264,19 +294,25 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'for baris in range(3):',
-        role: 'Loop luar; mengatur berapa baris yang dibuat.',
+        role: 'Loop luar yang mengatur berapa baris dibuat. Seperti mengganti baris saat menulis di buku.',
       },
       {
         part: 'for kolom in range(3):',
-        role: 'Loop dalam; digeser 4 spasi dan mengatur isi tiap baris.',
+        role: 'Loop dalam yang digeser 4 spasi dan mengatur isi tiap baris. Seperti mengisi semua kolom di satu baris sebelum pindah baris.',
       },
       {
         part: 'print("*", end="")',
-        role: 'Cetak bintang tanpa pindah baris karena end berisi teks kosong.',
+        role: 'Mencetak bintang tanpa pindah baris karena end berisi teks kosong. Seperti menulis terus tanpa menekan Enter.',
       },
       {
         part: 'print()',
-        role: 'print() kosong pindah baris; digeser 4 spasi supaya jalan di akhir tiap baris.',
+        role: 'print() kosong pindah baris dan digeser 4 spasi supaya jalan di akhir tiap baris. Seperti menekan Enter setelah satu baris selesai.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Harus sejajar loop dalam, bukan sejajar print bintang.',
+          },
+        ],
       },
     ],
     examples: [

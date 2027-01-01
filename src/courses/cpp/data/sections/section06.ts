@@ -4,24 +4,36 @@ import type { LessonContent, SectionModule } from '../../../types'
 const content: Record<string, LessonContent> = {
   '6.1': {
     summary:
-      'Array menyimpan banyak data bertipe sama dalam satu nama, dan ukurannya tetap. Isinya diakses dengan nomor indeks yang dimulai dari 0.',
+      'Array menyimpan banyak data bertipe sama dalam satu nama, dan ukurannya tetap sejak dibuat. Isinya diakses dengan nomor indeks yang dimulai dari 0.',
     keywords: ['array', 'indeks', 'banyak data'],
     parts: [
       {
         part: 'int nilai[3]',
-        role: 'Membuat array berisi 3 angka bulat; ukurannya tetap 3 selamanya.',
+        role: 'Membuat array berisi 3 angka bulat dan ukurannya tetap 3 selamanya. Seperti menyiapkan tiga loker dengan nomor tetap.',
       },
       {
         part: '{70, 85, 90}',
-        role: 'Isi awal array; angka pertama menempati indeks 0.',
+        role: 'Isi awal array, angka pertama menempati indeks 0. Seperti mengisi loker berurutan mulai dari nomor 0.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Jumlah isi tidak boleh melebihi ukuran array.',
+          },
+        ],
       },
       {
         part: 'nilai[0]',
-        role: 'Mengambil isi indeks 0, yaitu 70. Indeks selalu mulai dari 0, bukan 1.',
+        role: 'Mengambil isi indeks 0, yaitu 70, karena indeks selalu mulai dari 0. Seperti membuka loker nomor 0, bukan nomor 1.',
       },
       {
         part: 'for (int i = 0; i < 3; i++)',
-        role: 'Cara mencetak semua isi: indeks 0 sampai 2 dilewati loop.',
+        role: 'Mencetak semua isi karena indeks 0 sampai 2 dilewati loop. Seperti memeriksa loker satu per satu dari nomor 0.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Indeks terakhir adalah ukuran dikurangi satu.',
+          },
+        ],
       },
     ],
     examples: [
@@ -104,19 +116,25 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'std::vector<int> angka',
-        role: 'Membuat daftar angka bulat yang ukurannya boleh berubah.',
+        role: 'Membuat daftar angka bulat yang ukurannya boleh berubah. Seperti rak memanjang yang bisa ditambah atau dikurangi.',
       },
       {
         part: 'push_back(7)',
-        role: 'Menambah isi baru di bagian paling belakang.',
+        role: 'Menambah isi baru di bagian paling belakang. Seperti menaruh buku baru di ujung rak.',
       },
       {
         part: 'pop_back()',
-        role: 'Membuang isi paling belakang; ukurannya berkurang satu.',
+        role: 'Membuang isi paling belakang sehingga ukurannya berkurang satu. Seperti mengambil buku paling ujung dari rak.',
       },
       {
         part: 'size()',
-        role: 'Memberi tahu berapa banyak isi yang sedang tersimpan.',
+        role: 'Memberi tahu berapa banyak isi yang sedang tersimpan. Seperti menghitung jumlah buku di rak.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Indeks yang aman dari 0 sampai size() - 1.',
+          },
+        ],
       },
     ],
     examples: [
@@ -194,20 +212,26 @@ const content: Record<string, LessonContent> = {
 
   '6.3': {
     summary:
-      'Range-based for menulis loop tanpa indeks: untuk setiap isi di dalam daftar. Cocok kalau semua isi mau dibaca dari awal sampai akhir.',
+      'Range-based for menulis loop tanpa indeks, yaitu untuk setiap isi di dalam daftar. Cocok kalau semua isi mau dibaca dari awal sampai akhir.',
     keywords: ['range-based for', 'foreach', 'for each'],
     parts: [
       {
         part: 'for (int x : angka)',
-        role: 'Ambil satu isi angka per putaran, simpan salinannya di x.',
+        role: 'Mengambil satu isi angka per putaran dan menyimpan salinannya di x. Seperti mengambil satu buku dari rak lalu melihatnya.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Tanpa &, mengubah x tidak mengubah isi vector.',
+          },
+        ],
       },
       {
         part: 'for (int &x : angka)',
-        role: 'Dengan &, x adalah isi aslinya; mengubah x ikut mengubah isi vector.',
+        role: 'Dengan &, x adalah isi aslinya sehingga mengubah x ikut mengubah isi vector. Seperti mengedit buku langsung di rak, bukan di fotokopinya.',
       },
       {
         part: 'total = total + x',
-        role: 'Hitung jumlah semua isi; hasilnya disimpan di variabel total.',
+        role: 'Menghitung jumlah semua isi dan menyimpannya di variabel total. Seperti menjumlahkan harga belanja satu per satu.',
       },
     ],
     examples: [
@@ -335,24 +359,30 @@ const content: Record<string, LessonContent> = {
 
   '6.4': {
     summary:
-      'std::string menyimpan teks dan bisa diolah: dicek panjangnya, digabung, atau diambil potongannya. Huruf di dalamnya juga punya indeks mulai 0 seperti array.',
+      'std::string menyimpan teks dan bisa diolah, misalnya dicek panjangnya, digabung, atau diambil potongannya. Huruf di dalamnya juga punya indeks mulai 0 seperti array.',
     keywords: ['string', 'length', 'substr', 'teks'],
     parts: [
       {
         part: 'nama.length()',
-        role: 'Memberi panjang teks dalam jumlah huruf.',
+        role: 'Memberi panjang teks dalam jumlah huruf. Seperti menghitung kotak jawaban saat mengisi teka-teki silang.',
       },
       {
         part: 'nama[0]',
-        role: 'Mengambil satu huruf berdasarkan indeks; indeks 0 adalah huruf pertama.',
+        role: 'Mengambil satu huruf berdasarkan indeks, dan indeks 0 adalah huruf pertama. Seperti menunjuk huruf pertama di sebuah kata.',
       },
       {
         part: '"Halo " + nama',
-        role: 'Menggabungkan dua teks jadi satu dengan tanda +.',
+        role: 'Menggabungkan dua teks jadi satu dengan tanda +. Seperti menyambung dua potong pita jadi satu.',
       },
       {
         part: 'nama.substr(0, 2)',
-        role: 'Mengambil 2 huruf mulai indeks 0; hasilnya potongan teks.',
+        role: 'Mengambil 2 huruf mulai indeks 0 dan hasilnya potongan teks. Seperti memotong sebagian pita untuk diambil.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Angka kedua adalah jumlah huruf, bukan indeks akhir.',
+          },
+        ],
       },
     ],
     examples: [

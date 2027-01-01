@@ -9,19 +9,25 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'class Mobil:',
-        role: 'Membuat cetakan bernama Mobil; huruf pertamanya kapital.',
+        role: 'Membuat cetakan bernama Mobil, dan huruf pertamanya kapital. Seperti cetakan kue yang bisa dipakai berkali-kali.',
       },
       {
         part: '    pass',
-        role: 'Isi sementara supaya class yang masih kosong tetap bisa didefinisikan.',
+        role: 'Isi sementara supaya class yang masih kosong tetap bisa didefinisikan. Seperti halaman kosong yang tetap dihitung ada.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'pass harus digeser 4 spasi karena isi class.',
+          },
+        ],
       },
       {
         part: 'mobil_a = Mobil()',
-        role: 'Membuat object nyata dari cetakan Mobil.',
+        role: 'Membuat object nyata dari cetakan Mobil. Seperti mencetak satu kue dari cetakannya.',
       },
       {
         part: 'print(type(mobil_a))',
-        role: 'Menampilkan jenis object; hasilnya class Mobil.',
+        role: 'Menampilkan jenis object, hasilnya class Mobil. Seperti mengecek kue ini dicetak dari cetakan yang mana.',
       },
     ],
     examples: [
@@ -84,19 +90,25 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'def __init__(self, judul):',
-        role: 'Method yang dijalankan otomatis saat object dibuat; nama & garis bawah ganda di dua sisinya.',
+        role: 'Method yang otomatis dijalankan saat object dibuat, dan namanya diapit dua garis bawah. Seperti penyiapan saat kendaraan baru keluar dari pabrik.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Garis bawahnya dua di kiri dan dua di kanan.',
+          },
+        ],
       },
       {
         part: '    self.judul = judul',
-        role: 'Menyimpan data ke atribut milik object; self adalah object-nya sendiri.',
+        role: 'Menyimpan data ke atribut milik object, dan self adalah object itu sendiri. Seperti menulis nama pemilik di barangnya.',
       },
       {
         part: 'buku_a = Buku("Python Dasar")',
-        role: 'Membuat object baru sekaligus mengirim data yang mengisi atributnya.',
+        role: 'Membuat object baru sekaligus mengirim data yang mengisi atributnya. Seperti memesan buku dengan judul langsung ditentukan.',
       },
       {
         part: 'buku_a.judul',
-        role: 'Membaca atribut milik object; titik artinya "milik".',
+        role: 'Membaca atribut milik object, dan titik artinya "milik". Seperti melihat judul pada buku tertentu.',
       },
     ],
     examples: [
@@ -163,15 +175,21 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'def info(self):',
-        role: 'Method buatan sendiri; self wajib ada di parameter pertama.',
+        role: 'Method buatan sendiri, dan self wajib ada di parameter pertama. Seperti kemampuan yang menempel pada object.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'self ditulis saat definisi, tapi tidak perlu diisi saat memanggil.',
+          },
+        ],
       },
       {
         part: '        print(self.nama, "sisa", self.stok)',
-        role: 'Memakai atribut object lewat self.',
+        role: 'Memakai atribut object lewat self. Seperti memakai isi lemari milik sendiri.',
       },
       {
         part: 'barang.info()',
-        role: 'Memanggil method milik object; kurungnya tetap ditulis.',
+        role: 'Memanggil method milik object, dan kurungnya tetap ditulis. Seperti meminta object melakukan kemampuannya.',
       },
     ],
     examples: [
@@ -254,19 +272,25 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'class Kucing(Hewan):',
-        role: 'Class Kucing mewarisi semua isi class Hewan (ditulis di dalam kurung).',
+        role: 'Class Kucing mewarisi semua isi class Hewan yang ditulis di dalam kurung. Seperti anak yang mewarisi sifat orang tuanya.',
       },
       {
         part: '    def __init__(self, nama):',
-        role: 'Bisa membuat __init__ sendiri kalau ada data tambahan.',
+        role: 'Bisa membuat __init__ sendiri kalau ada data tambahan. Seperti menambah isian baru di formulir warisan.',
       },
       {
         part: '        super().__init__(nama)',
-        role: 'Memanggil __init__ milik class induk supaya atribut lamanya tetap terisi.',
+        role: 'Memanggil __init__ milik class induk supaya atribut lamanya tetap terisi. Seperti meminta orang tua mengisi bagian formulirnya.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Tanpa super(), atribut dari class induk tidak terisi.',
+          },
+        ],
       },
       {
         part: '    def suara(self):',
-        role: 'Method yang sama namanya di class turunan akan menimpa versi induknya.',
+        role: 'Method dengan nama sama di class turunan akan menimpa versi induknya. Seperti anak yang punya kebiasaan sendiri walau mirip orang tuanya.',
       },
     ],
     examples: [
@@ -387,23 +411,35 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'if __name__ == "__main__":',
-        role: 'Hanya menjalankan baris di dalamnya saat file ini dipanggil langsung.',
+        role: 'Hanya menjalankan baris di dalamnya saat file ini dipanggil langsung. Seperti pintu yang hanya terbuka kalau dipakai sendiri, bukan saat diimpor.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Baris ini membuat file aman dipakai sebagai modul.',
+          },
+        ],
       },
       {
         part: 'python3 -m venv .venv',
-        role: 'Perintah terminal membuat virtualenv; wadah terpisah untuk modul proyek.',
+        role: 'Perintah terminal membuat virtualenv, yaitu wadah terpisah untuk modul proyek. Seperti menyiapkan ruang kerja sendiri.',
       },
       {
         part: 'source .venv/bin/activate',
-        role: 'Perintah terminal mengaktifkan virtualenv supaya pip memakai wadah ini.',
+        role: 'Perintah terminal mengaktifkan virtualenv supaya pip memakai wadah ini. Seperti masuk ke ruang kerja tadi sebelum mulai.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Ulangi perintah ini tiap membuka terminal baru.',
+          },
+        ],
       },
       {
         part: 'pip install nama_modul',
-        role: 'Memasang modul tambahan ke virtualenv yang aktif.',
+        role: 'Memasang modul tambahan ke virtualenv yang aktif. Seperti menambah alat ke ruang kerja.',
       },
       {
         part: 'pip freeze > requirements.txt',
-        role: 'Menyimpan daftar modul terpasang ke file requirements.txt.',
+        role: 'Menyimpan daftar modul terpasang ke file requirements.txt. Seperti mencatat daftar alat supaya bisa disiapkan lagi di komputer lain.',
       },
     ],
     examples: [

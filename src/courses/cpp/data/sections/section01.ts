@@ -4,30 +4,26 @@ import type { LessonContent, SectionModule } from '../../../types'
 const content: Record<string, LessonContent> = {
   '1.1': {
     summary:
-      'C++ adalah bahasa untuk memberi perintah ke komputer. Kode yang kita tulis diubah dulu oleh compiler menjadi program yang bisa dijalankan.',
+      'C++ adalah bahasa untuk memberi perintah ke komputer. Sebelum program bisa jalan, kode C++ diterjemahkan dulu oleh compiler jadi bahasa yang dimengerti mesin.',
     keywords: ['cpp', 'compiler', 'source code', 'bahasa mesin', 'pengertian'],
     parts: [
       {
         part: '#include <iostream>',
-        role: 'Menyuruh compiler menyiapkan alat input-output bawaan C++ (iostream), supaya program bisa mencetak teks ke layar.',
+        role: 'Menyuruh compiler menyiapkan perlengkapan input-output bawaan C++, jadi cout dan cin sudah dikenal. Ibarat menyiapkan kotak peralatan dulu sebelum mulai kerja.',
         notes: [
           {
             label: 'Biasanya',
-            text: 'Ada di baris paling atas, dan hampir semua program C++ yang punya tampilan teks memakainya.',
+            text: 'Ada di baris paling atas program.',
           },
           {
             label: 'Perhatikan',
-            text: 'Tidak diakhiri titik koma, karena ini instruksi untuk compiler, bukan perintah yang dijalankan.',
-          },
-          {
-            label: 'Kalau lupa',
-            text: 'Compiler berhenti di baris std::cout dengan pesan "std::cout was not declared", karena perintah itu belum dikenal.',
+            text: 'Tidak pakai titik koma. Baris ini cuma instruksi ke compiler sebelum program jalan, bukan perintah yang dieksekusi saat program berjalan.',
           },
         ],
       },
       {
         part: 'int main()',
-        role: 'Fungsi yang pertama kali dicari komputer saat program dijalankan. Perintah di dalam kurung kurawalnya yang benar-benar dikerjakan, dari atas ke bawah.',
+        role: 'Titik mulai program: saat dijalankan, komputer masuk lewat main() lalu menjalankan isinya dari atas ke bawah. Anggap saja pintu depan rumah, semua kegiatan dimulai dari situ.',
         notes: [
           {
             label: 'Biasanya',
@@ -35,47 +31,35 @@ const content: Record<string, LessonContent> = {
           },
           {
             label: 'Perhatikan',
-            text: 'int di depan artinya fungsi ini menyerahkan bilangan bulat saat selesai; kurung () adalah tempat bahan masukan kalau nanti ada.',
-          },
-          {
-            label: 'Kalau salah',
-            text: 'Dua main dalam satu program bikin compiler bingung harus mulai dari mana, lalu program ditolak.',
+            text: 'int berarti main mengembalikan angka ke sistem, biasanya 0. Kurung () itu tempat masukan; kalau kosong, main tidak minta masukan apa pun.',
           },
         ],
       },
       {
         part: 'std::cout << "..."',
-        role: 'Perintah mencetak: apa pun di kanan tanda << dikirim ke layar.',
+        role: 'Perintah untuk menampilkan teks ke layar lewat keluaran standar (stdout). Bayangkan cout sebagai pengeras suara, dan << adalah panah yang mengirim teks masuk ke sana.',
         notes: [
           {
             label: 'Biasanya',
-            text: 'Teks yang dicetak diapit tanda kutip ganda dan diakhiri titik koma.',
+            text: 'Teks yang mau dicetak selalu diapit kutip ganda, lalu barisnya ditutup titik koma.',
           },
           {
             label: 'Perhatikan',
-            text: 'Isi kutip dianggap tulisan biasa, sedangkan di luar kutip dianggap kode. Tanda \\n di ujung teks berarti pindah baris.',
-          },
-          {
-            label: 'Kalau lupa titik koma',
-            text: 'Compiler menunjuk baris itu lalu berhenti; tidak ada program yang dihasilkan.',
+            text: 'Yang di dalam kutip dianggap teks biasa, yang di luar kutip dianggap kode. Tulisan \\n dipakai buat pindah ke baris berikutnya.',
           },
         ],
       },
       {
         part: 'return 0;',
-        role: 'Menutup main sambil melaporkan hasil ke sistem operasi: 0 berarti program selesai normal.',
+        role: 'Memberi laporan ke sistem bahwa program selesai dengan lancar lewat angka 0. Kalau angkanya bukan 0, artinya program berhenti karena ada masalah.',
         notes: [
           {
             label: 'Biasanya',
-            text: 'Ditulis paling akhir, sebelum kurung kurawal penutup.',
+            text: 'Ada di baris paling akhir, tepat sebelum kurung kurawal } penutup.',
           },
           {
-            label: 'Coba lihat',
-            text: 'Setelah program jalan, ketik echo $? (Linux/Mac) atau echo %ERRORLEVEL% (Windows) untuk melihat angka yang dilaporkan.',
-          },
-          {
-            label: 'Kalau lupa',
-            text: 'Compiler modern tetap menganggapnya 0, tapi menulisnya membuat maksud kode lebih jelas.',
+            label: 'Perhatikan',
+            text: 'Hasilnya bisa dicek dari terminal: echo $? di Linux/Mac, atau echo %ERRORLEVEL% di Windows.',
           },
         ],
       },
@@ -135,7 +119,7 @@ const content: Record<string, LessonContent> = {
 
   '1.2': {
     summary:
-      'Setiap program C++ wajib punya kerangka yang sama. Kerangka ini terdiri dari include, fungsi main, kurung kurawal, dan titik koma.',
+      'Setiap program C++ berdiri di atas kerangka yang sama. Isinya include, fungsi main, kurung kurawal, dan titik koma.',
     keywords: [
       'include',
       'iostream',
@@ -147,19 +131,31 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: '#include <iostream>',
-        role: 'Mengambil alat input-output supaya std::cout bisa dipakai.',
+        role: 'Menyiapkan alat input-output supaya cout bisa dipakai. Ibarat membawa kotak alat dulu sebelum mulai bekerja.',
+        notes: [
+          {
+            label: 'Kalau lupa',
+            text: 'Compiler berhenti dengan pesan std::cout was not declared karena perintahnya belum dikenal.',
+          },
+        ],
       },
       {
         part: 'int main() { ... }',
-        role: 'Blok utama program; semua perintah yang mau dijalankan ditulis di dalam sini.',
+        role: 'Tempat semua perintah ditulis, karena komputer mulai membaca dari sini. Ruang kerja utama, semua pekerjaan terjadi di dalamnya.',
       },
       {
         part: '{ }',
-        role: 'Kurung kurawal menandai awal dan akhir sebuah blok; harus selalu berpasangan.',
+        role: 'Penanda awal dan akhir satu blok perintah, jadi harus selalu berpasangan. Mirip tutup dan buka kotak, kalau satu hilang isinya tidak terbungkus.',
       },
       {
         part: ';',
-        role: 'Titik koma menandai satu perintah sudah selesai, seperti tanda titik di akhir kalimat.',
+        role: 'Penanda bahwa satu perintah sudah selesai. Sama seperti tanda titik yang menutup kalimat.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Lupa titik koma bikin program gagal di-compile.',
+          },
+        ],
       },
     ],
     examples: [
@@ -213,28 +209,46 @@ const content: Record<string, LessonContent> = {
 
   '1.3': {
     summary:
-      'Perintah std::cout menampilkan teks ke layar. Simbol \\n dipakai untuk pindah ke baris berikutnya.',
+      'Perintah std::cout menampilkan teks ke layar. Tambahkan \\n di ujung teks kalau mau pindah ke baris berikutnya.',
     keywords: ['cout', 'std', 'endl', 'pindah baris', 'print'],
     parts: [
       {
         part: 'std::cout',
-        role: 'Alat untuk mengirim teks ke layar; tiap perintahnya diakhiri titik koma.',
+        role: 'Alat untuk mengirim teks ke layar. Anggap saja pengeras suara yang menyiarkan tulisan ke terminal.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Tiap perintah cout ditutup titik koma.',
+          },
+        ],
       },
       {
         part: '<<',
-        role: 'Tanda "masukkan ke": teks di kanannya dikirim ke layar.',
+        role: 'Tanda panah yang mengarahkan teks ke cout. Arahnya selalu ke cout, bukan sebaliknya.',
       },
       {
         part: '"..."',
-        role: 'Tanda kutip dua adalah pembatas teks; yang dicetak hanya isinya.',
+        role: 'Pembatas teks, yang dicetak hanya tulisan di dalamnya. Seperti label nama, yang dibaca isinya, bukan tanda kutipnya.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Tanpa kutip, compiler mengira itu nama variabel.',
+          },
+        ],
       },
       {
         part: '\\n',
-        role: 'Perintah pindah baris; ditulis di dalam teks dan tidak ikut tercetak.',
+        role: 'Penanda pindah baris, ditulis di dalam teks dan tidak ikut tercetak. Seperti menekan Enter di tengah kalimat.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Tulis \\n di dalam kutip, bukan di luarnya.',
+          },
+        ],
       },
       {
         part: 'std::endl',
-        role: 'Alternatif pindah baris; hasilnya sama dengan \\n, hanya lebih panjang ditulis.',
+        role: 'Alternatif pindah baris dengan hasil sama seperti \\n, hanya tulisannya lebih panjang. Untuk latihan, cukup pakai \\n.',
       },
     ],
     examples: [
@@ -296,20 +310,26 @@ const content: Record<string, LessonContent> = {
 
   '1.4': {
     summary:
-      'Komentar adalah catatan untuk manusia, bukan perintah untuk komputer. Komputer mengabaikan semua tulisan setelah // atau di dalam /* */.',
+      'Komentar adalah catatan untuk manusia, bukan perintah untuk komputer. Semua tulisan setelah // atau di dalam /* */ diabaikan saat program jalan.',
     keywords: ['komentar', 'comment', 'catatan'],
     parts: [
       {
         part: '//',
-        role: 'Membuat sisa baris itu jadi komentar; hanya berlaku sampai akhir baris.',
+        role: 'Mengubah sisa baris jadi catatan sampai akhir baris. Seperti menulis pesan di margin buku yang tidak ikut dibaca mesin.',
       },
       {
         part: '/* ... */',
-        role: 'Membuat komentar panjang; bisa beberapa baris sekaligus.',
+        role: 'Catatan panjang yang bisa memuat beberapa baris sekaligus. Cocok untuk penjelasan di awal file.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Wajib ditutup dengan */, kalau tidak semua kode di bawahnya ikut jadi komentar.',
+          },
+        ],
       },
       {
         part: '// komentar di ujung baris',
-        role: 'Perintah di kirinya tetap jalan; komentar di kanannya diabaikan.',
+        role: 'Perintah di kirinya tetap jalan, catatan di kanannya diabaikan. Seperti menempel catatan kecil di ujung baris kerja.',
       },
     ],
     examples: [

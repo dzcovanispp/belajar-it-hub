@@ -4,20 +4,32 @@ import type { LessonContent, SectionModule } from '../../../types'
 const content: Record<string, LessonContent> = {
   '4.1': {
     summary:
-      'for mengulang perintah sebanyak jumlah yang sudah pasti. Isinya tiga bagian: mulai dari berapa, ulang selama apa, dan naik berapa.',
+      'for mengulang perintah sebanyak jumlah yang sudah pasti. Tiga bagiannya mengatur nilai awal, syarat lanjut, dan perubahan tiap putaran.',
     keywords: ['for', 'loop', 'pengulangan', 'i++'],
     parts: [
       {
         part: 'int i = 1',
-        role: 'Nilai awal penghitung; dijalankan sekali sebelum loop mulai.',
+        role: 'Nilai awal penghitung yang dijalankan sekali sebelum loop mulai. Seperti memilih angka pertama saat mulai berhitung.',
       },
       {
         part: 'i <= 5',
-        role: 'Syarat lanjut; selama benar, blok diulang. Begitu salah, loop berhenti.',
+        role: 'Syarat lanjut, selama benar blok diulang dan berhenti begitu salah. Seperti berhenti berhitung setelah angka 5.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Kalau syarat langsung salah, blok tidak pernah jalan.',
+          },
+        ],
       },
       {
         part: 'i++',
-        role: 'Dijalankan di akhir tiap putaran; menaikkan i satu supaya loop tidak jalan selamanya.',
+        role: 'Dijalankan di akhir tiap putaran untuk menaikkan i satu. Tanpa ini loop bisa jalan tanpa henti.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Bisa ditulis i++ atau i = i + 1.',
+          },
+        ],
       },
     ],
     examples: [
@@ -91,20 +103,32 @@ const content: Record<string, LessonContent> = {
 
   '4.2': {
     summary:
-      'while mengulang selama syaratnya masih benar, dan syarat dicek sebelum tiap putaran. do-while menjalankan blok dulu sekali, baru mengecek syaratnya.',
+      'while mengulang selama syaratnya masih benar dan mengecek syarat sebelum tiap putaran. do-while menjalankan blok dulu sekali, baru mengecek syaratnya.',
     keywords: ['while', 'do-while', 'pengulangan', 'penghitung'],
     parts: [
       {
         part: 'while (syarat)',
-        role: 'Cek syarat dulu; kalau benar, blok diulang, kalau salah, tidak jalan sama sekali.',
+        role: 'Cek syarat dulu sebelum masuk blok, mirip memeriksa tiket sebelum masuk wahana. Kalau syaratnya salah, blok tidak jalan sama sekali.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Pastikan ada perintah yang mengubah syarat.',
+          },
+        ],
       },
       {
         part: 'hitung++',
-        role: 'Wajib ada di dalam while supaya suatu saat syaratnya jadi salah dan loop berhenti.',
+        role: 'Wajib ada di dalam while supaya suatu saat syaratnya jadi salah. Seperti menghitung mundur supaya pertandingan berakhir.',
       },
       {
         part: 'do { ... } while (syarat);',
-        role: 'Blok dijalankan dulu minimal sekali, baru syarat dicek di akhir.',
+        role: 'Blok dijalankan dulu minimal sekali, baru syarat dicek di akhir. Seperti mencoba satu suapan dulu, baru memutuskan mau lanjut atau tidak.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Blok do-while pasti jalan sekali walau syaratnya salah.',
+          },
+        ],
       },
     ],
     examples: [
@@ -191,11 +215,17 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'break;',
-        role: 'Menghentikan seluruh loop saat itu juga; sisa putaran tidak dijalankan.',
+        role: 'Menghentikan seluruh loop saat itu juga, sisa putaran tidak dijalankan. Seperti keluar dari antrean karena ada urusan mendesak.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Setelah break, program lanjut ke baris setelah loop.',
+          },
+        ],
       },
       {
         part: 'continue;',
-        role: 'Melewati sisa blok di putaran ini, lalu langsung lanjut ke putaran berikutnya.',
+        role: 'Melewati sisa blok di putaran ini lalu langsung lanjut ke putaran berikutnya. Seperti melewati satu soal lalu lanjut ke soal berikutnya.',
       },
     ],
     examples: [
@@ -282,15 +312,21 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'for (int baris = 1; ...)',
-        role: 'Loop luar; satu putaran berarti satu baris baru.',
+        role: 'Loop luar, satu putaran berarti satu baris baru. Seperti mengganti baris saat menulis di buku.',
       },
       {
         part: 'for (int kolom = 1; ...)',
-        role: 'Loop dalam; dijalankan penuh untuk setiap putaran loop luar.',
+        role: 'Loop dalam, dijalankan penuh untuk setiap putaran loop luar. Seperti mengisi semua kolom di satu baris sebelum pindah baris.',
       },
       {
         part: 'std::cout << "\\n";',
-        role: 'Ditaruh setelah loop dalam selesai, untuk pindah ke baris berikutnya.',
+        role: 'Ditaruh setelah loop dalam selesai untuk pindah ke baris berikutnya. Seperti menekan Enter setelah satu baris selesai.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Baris ini harus di luar loop dalam.',
+          },
+        ],
       },
     ],
     examples: [

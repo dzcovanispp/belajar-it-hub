@@ -9,19 +9,25 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'def tambah():',
-        role: 'Membuat fungsi baru; barisnya diakhiri titik dua.',
+        role: 'Membuat fungsi baru dan barisnya diakhiri titik dua. Seperti menamai sebuah resep supaya mudah dipanggil lagi.',
       },
       {
         part: '    return a + b',
-        role: 'Mengembalikan hasil ke baris yang memanggil fungsi.',
+        role: 'Mengembalikan hasil ke baris yang memanggil fungsi. Seperti menyerahkan jawaban setelah soal selesai dikerjakan.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Tanpa return, fungsi mengembalikan None.',
+          },
+        ],
       },
       {
         part: 'tambah()',
-        role: 'Memanggil fungsi supaya perintah di dalamnya dijalankan.',
+        role: 'Memanggil fungsi supaya perintah di dalamnya dijalankan. Seperti memanggil resep yang sudah ditulis tadi.',
       },
       {
         part: 'print(hasil)',
-        role: 'Menampilkan nilai yang dikembalikan oleh fungsi.',
+        role: 'Menampilkan nilai yang dikembalikan oleh fungsi. Seperti menyajikan hasil masakan ke meja.',
       },
     ],
     examples: [
@@ -88,15 +94,21 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'def sapa(nama):',
-        role: 'nama adalah parameter, yaitu tempat data yang dikirim saat fungsi dipanggil.',
+        role: 'nama adalah parameter, yaitu tempat data yang dikirim saat fungsi dipanggil. Seperti slot isian pada formulir pendaftaran.',
       },
       {
         part: 'sapa("Budi")',
-        role: 'Budi adalah argumen, yaitu data nyata yang dikirim ke parameter nama.',
+        role: 'Budi adalah argumen, yaitu data nyata yang dikirim ke parameter nama. Seperti mengisi slot formulir dengan nama sebenarnya.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Jumlah argumen harus cocok dengan jumlah parameter.',
+          },
+        ],
       },
       {
         part: 'def pangkat(angka, p=2):',
-        role: 'Nilai default: dipakai kalau pemanggil tidak mengirim argumen.',
+        role: 'Nilai default dipakai kalau pemanggil tidak mengirim argumen. Seperti ukuran porsi bawaan yang sudah disiapkan.',
       },
     ],
     examples: [
@@ -167,15 +179,15 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'perkenalan(umur=17, nama="Budi")',
-        role: 'Argumen bernama: menyebut parameter supaya urutannya bebas.',
+        role: 'Argumen bernama, yaitu menyebut parameter supaya urutannya bebas. Seperti mengisi formulir dengan menyebut nama kolomnya.',
       },
       {
         part: 'return lebar, tinggi',
-        role: 'Mengembalikan dua nilai sekaligus, dipisah koma.',
+        role: 'Mengembalikan dua nilai sekaligus, dipisah koma. Seperti menyerahkan dua barang dalam satu paket.',
       },
       {
         part: 'l, t = ukuran()',
-        role: 'Menerima dua nilai kembalian lalu memasukkannya ke dua variabel.',
+        role: 'Menerima dua nilai kembalian lalu memasukkannya ke dua variabel. Seperti membuka paket dan menaruh isinya di dua tempat.',
       },
     ],
     examples: [
@@ -250,19 +262,25 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'def cek():',
-        role: 'Blok fungsi; variabel di dalamnya ibarat ruangan tertutup.',
+        role: 'Blok fungsi yang variabel di dalamnya hanya hidup di situ. Seperti ruangan tertutup yang isinya tidak terbawa keluar.',
       },
       {
         part: '    pesan = "di dalam"',
-        role: 'Variabel lokal: cuma ada selama fungsi ini berjalan.',
+        role: 'Variabel lokal yang cuma ada selama fungsi ini berjalan. Seperti catatan di ruangan pribadi yang hilang setelah keluar.',
       },
       {
         part: 'pesan = "di luar"',
-        role: 'Variabel global: ditulis di luar semua fungsi, bisa dibaca dari dalam.',
+        role: 'Variabel global yang ditulis di luar semua fungsi dan bisa dibaca dari dalam. Seperti papan tulis di ruang bersama.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Mengubah variabel global dari dalam fungsi butuh global.',
+          },
+        ],
       },
       {
         part: 'print(pesan)',
-        role: 'Di luar fungsi, yang terbaca adalah variabel global.',
+        role: 'Di luar fungsi, yang terbaca adalah variabel global. Seperti membaca papan tulis bersama setelah keluar ruangan.',
       },
     ],
     examples: [

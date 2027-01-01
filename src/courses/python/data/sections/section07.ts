@@ -9,23 +9,29 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'bersih.upper()',
-        role: 'Mengubah semua huruf jadi kapital; huruf kecil memakai lower().',
+        role: 'Mengubah semua huruf jadi kapital, dan huruf kecil memakai lower(). Seperti menekan Caps Lock pada teks.',
       },
       {
         part: 'teks.strip()',
-        role: 'Membuang spasi berlebih di awal dan akhir teks.',
+        role: 'Membuang spasi berlebih di awal dan akhir teks. Seperti merapikan tepi kertas yang berlebih.',
       },
       {
         part: '"satu dua tiga".split()',
-        role: 'Memotong teks jadi list kata; pemotongnya spasi kalau kurungnya kosong.',
+        role: 'Memotong teks jadi list kata, dan pemotongnya spasi kalau kurungnya kosong. Seperti memotong kalimat jadi kata satu per satu.',
       },
       {
         part: '"-".join(kata)',
-        role: 'Menyambung isi list jadi satu teks dengan pemisah "-".',
+        role: 'Menyambung isi list jadi satu teks dengan pemisah "-". Seperti menyambung potongan kata dengan lem.',
       },
       {
         part: 'bersih.replace("Python", "Dunia")',
-        role: 'Mengganti bagian teks A jadi B.',
+        role: 'Mengganti bagian teks A jadi B. Seperti menimpa satu kata di tulisan dengan kata lain.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Hasil replace adalah teks baru, teks aslinya tidak berubah.',
+          },
+        ],
       },
     ],
     examples: [
@@ -97,19 +103,31 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'with open("catatan.txt", "w") as f:',
-        role: 'Buka file untuk ditulis ("w"); kalau file belum ada, dibuat baru.',
+        role: 'Membuka file untuk ditulis, dan file dibuat baru kalau belum ada. Seperti membuka buku catatan baru.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Mode "w" menghapus isi file lama.',
+          },
+        ],
       },
       {
         part: '    f.write("...")',
-        role: 'Menulis teks ke dalam file yang sedang terbuka.',
+        role: 'Menulis teks ke dalam file yang sedang terbuka. Seperti menulis di halaman buku catatan.',
       },
       {
         part: 'with open("catatan.txt", "r") as f:',
-        role: 'Buka file untuk dibaca ("r"); file harus sudah ada.',
+        role: 'Membuka file untuk dibaca, dan file harus sudah ada. Seperti membuka buku catatan lama.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Mode "r" gagal kalau file tidak ditemukan.',
+          },
+        ],
       },
       {
         part: '    isi = f.read()',
-        role: 'Membaca seluruh isi file jadi satu teks.',
+        role: 'Membaca seluruh isi file jadi satu teks. Seperti membaca buku dari halaman pertama sampai akhir.',
       },
     ],
     examples: [
@@ -168,15 +186,21 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'try:',
-        role: 'Blok yang dicoba dijalankan; kalau aman, except dilewati.',
+        role: 'Blok yang dicoba dijalankan, dan except dilewati kalau semuanya aman. Seperti mencoba jalan baru sambil menyiapkan jaring pengaman.',
       },
       {
         part: 'except ValueError:',
-        role: 'Jalan hanya kalau jenis error-nya ValueError (misal teks bukan angka).',
+        role: 'Jalan hanya kalau jenis error-nya ValueError, misalnya teks yang bukan angka. Seperti jaring pengaman yang hanya menangkap jenis jatuh tertentu.',
       },
       {
         part: 'finally:',
-        role: 'Selalu jalan terakhir, mau terjadi error atau tidak.',
+        role: 'Selalu jalan terakhir, mau terjadi error atau tidak. Seperti mematikan lampu saat keluar, apa pun yang terjadi di dalam.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'finally tetap jalan walau ada return di dalam try.',
+          },
+        ],
       },
     ],
     examples: [
@@ -239,19 +263,25 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'import math',
-        role: 'Mengambil modul math supaya fungsi matematikanya bisa dipakai.',
+        role: 'Mengambil modul math supaya fungsi matematikanya bisa dipakai. Seperti meminjam kotak alat dari lemari.',
       },
       {
         part: 'math.sqrt(16)',
-        role: 'Memanggil fungsi akar kuadrat dari modul math; hasilnya 4.0.',
+        role: 'Memanggil fungsi akar kuadrat dari modul math, hasilnya 4.0. Seperti memakai satu alat dari kotak yang dipinjam.',
       },
       {
         part: 'from math import ceil',
-        role: 'Mengambil satu fungsi saja supaya bisa dipanggil tanpa "math.".',
+        role: 'Mengambil satu fungsi saja supaya bisa dipanggil tanpa "math.". Seperti mengambil satu alat saja dari kotak.',
       },
       {
         part: 'pip install nama_modul',
-        role: 'Perintah di terminal untuk memasang modul tambahan dari internet.',
+        role: 'Perintah di terminal untuk memasang modul tambahan dari internet. Seperti membeli alat baru untuk dimasukkan ke kotak.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Pasang sekali saja, setelah itu bisa langsung di-import.',
+          },
+        ],
       },
     ],
     examples: [

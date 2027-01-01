@@ -9,19 +9,25 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'void sapa() { ... }',
-        role: 'Fungsi yang hanya menjalankan perintah, tidak mengembalikan nilai apa pun.',
+        role: 'Fungsi yang hanya menjalankan perintah dan tidak mengembalikan nilai apa pun. Seperti alat yang langsung bekerja, tanpa memberi hasil untuk disimpan.',
       },
       {
         part: 'int tambah(int a, int b)',
-        role: 'Fungsi yang mengembalikan angka bertipe int memakai return.',
+        role: 'Fungsi yang mengembalikan angka bertipe int memakai return. Seperti mesin hitung yang menyerahkan hasilnya ke pemakai.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Tipe di depan nama harus sama dengan tipe nilai yang di-return.',
+          },
+        ],
       },
       {
         part: 'return a + b;',
-        role: 'Mengirim hasil hitungan ke bagian yang memanggil fungsi.',
+        role: 'Mengirim hasil hitungan ke bagian yang memanggil fungsi. Seperti menyerahkan jawaban setelah soal selesai dikerjakan.',
       },
       {
         part: 'tambah(2, 3)',
-        role: 'Memanggil fungsi; hasilnya 5 dan bisa langsung dicetak atau disimpan.',
+        role: 'Memanggil fungsi, hasilnya 5 dan bisa langsung dicetak atau disimpan. Seperti menekan tombol alat dan langsung memakai keluarannya.',
       },
     ],
     examples: [
@@ -100,15 +106,21 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: '(std::string nama, int umur)',
-        role: 'Dua parameter: nama menerima teks, umur menerima angka.',
+        role: 'Dua parameter, nama menerima teks dan umur menerima angka. Seperti dua slot isian pada formulir pendaftaran.',
       },
       {
         part: 'salam("Budi", 17)',
-        role: 'Argumen yang dikirim; "Budi" masuk ke nama dan 17 masuk ke umur.',
+        role: 'Argumen yang dikirim, "Budi" masuk ke nama dan 17 masuk ke umur. Seperti mengisi slot formulir dengan data yang sebenarnya.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Jumlah argumen harus cocok dengan jumlah parameter.',
+          },
+        ],
       },
       {
         part: 'urutan argumen',
-        role: 'Harus sama dengan urutan parameter: teks dulu, baru angka.',
+        role: 'Harus sama dengan urutan parameter, teks dulu baru angka. Seperti mengisi nama di kolom nama, bukan di kolom umur.',
       },
     ],
     examples: [
@@ -187,15 +199,21 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'int skor = 10; (di luar main)',
-        role: 'Variabel global; bisa dibaca dan diubah semua fungsi di file itu.',
+        role: 'Variabel global yang bisa dibaca dan diubah semua fungsi di file itu. Seperti papan tulis di ruang bersama.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Terlalu banyak variabel global bikin kode susah dilacak.',
+          },
+        ],
       },
       {
         part: 'int bonus = 5; (di dalam fungsi)',
-        role: 'Variabel lokal; hanya hidup selama fungsi itu jalan lalu hilang.',
+        role: 'Variabel lokal yang hanya hidup selama fungsi itu jalan lalu hilang. Seperti catatan di ruangan pribadi yang tidak terbawa keluar.',
       },
       {
         part: 'skor = skor + bonus;',
-        role: 'Mengubah variabel global dari dalam fungsi; nilainya ikut berubah di main.',
+        role: 'Mengubah variabel global dari dalam fungsi, nilainya ikut berubah di main. Seperti menulis tambahan di papan tulis bersama.',
       },
     ],
     examples: [
@@ -278,15 +296,21 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'void ubahSalinan(int x)',
-        role: 'Tanpa &: x hanya salinan; mengubah x tidak menyentuh variabel asli.',
+        role: 'Tanpa &, x hanya salinan sehingga mengubah x tidak menyentuh variabel asli. Seperti mengedit fotokopi dokumen, aslinya tetap utuh.',
       },
       {
         part: 'void ubahAsli(int &x)',
-        role: 'Dengan &: x adalah nama lain dari variabel asli pemanggil.',
+        role: 'Dengan &, x adalah nama lain dari variabel asli pemanggil. Seperti memberi nama panggilan untuk orang yang sama.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Tanda & ditulis di parameter, bukan saat memanggil fungsi.',
+          },
+        ],
       },
       {
         part: 'ubahAsli(a)',
-        role: 'Mengirim variabel asli; perubahan di dalam fungsi ikut terbawa ke a.',
+        role: 'Mengirim variabel asli, jadi perubahan di dalam fungsi ikut terbawa ke a. Seperti mengubah dokumen asli, bukan fotokopinya.',
       },
     ],
     examples: [

@@ -4,20 +4,32 @@ import type { LessonContent, SectionModule } from '../../../types'
 const content: Record<string, LessonContent> = {
   '3.1': {
     summary:
-      'Perbandingan menghasilkan nilai benar (true) atau salah (false). Hasil inilah yang dipakai program untuk memilih jalur.',
+      'Perbandingan menghasilkan nilai benar (true) atau salah (false). Nilai inilah yang dipakai program untuk menentukan arah.',
     keywords: ['perbandingan', 'operator', 'boolean', 'sama dengan'],
     parts: [
       {
         part: '==',
-        role: 'Cek apakah dua nilai sama persis. Jangan tertukar dengan = yang artinya mengisi.',
+        role: 'Mengecek apakah dua nilai sama persis. Seperti menimbang dua benda, hasilnya cuma sama atau tidak.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Jangan tertukar dengan = yang artinya mengisi.',
+          },
+        ],
       },
       {
         part: '!=',
-        role: 'Cek apakah dua nilai berbeda.',
+        role: 'Mengecek apakah dua nilai berbeda. Kebalikan dari ==, seperti bertanya apakah dua benda tidak sama.',
       },
       {
         part: '> < >= <=',
-        role: 'Bandingkan besar-kecil: lebih dari, kurang dari, minimal, maksimal.',
+        role: 'Membandingkan besar-kecil, seperti lebih dari, kurang dari, minimal, atau maksimal. Mirip mengukur tinggi badan di pintu masuk wahana.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Hasilnya benar atau salah, lalu dipakai untuk memilih.',
+          },
+        ],
       },
     ],
     examples: [
@@ -87,20 +99,32 @@ const content: Record<string, LessonContent> = {
 
   '3.2': {
     summary:
-      'Dua kondisi bisa digabung dengan && (DAN) dan || (ATAU). Operator BUKAN (!) membalik hasilnya jadi true atau false.',
+      'Dua kondisi bisa digabung dengan && untuk DAN dan || untuk ATAU. Operator BUKAN (!) membalik hasilnya jadi true atau false.',
     keywords: ['and', 'or', 'not', 'logika', 'kondisi ganda'],
     parts: [
       {
         part: '&&',
-        role: 'DAN: hasilnya benar hanya kalau kedua sisi sama-sama benar.',
+        role: 'DAN: hasilnya benar hanya kalau kedua sisi sama-sama benar. Seperti syarat masuk wahana, tinggi cukup dan usia cukup harus terpenuhi dua-duanya.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Pakai && dan ||, bukan & atau |.',
+          },
+        ],
       },
       {
         part: '||',
-        role: 'ATAU: hasilnya benar kalau cukup salah satu sisi benar.',
+        role: 'ATAU: hasilnya benar kalau cukup salah satu sisi benar. Seperti boleh masuk lewat pintu depan atau pintu samping, salah satu saja cukup.',
       },
       {
         part: '!',
-        role: 'BUKAN: membalik nilai; true jadi false, false jadi true.',
+        role: 'BUKAN: membalik nilai, true jadi false dan false jadi true. Seperti tombol saklar yang mengubah nyala jadi mati.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Dipakai untuk membalik syarat, misalnya !sudah_login.',
+          },
+        ],
       },
     ],
     examples: [
@@ -170,20 +194,32 @@ const content: Record<string, LessonContent> = {
 
   '3.3': {
     summary:
-      'if menjalankan blok kode hanya kalau kondisinya benar. Kalau salah, program memeriksa else if berikutnya lalu berhenti di else.',
+      'if menjalankan blok kode hanya kalau kondisinya benar. Kalau salah, program memeriksa else if berikutnya dan berhenti di else.',
     keywords: ['if', 'else', 'percabangan', 'kondisi'],
     parts: [
       {
         part: 'if (syarat) { ... }',
-        role: 'Blok ini jalan hanya kalau syaratnya benar.',
+        role: 'Blok ini jalan hanya kalau syaratnya benar. Seperti gerbang dengan penjaga, isi blok baru terbuka saat syaratnya terpenuhi.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Jangan tulis titik koma setelah if (syarat).',
+          },
+        ],
       },
       {
         part: 'else if (syarat) { ... }',
-        role: 'Dicek hanya kalau syarat di atasnya salah; bisa ditulis berkali-kali.',
+        role: 'Dicek hanya kalau syarat di atasnya salah, dan boleh ditulis berkali-kali. Seperti antrean pintu alternatif kalau pintu pertama tertutup.',
       },
       {
         part: 'else { ... }',
-        role: 'Jalan kalau semua syarat di atasnya salah; jadi tidak perlu syarat lagi.',
+        role: 'Jalan kalau semua syarat di atasnya salah, jadi tidak perlu syarat lagi. Seperti pintu terakhir yang selalu terbuka.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Else hanya boleh satu dalam satu rangkaian if.',
+          },
+        ],
       },
     ],
     examples: [
@@ -265,24 +301,36 @@ const content: Record<string, LessonContent> = {
 
   '3.4': {
     summary:
-      'switch memilih satu blok berdasarkan nilai yang cocok dengan case. Cocok untuk banyak pilihan dari satu variabel, misal menu angka 1 sampai 4.',
+      'switch memilih satu blok berdasarkan nilai yang cocok dengan case. Cocok untuk banyak pilihan dari satu variabel, misalnya menu angka 1 sampai 4.',
     keywords: ['switch', 'case', 'break', 'default', 'menu'],
     parts: [
       {
         part: 'switch (pilihan)',
-        role: 'Program mencocokkan isi pilihan dengan tiap case di bawahnya.',
+        role: 'Program mencocokkan isi pilihan dengan tiap case di bawahnya. Seperti memilih menu di layar, satu nomor membuka satu halaman.',
       },
       {
         part: 'case 1:',
-        role: 'Blok yang jalan kalau isi pilihan sama dengan 1.',
+        role: 'Blok yang jalan kalau isi pilihan sama dengan 1. Seperti nomor menu yang membuka halaman tertentu.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Tiap case diakhiri break, kecuali memang ingin lanjut.',
+          },
+        ],
       },
       {
         part: 'break;',
-        role: 'Menghentikan switch; tanpa ini program lanjut ke case berikutnya.',
+        role: 'Menghentikan switch, tanpa ini program lanjut ke case berikutnya. Seperti menutup halaman sebelum pindah ke menu lain.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Lupa break bikin program lanjut ke case berikutnya.',
+          },
+        ],
       },
       {
         part: 'default:',
-        role: 'Blok cadangan kalau tidak ada case yang cocok.',
+        role: 'Blok cadangan kalau tidak ada case yang cocok. Seperti menu "lainnya" saat nomor yang dipilih tidak ada.',
       },
     ],
     examples: [

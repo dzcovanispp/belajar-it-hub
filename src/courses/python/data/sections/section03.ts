@@ -4,20 +4,32 @@ import type { LessonContent, SectionModule } from '../../../types'
 const content: Record<string, LessonContent> = {
   '3.1': {
     summary:
-      'Perbandingan mengecek hubungan dua nilai dan hasilnya True (benar) atau False (salah). Hasil itu yang dipakai program untuk memilih apa yang harus dilakukan.',
+      'Perbandingan mengecek hubungan dua nilai dan hasilnya True atau False. Hasil itulah yang dipakai program untuk memilih langkah berikutnya.',
     keywords: ['perbandingan', 'operator', '==', '!=', 'boolean'],
     parts: [
       {
         part: '==',
-        role: 'Cek apakah dua nilai sama persis; beda dengan = yang artinya mengisi.',
+        role: 'Mengecek apakah dua nilai sama persis. Seperti menimbang dua benda, hasilnya cuma sama atau tidak.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Satu tanda = artinya mengisi, bukan membandingkan.',
+          },
+        ],
       },
       {
         part: '!=',
-        role: 'Cek apakah dua nilai berbeda.',
+        role: 'Mengecek apakah dua nilai berbeda. Kebalikan dari ==.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Hasil perbandingan bisa langsung dipakai di if.',
+          },
+        ],
       },
       {
         part: '>  <  >=  <=',
-        role: 'Bandingkan besar-kecil: lebih dari, kurang dari, minimal, maksimal.',
+        role: 'Membandingkan besar-kecil, seperti lebih dari, kurang dari, minimal, atau maksimal. Mirip mengukur tinggi badan di pintu masuk wahana.',
       },
     ],
     examples: [
@@ -71,20 +83,32 @@ const content: Record<string, LessonContent> = {
 
   '3.2': {
     summary:
-      'Dua kondisi bisa digabung dengan and (DAN) dan or (ATAU). Kata not (BUKAN) membalik hasilnya: True jadi False, False jadi True.',
+      'Dua kondisi bisa digabung dengan and untuk DAN dan or untuk ATAU. Kata not (BUKAN) membalik hasilnya, True jadi False dan False jadi True.',
     keywords: ['and', 'or', 'not', 'logika', 'kondisi ganda'],
     parts: [
       {
         part: 'and',
-        role: 'DAN: hasilnya True hanya kalau kedua sisinya benar.',
+        role: 'DAN: hasilnya True hanya kalau kedua sisinya benar. Seperti syarat masuk wahana, tinggi cukup dan usia cukup harus terpenuhi dua-duanya.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Di Python pakai and, or, not, bukan && atau ||.',
+          },
+        ],
       },
       {
         part: 'or',
-        role: 'ATAU: hasilnya True kalau salah satu sisinya benar.',
+        role: 'ATAU: hasilnya True kalau salah satu sisinya benar. Seperti boleh masuk lewat pintu depan atau pintu samping, salah satu saja cukup.',
       },
       {
         part: 'not',
-        role: 'BUKAN: membalik nilai; True jadi False, False jadi True.',
+        role: 'BUKAN: membalik nilai, True jadi False dan False jadi True. Seperti tombol saklar yang mengubah nyala jadi mati.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Dipakai untuk membalik syarat, misalnya not sudah_login.',
+          },
+        ],
       },
     ],
     examples: [
@@ -143,15 +167,27 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'if syarat:',
-        role: 'Blok ini jalan hanya kalau syaratnya benar; barisnya diakhiri titik dua.',
+        role: 'Blok ini jalan hanya kalau syaratnya benar, dan barisnya diakhiri titik dua. Seperti gerbang dengan penjaga, isi blok baru terbuka saat syaratnya terpenuhi.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Jangan lupa titik dua di akhir baris if.',
+          },
+        ],
       },
       {
         part: 'elif syarat:',
-        role: 'Dicek hanya kalau syarat di atasnya salah; bisa ditulis berkali-kali.',
+        role: 'Dicek hanya kalau syarat di atasnya salah, dan boleh ditulis berkali-kali. Seperti antrean pintu alternatif kalau pintu pertama tertutup.',
       },
       {
         part: 'else:',
-        role: 'Jalan kalau semua syarat di atasnya salah; tidak perlu syarat lagi.',
+        role: 'Jalan kalau semua syarat di atasnya salah, jadi tidak perlu syarat lagi. Seperti pintu terakhir yang selalu terbuka.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Tulis elif, bukan else if.',
+          },
+        ],
       },
     ],
     examples: [
@@ -218,15 +254,27 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'match hari:',
-        role: 'Mulai mencocokkan nilai variabel hari dengan pilihan di bawahnya.',
+        role: 'Mulai mencocokkan nilai variabel hari dengan pilihan di bawahnya. Seperti memilih menu di layar, satu nomor membuka satu halaman.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Butuh Python 3.10 ke atas.',
+          },
+        ],
       },
       {
         part: 'case "Sabtu":',
-        role: 'Jalan hanya kalau nilai yang dicocokkan sama dengan "Sabtu".',
+        role: 'Jalan hanya kalau nilai yang dicocokkan sama dengan "Sabtu". Seperti nomor menu yang membuka halaman tertentu.',
       },
       {
         part: 'case _:',
-        role: 'Cadangan untuk nilai lain yang tidak cocok dengan case mana pun.',
+        role: 'Cadangan untuk nilai lain yang tidak cocok dengan case mana pun. Seperti menu "lainnya" saat nomor yang dipilih tidak ada.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Taruh case _ paling bawah supaya jadi cadangan.',
+          },
+        ],
       },
     ],
     examples: [

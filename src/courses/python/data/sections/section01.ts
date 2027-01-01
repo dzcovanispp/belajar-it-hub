@@ -4,20 +4,20 @@ import type { LessonContent, SectionModule } from '../../../types'
 const content: Record<string, LessonContent> = {
   '1.1': {
     summary:
-      'Python adalah bahasa pemrograman untuk memberi perintah ke komputer. Kode Python dijalankan baris demi baris oleh program bernama interpreter.',
+      'Python adalah bahasa untuk memberi perintah ke komputer dengan sintaks yang ringkas. Kode Python dijalankan baris demi baris oleh program bernama interpreter.',
     keywords: ['python', 'interpreter', 'bahasa pemrograman', 'python3'],
     parts: [
       {
         part: 'python3',
-        role: 'Nama interpreter, yaitu program yang membaca dan menjalankan file Python.',
+        role: 'Nama program interpreter yang membaca dan menjalankan file Python. Ibarat penerjemah yang membacakan perintahmu satu per satu ke komputer.',
       },
       {
         part: 'halo.py',
-        role: 'File tempat kode Python disimpan; semua file Python berakhiran .py.',
+        role: 'Nama file tempat kode Python disimpan, semua file Python pakai akhiran .py. Sama seperti .jpg menandakan foto atau .pdf menandakan dokumen, .py menandakan ini file kode Python.',
       },
       {
         part: 'print("...")',
-        role: 'Perintah untuk menampilkan teks ke layar; dibahas lengkap di materi 1.2.',
+        role: 'Perintah untuk menampilkan teks ke layar, nanti dibahas lengkap di materi 1.2. Sederhananya, print itu seperti berbicara ke layar: apa pun di dalam tanda kutip akan ditampilkan.',
       },
     ],
     examples: [
@@ -59,20 +59,32 @@ const content: Record<string, LessonContent> = {
 
   '1.2': {
     summary:
-      'Perintah print() menampilkan tulisan ke layar. Teksnya ditulis di dalam tanda kutip, lalu kurungnya ditutup.',
+      'print() menampilkan tulisan ke layar. Tulis teksnya di dalam tanda kutip, lalu tutup kurungnya.',
     keywords: ['print', 'output', 'teks', 'string', 'kutip'],
     parts: [
       {
         part: 'print(...)',
-        role: 'Perintah untuk menampilkan isi kurung ke layar.',
+        role: 'Perintah untuk menampilkan isi kurung ke layar. Sederhananya seperti menyuruh komputer mengucapkan isi kurung itu.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Setiap print() selalu membuat baris baru.',
+          },
+        ],
       },
       {
         part: '"..."',
-        role: 'Tanda kutip membungkus teks; yang tampil hanya tulisan di dalamnya.',
+        role: 'Pembungkus teks: yang tampil hanya tulisan di dalamnya. Seperti bungkus kado, isinya yang dilihat, bukan bungkusnya.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Tanpa kutip, Python mengira itu nama variabel dan muncul NameError.',
+          },
+        ],
       },
       {
         part: 'print() kedua',
-        role: 'Tiap print() mencetak satu baris baru di bawah baris sebelumnya.',
+        role: 'Setiap print() selalu mulai di baris baru. Jadi tiga print() menghasilkan tiga baris.',
       },
     ],
     examples: [
@@ -123,15 +135,21 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: '#',
-        role: 'Membuat semua tulisan setelahnya di baris itu jadi komentar.',
+        role: 'Mengubah semua tulisan setelahnya di baris itu jadi catatan. Seperti catatan tempel yang tidak ikut dieksekusi.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Semua tulisan setelah # ikut jadi komentar, termasuk kode.',
+          },
+        ],
       },
       {
         part: 'print("Umur: 17")  # catatan di ujung',
-        role: 'Perintah di kiri # tetap jalan; komentar di kanannya diabaikan.',
+        role: 'Perintah di kiri # tetap jalan, catatan di kanannya diabaikan. Seperti menempel catatan kecil di ujung baris kerja.',
       },
       {
         part: '# Program kartu nama',
-        role: 'Baris yang isinya cuma komentar tidak menjalankan apa pun.',
+        role: 'Baris yang isinya cuma komentar tidak menjalankan apa pun. Boleh dipakai sebagai judul bagian kode.',
       },
     ],
     examples: [
@@ -177,7 +195,7 @@ const content: Record<string, LessonContent> = {
 
   '1.4': {
     summary:
-      'Python memakai empat spasi di awal baris untuk menandai baris yang masuk ke dalam blok perintah. Spasi yang salah bikin muncul IndentationError dan program berhenti.',
+      'Python memakai empat spasi di awal baris untuk menandai baris yang masih bagian dari blok di atasnya. Spasi yang salah langsung memunculkan IndentationError.',
     keywords: [
       'indentasi',
       'indentationerror',
@@ -189,19 +207,31 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'if 80 >= 70:',
-        role: 'Pembuka blok; barisnya wajib diakhiri titik dua (if dan >= dibahas di Bagian 3).',
+        role: 'Pembuka blok, jadi barisnya wajib diakhiri titik dua. Seperti membuka daftar, setelahnya isi daftar harus menjorok ke dalam.',
       },
       {
         part: '    print("Lulus")',
-        role: 'Baris blok digeser tepat 4 spasi dari kiri supaya ikut perintah di atasnya.',
+        role: 'Digeser tepat 4 spasi dari kiri supaya dianggap bagian dari perintah di atasnya. Mirip sub-poin yang menjorok di bawah poin utamanya.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Pakai 4 spasi, jangan campur tab dan spasi.',
+          },
+        ],
       },
       {
         part: 'SyntaxError',
-        role: 'Pesan error karena ada aturan tulis Python yang salah, misal lupa titik dua.',
+        role: 'Pesan error karena aturan penulisan Python dilanggar, misalnya lupa titik dua. Anggap seperti surat yang alamatnya kurang lengkap.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Nomor baris di pesan error menunjukkan lokasi masalahnya.',
+          },
+        ],
       },
       {
         part: 'IndentationError',
-        role: 'Pesan error karena spasi di awal baris tidak 4 atau tidak sejajar.',
+        role: 'Pesan error karena spasi awal baris tidak pas atau tidak sejajar. Biasanya karena campur tab dan spasi.',
       },
     ],
     examples: [

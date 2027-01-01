@@ -4,24 +4,30 @@ import type { LessonContent, SectionModule } from '../../../types'
 const content: Record<string, LessonContent> = {
   '6.1': {
     summary:
-      'list adalah daftar yang bisa diubah isinya, ditulis diantara tanda kurung siku. Tiap isi punya nomor urut (index) yang dimulai dari 0.',
+      'list adalah daftar yang bisa diubah isinya, ditulis di antara tanda kurung siku. Tiap isi punya nomor urut (index) yang dimulai dari 0.',
     keywords: ['list', 'index', 'daftar'],
     parts: [
       {
         part: 'buah = ["apel", "jeruk", "mangga"]',
-        role: 'Membuat list berisi tiga teks, ditulis di dalam kurung siku.',
+        role: 'Membuat list berisi tiga teks yang ditulis di dalam kurung siku. Seperti menulis daftar belanja dalam satu baris.',
       },
       {
         part: 'buah[0]',
-        role: 'Mengambil isi list berdasarkan index; isi pertama selalu bernomor 0.',
+        role: 'Mengambil isi list berdasarkan index, dan isi pertama selalu bernomor 0. Seperti membuka loker nomor 0, bukan nomor 1.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Index di luar jumlah isi menimbulkan IndexError.',
+          },
+        ],
       },
       {
         part: 'buah[-1]',
-        role: 'Index negatif mengambil dari belakang; -1 berarti isi paling akhir.',
+        role: 'Index negatif mengambil dari belakang, jadi -1 berarti isi paling akhir. Seperti mengambil buku paling ujung dari rak.',
       },
       {
         part: 'len(buah)',
-        role: 'Menghitung jumlah isi list.',
+        role: 'Menghitung jumlah isi list. Seperti menghitung ada berapa barang di dalam tas.',
       },
     ],
     examples: [
@@ -80,19 +86,31 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'buah.append("mangga")',
-        role: 'Menambah satu isi baru ke paling akhir list.',
+        role: 'Menambah satu isi baru ke paling akhir list. Seperti menaruh buku baru di ujung rak.',
       },
       {
         part: 'buah.remove("jeruk")',
-        role: 'Menghapus isi pertama yang cocok dengan teks itu.',
+        role: 'Menghapus isi pertama yang cocok dengan teks itu. Seperti mencoret barang pertama bernama sama dari daftar belanja.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Kalau isinya tidak ada, remove menimbulkan error.',
+          },
+        ],
       },
       {
         part: 'buah.sort()',
-        role: 'Mengurutkan isi list dari kecil ke besar; teks urut A ke Z.',
+        role: 'Mengurutkan isi list dari kecil ke besar, dan teks urut A ke Z. Seperti merapikan buku di rak sesuai abjad.',
       },
       {
         part: 'buah[0:2]',
-        role: 'Potongan dari index 0 sampai sebelum index 2, yaitu isi index 0 dan 1.',
+        role: 'Potongan dari index 0 sampai sebelum index 2, yaitu isi index 0 dan 1. Seperti mengambil dua halaman berturut-turut dari buku.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Index akhir tidak ikut diambil.',
+          },
+        ],
       },
     ],
     examples: [
@@ -164,19 +182,25 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'koordinat = (4, 5)',
-        role: 'Tuple ditulis dengan kurung biasa; isinya tetap, tidak bisa diganti.',
+        role: 'Tuple ditulis dengan kurung biasa dan isinya tetap, tidak bisa diganti. Seperti paket yang sudah disegel rapat.',
       },
       {
         part: 'koordinat[0]',
-        role: 'Cara mengambil isi tuple sama seperti list, pakai index.',
+        role: 'Cara mengambil isi tuple sama seperti list, yaitu pakai index. Seperti mengintip satu bagian paket tanpa membongkarnya.',
       },
       {
         part: 'unik = {1, 2, 2, 3}',
-        role: 'Set ditulis dengan kurung kurawal; angka 2 yang dobel otomatis jadi satu.',
+        role: 'Set ditulis dengan kurung kurawal dan angka 2 yang dobel otomatis jadi satu. Seperti daftar tamu yang namanya tidak boleh muncul dua kali.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Urutan isi set tidak bisa diprediksi.',
+          },
+        ],
       },
       {
         part: 'len(unik)',
-        role: 'Menghitung jumlah isi unik di dalam set.',
+        role: 'Menghitung jumlah isi unik di dalam set. Seperti menghitung berapa tamu berbeda yang hadir.',
       },
     ],
     examples: [
@@ -235,19 +259,25 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: 'siswa = {"Budi": 80, "Ani": 90}',
-        role: 'Dict dengan kunci nama dan nilai angka, dipisah titik dua.',
+        role: 'Dict berisi kunci nama dan nilai angka, dipisah titik dua. Seperti buku kontak yang menyimpan nama beserta nomornya.',
       },
       {
         part: 'siswa["Budi"]',
-        role: 'Mengambil nilai berdasarkan kuncinya, hasilnya 80.',
+        role: 'Mengambil nilai berdasarkan kuncinya, hasilnya 80. Seperti mencari nomor telepon lewat nama di buku kontak.',
+        notes: [
+          {
+            label: 'Perhatikan',
+            text: 'Kunci yang tidak ada menimbulkan KeyError.',
+          },
+        ],
       },
       {
         part: 'siswa["Cici"] = 75',
-        role: 'Menambah pasangan baru atau mengganti nilai kunci yang sudah ada.',
+        role: 'Menambah pasangan baru atau mengganti nilai kunci yang sudah ada. Seperti menulis entri baru di buku kontak.',
       },
       {
         part: 'siswa.get("Dodi", 0)',
-        role: 'Ambil nilai dengan aman; kalau kuncinya tidak ada, pakai nilai cadangan 0.',
+        role: 'Mengambil nilai dengan aman dan memakai nilai cadangan 0 kalau kuncinya tidak ada. Seperti memakai payung cadangan saat hujan.',
       },
     ],
     examples: [
@@ -306,15 +336,21 @@ const content: Record<string, LessonContent> = {
     parts: [
       {
         part: '[x * x for x in range(5)]',
-        role: 'Ambil tiap x dari range(5), kalikan dengan dirinya sendiri, lalu kumpulkan jadi list.',
+        role: 'Mengambil tiap x dari range(5), mengalikannya dengan dirinya sendiri, lalu mengumpulkan hasilnya jadi list. Seperti jalur perakitan yang memproses tiap barang lewat.',
       },
       {
         part: 'for x in range(5)',
-        role: 'Loop yang sama seperti for biasa, tapi ditulis di dalam kurung.',
+        role: 'Loop yang sama seperti for biasa, tapi ditulis di dalam kurung. Seperti resep singkat yang tetap bekerja sama.',
       },
       {
         part: 'if x % 2 == 0',
-        role: 'Saringan tambahan: hanya x yang syaratnya benar yang masuk ke list.',
+        role: 'Saringan tambahan, jadi hanya x yang syaratnya benar yang masuk ke list. Seperti menyaring barang di jalur perakitan.',
+        notes: [
+          {
+            label: 'Biasanya',
+            text: 'Bagian if boleh dilepas kalau semua isi mau diambil.',
+          },
+        ],
       },
     ],
     examples: [
