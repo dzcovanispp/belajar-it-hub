@@ -31,18 +31,21 @@ export default function CodePartsSection({ parts }: { parts: CodePart[] }) {
                   </pre>
                 </div>
 
-                <p className="mt-3 text-[15px] leading-relaxed text-ink">
+                <p className="mt-3 text-base leading-relaxed text-ink">
                   {part.role}
                 </p>
 
                 {part.notes && part.notes.length > 0 && (
                   <ul className="mt-3 space-y-2 border-t border-line pt-3">
                     {part.notes.map((note) => (
-                      <li key={note.label} className="text-sm leading-relaxed">
+                      <li
+                        key={note.label}
+                        className="text-[15px] leading-relaxed text-ink"
+                      >
                         <span className="font-semibold text-soft-ink">
                           {note.label}:{' '}
                         </span>
-                        <span className="text-ink-muted">{note.text}</span>
+                        <span>{note.text}</span>
                       </li>
                     ))}
                   </ul>

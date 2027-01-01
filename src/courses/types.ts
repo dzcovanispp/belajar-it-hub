@@ -4,7 +4,7 @@ export interface CodeLine {
   note: string
 }
 
-/** One short labelled note under a code part, e.g. "Biasanya" / "Kalau lupa". */
+/** One short labelled note under a code part, e.g. "Biasanya" / "Perhatikan". */
 export interface CodePartNote {
   /** Short label shown before the text, one or two words. */
   label: string
