@@ -60,6 +60,18 @@
     monospace;
 }
 
+/* Static reading scale for lesson copy and code blocks. */
+@theme {
+  --text-reading-sm: 1.125rem;
+  --text-reading-sm--line-height: 1.7;
+  --text-reading: 1.25rem;
+  --text-reading--line-height: 1.7;
+  --text-code-size-sm: 0.875rem;
+  --text-code-size-sm--line-height: 1.75;
+  --text-code-size: 0.9375rem;
+  --text-code-size--line-height: 1.75;
+}
+
 /* ---------------------------------------------------------------------------
    Colour values per theme.
    :root applies before JS picks a theme (just a neutral light background).

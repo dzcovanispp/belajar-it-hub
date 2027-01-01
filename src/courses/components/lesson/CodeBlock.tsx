@@ -49,18 +49,18 @@ export default function CodeBlock({
     <div className="overflow-hidden rounded-2xl bg-code shadow-[0_12px_30px_-18px_rgba(30,41,59,0.6)]">
       {!hideHeader && (
         <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2">
-          <span className="text-xs font-medium text-white/70">
+          <span className="text-[13px] font-medium text-white/70">
             {label ?? config.codeLabel}
           </span>
           {interactive && (
-            <span className="hidden text-[11px] text-white/60 sm:inline">
+            <span className="hidden text-[13px] text-white/60 sm:inline">
               Klik satu baris untuk lihat artinya
             </span>
           )}
         </div>
       )}
 
-      <div className="overflow-x-auto font-mono text-[13px] leading-6 scroll-soft">
+      <div className="overflow-x-auto font-mono text-code-size-sm lg:text-code-size scroll-soft">
         {rendered.map((segments, index) => {
           const note = lines?.[index]?.note
           const isActive = active === index
@@ -101,7 +101,7 @@ export default function CodeBlock({
               {isActive && note && (
                 <div
                   ref={explanationRef}
-                  className="mx-4 my-1.5 rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-xs leading-relaxed text-white"
+                  className="mx-4 my-1.5 rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-sm leading-relaxed text-white"
                 >
                   <span className="font-semibold text-white">Baris {index + 1}:</span>{' '}
                   {note}
@@ -113,7 +113,7 @@ export default function CodeBlock({
       </div>
 
       {interactive && (
-        <div className="border-t border-white/10 px-4 py-2.5 text-xs text-white/70">
+        <div className="border-t border-white/10 px-4 py-2.5 text-[13px] text-white/70">
           {active === null || !lines?.[active]?.note
             ? 'Belum ada baris dipilih. Klik satu baris di atas untuk lihat artinya.'
             : `Baris ${active + 1} sudah dibuka penjelasannya di atas.`}
@@ -126,7 +126,7 @@ export default function CodeBlock({
 function LineNumber({ n, active }: { n: number; active: boolean }) {
   return (
     <span
-      className={`w-5 shrink-0 select-none text-right text-[11px] tabular-nums ${
+      className={`w-6 shrink-0 select-none text-right text-xs tabular-nums ${
         active ? 'text-white' : 'text-white/65'
       }`}
       aria-hidden="true"
